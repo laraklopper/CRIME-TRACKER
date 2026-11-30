@@ -4,6 +4,7 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, MapPinHouse } from 'lucide-react';
+import { PROVINCES, residentStatus } from '../util/formUtil';
 
 export default function RegistrationForm() {
   return (
@@ -52,7 +53,7 @@ export default function RegistrationForm() {
     </Stack>
     {/* STACK 2 */}
  <Stack direction="horizontal" gap={3}>
-      <div className="p-2">
+      <div className="p-2" id='regisDateOfBirthBlock'>
         <label className='regisLabel'>DATE OF BIRTH:</label>
         <div className='formInputDiv'>
         <input
@@ -73,7 +74,7 @@ export default function RegistrationForm() {
             <Stack gap={3} id='regisStack3'>
       <div className="p-2" id='regisEmailBlock'>
         <label className='regisLabel'>EMAIL:</label>
-        <div className='formInput'>
+        <div className='formInputDiv'>
            <input
           className='input'
           required
@@ -91,7 +92,7 @@ export default function RegistrationForm() {
       <div className="p-2" id='regisPhoneBlock'>
         {/* CONTACT NUMBER */}
         <label className='regisLabel'>CONTACT NUMBER:</label>
-        <div className='formInput'>
+        <div className='formInputDiv'>
           <input
           className='input'
           required
@@ -149,7 +150,11 @@ export default function RegistrationForm() {
         // onChange={}
         >
           <option>SELECT</option>
+          {residentStatus.map((status) => (
+            <option key={status} value={status}>{status}</option>
+          ))}
         </select>
+        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
       </div>
     </Stack>
     {/* STACK 5 */}
@@ -167,9 +172,11 @@ export default function RegistrationForm() {
           // value={}
           >
             <option>SELECT</option>
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-
+            {PROVINCES.map((province) => (
+              <option key={province} value={province}>{province}</option>
+            ))}
           </select>
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2"></div>
@@ -177,21 +184,71 @@ export default function RegistrationForm() {
         </fieldset>
         {/* GROUP 4: password consent checkboxes */}
         <fieldset id='regisGroup4'>
-             <Stack direction="horizontal" gap={3}>
-      <div className="p-2">
+        {/* STACK 6 */}
+             <Stack direction="horizontal" gap={3} id='regisStack6'>
+      <div className="p-2" id='regisPswdBlock'>
         <label className='regisLabel'>PASSWORD:</label>
+        <div className='formInputDiv'>
+          <input
+          className='input'
+            type='password'
+            id='regisPassword'
+            required
+            placeholder='PASSWORD'
+            name='password'
+            // value={}
+            // onChange={}
+          />
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+
+        </div>
       </div>
       <div className="p-2 ms-auto">Second item</div>
       <div className="p-2">Third item</div>
     </Stack>
-
+    {/* STACK 7 */}
+ <Stack  gap={3} id='regisStack7'>
+      <div className="p-2" id='regisCheckBlock1'>
+        <label className='regisLabel'>I CONSENT TO USERS KNOWING MY <br/>NAME AND CONTACT DETAILS:</label>
+      <div className='regisCheckBoxDiv'>
+      
+            <input 
+            type='checkbox'
+            required
+            // name=''
+            // checked
+            // onChange={}
+            />
+      </div>
+      </div>
+      <div className="p-2" id='regisCheckBlock2'>
+        <label className='regisLabel'>I CONSENT TO USERS KNOWING MY ADDRESS:</label>
+        <input
+          type='checkbox'
+        />
+      </div>
+      <div className="p-2"></div>
+    </Stack>
+   
         </fieldset>
-
         </div>
+        {/* END OF INPUT */}
         <div id='regisGroup5'>
-          <Stack direction="horizontal" gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+          <Stack direction="horizontal" gap={3} id='regisStack8'>
+      <div className="p-2">
+            <p className='infoMsg' aria-live='polite' aria-hidden='true'>
+              <small><Asterisk color="#C22419" fontWeight={700} size={12} aria-hidden='true' focusable='false' /> Indicates required information</small>
+            </p>
+          </div>
+      <div className="p-2 ms-auto">
+        <Button
+        variant='light'
+        id='regisBtn'
+        type='submit'
+        >
+          REGISTER
+        </Button>
+      </div>
       <div className="vr" />
       <div className="p-2">
         <Button
