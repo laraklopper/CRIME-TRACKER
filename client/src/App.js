@@ -19,7 +19,7 @@ export default function App() {
   const [loggedIn, setLoggedIn] = useState(false)
   return (
     <>
-      <Container>
+      <Container id='appContainer' role='main'>
         <Routes>
           {loggedIn ? (
             <>
