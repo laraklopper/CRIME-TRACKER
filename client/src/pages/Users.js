@@ -1,4 +1,5 @@
 import React from 'react'
+import Header from '../components/Header'
 
 export default function Users(
    {
@@ -7,6 +8,8 @@ export default function Users(
   }
 ) {
   return (
-    <div>Users</div>
+    <div>
+      <Header heading={'MANAGE USERS'} currentUser={currentUser} loggedIn={loggedIn}/>
+    </div>
   )
 }

@@ -1,4 +1,5 @@
 import React from 'react'
+import Header from '../components/Header'
 
 export default function ManageAlerts(
    {
@@ -7,6 +8,8 @@ export default function ManageAlerts(
   }
 ) {
   return (
-    <div>ManageAlerts</div>
+    <div>
+      <Header/>
+    </div>
   )
 }

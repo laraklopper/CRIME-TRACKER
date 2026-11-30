@@ -1,4 +1,5 @@
 import React from 'react'
+import Header from '../components/Header'
 
 export default function Report(
   {
@@ -7,6 +8,8 @@ export default function Report(
   }
 ) {
   return (
-    <div>Report</div>
+    <div>
+      <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
+    </div>
   )
 }
