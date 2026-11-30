@@ -91,6 +91,12 @@ a:hover{
     padding: 5px;
     background-color: #8797A8;
 }
+#navbarCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
 #mainNavbar,
 #navbar{
       display: flex;

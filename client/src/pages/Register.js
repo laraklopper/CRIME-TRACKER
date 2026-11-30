@@ -45,12 +45,12 @@ export default function Register(
         <Col id='regisCol'>
           <div id='regisPanal'>
             <RegistrationForm
-              
+              newUserData={newUserData}
+              setNewUserData={setNewUserData}
             />
           </div>
         </Col>
       </Row>
-
       </section>
     </div>
   )

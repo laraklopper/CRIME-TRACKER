@@ -90,9 +90,9 @@ export default function Header(
       </Row>
       <Row id='headerRow3'>
         <Col/>
-        <Col xs={6}>
-            <nav>
-                <ul>
+        <Col xs={6} id='navbarCol2'>
+            <nav id='navigation'>
+                <ul id='mainNavbar'>
                     <li>
                         <NavLink to={'/'} className='refLink'>LOGIN</NavLink>
                     </li>

@@ -1,12 +1,37 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../css/componentCSS/RegistrationForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Asterisk, MapPinHouse } from 'lucide-react';
+import { Asterisk, Eye, EyeOff, MapPinHouse, RotateCcw } from 'lucide-react';
 import { PROVINCES, residentStatus } from '../util/formUtil';
 
-export default function RegistrationForm() {
+export default function RegistrationForm({
+  newUserData, setNewUserData
+}) {
+  const [showPswd, setShowPswd] =useState(false)
+
+   const handleInputChange = (event) => {
+    const { name, value } = event.target;// Get the input name and value from the changed field
+    if (name.includes('.')) {// Check if the input name represents a nested object field
+      const [parent, field] = name.split('.');// Split the field name into parent and child keys
+      setNewUserData((prevState) => ({// Update nested state without removing existing nested values
+        ...prevState,
+        [parent]: {// Update the parent object, such as fullName or preferences
+          ...prevState[parent],
+          [field]: value// Update only the specific nested field
+
+        }
+      }))
+    } else {
+      // Update normal top-level fields
+      setNewUserData((prev) => ({  // Example: username, email, dateOfBirth, password
+        ...prev,
+        [name]: value
+      }))
+    }
+  };
+
   return (
     <form id='registrationForm'>
         <div id='formHeadingBlock'>
@@ -22,6 +47,12 @@ export default function RegistrationForm() {
         <div className='formInputDiv'>
           <input
             className='input'
+            id='regisUsername'
+            required
+            placeholder='USERNAME'
+            name='username'
+            value={newUserData.username}
+            onChange={handleInputChange}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -32,19 +63,26 @@ export default function RegistrationForm() {
           <label className='regisLabel' hidden>FIRST NAME:</label>
           <input
             className='input'
+            id='regisFirstName'
+            required
+            placeholder='FIRST NAME'
+            autoComplete='given-name'
+            name='fullName.firstName'
+            value={newUserData.fullName.firstName}
+            onChange={handleInputChange}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
         <div className='formInputDiv'>
-         <label className='regisLabel' htmlFor='' hidden>LAST NAME:</label>
+         <label className='regisLabel' htmlFor='regisLastName' hidden>LAST NAME:</label>
         <input
             className='input'
-            // id=''
+            id='regisLastName'
             required
             autoComplete='family-name'
             placeholder='LAST NAME'
-            // name=''
-            // value={}
+            name='fullName.lastName'
+            value={newUserData.fullName.lastName}
             // onChange={}
         />
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
@@ -57,7 +95,13 @@ export default function RegistrationForm() {
         <label className='regisLabel'>DATE OF BIRTH:</label>
         <div className='formInputDiv'>
         <input
-        className='input'/>
+        className='input'
+          type='date'
+          required
+          name='dateOfBirth'
+          value={newUserData.dateOfBirth}
+          onChange={handleInputChange}
+        />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
@@ -82,8 +126,8 @@ export default function RegistrationForm() {
             // id=''
             autoComplete='email'
             placeholder='EMAIL'
-            // name=''
-            // value={}
+            name='contactDetails.email'
+            value={newUserData.contactDetails.email}
             // onChange={}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
@@ -100,7 +144,7 @@ export default function RegistrationForm() {
             // id=''
             autoComplete='tel'
             placeholder='CONTACT NUMBER'
-            // name=''
+            name='contactDetails.contactNumber'
             // value={}
             // onChange={}
           />
@@ -119,6 +163,9 @@ export default function RegistrationForm() {
         <div className='textInputDiv'>
               <textarea 
             className='inputText'
+            rows={3}
+            // name=''
+            // value={}
         />
          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -149,7 +196,7 @@ export default function RegistrationForm() {
         // value={}
         // onChange={}
         >
-          <option>SELECT</option>
+          <option value={''}>SELECT</option>
           {residentStatus.map((status) => (
             <option key={status} value={status}>{status}</option>
           ))}
@@ -196,14 +243,25 @@ export default function RegistrationForm() {
             required
             placeholder='PASSWORD'
             name='password'
-            // value={}
-            // onChange={}
+            value={newUserData.password}
+            onChange={handleInputChange}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
 
         </div>
+        <Button
+        variant='warning'
+        id='showRegisPswdBtn'
+        onClick={() => setShowPswd(!showPswd)}
+        >
+          {showPswd ? (
+            <EyeOff/>
+          ):(
+            <Eye/>
+          )}
+        </Button>
       </div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2 ms-auto"></div>
       <div className="p-2">Third item</div>
     </Stack>
     {/* STACK 7 */}
@@ -254,7 +312,8 @@ export default function RegistrationForm() {
         <Button
         variant='danger'
         id='clearFormBtn'>
-          CLEAR FORM
+         
+         <RotateCcw/> CLEAR FORM
         </Button>
       </div>
     </Stack>

@@ -150,12 +150,16 @@
 }
 #regisPswdBlock{
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
 }
 #regisCheckBlock1,
 #regisCheckBlock2{
     display: flex;
     align-items: baseline;
+    gap: 5px;
 }
 .regisCheckBoxDiv{
         display: flex;
@@ -188,4 +192,32 @@
     padding: 0px;
     display: flex;
     align-items: center;
+}
+#regisBtn{
+    width: 180px;
+    height: 40px;
+    color: #000;
+    font-weight: 700;
+    font-family: "Roboto Mono", monospace;
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    color: #000;
+    align-items: center;
+    border: solid 2px #323A42;
+}
+#showRegisPswdBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    width: 40px;
+    height: 40px;
+}
+#showRegisPswdBtn:hover,
+#regisBtn:hover{
+    color: #E8F0F6;
+    background:#323A42
 }
