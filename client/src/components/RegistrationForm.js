@@ -153,7 +153,7 @@ export default function RegistrationForm() {
       </div>
     </Stack>
     {/* STACK 5 */}
-            <Stack gap={3}>
+            <Stack gap={3} id='regisStack5'>
       <div className="p-2" id='regisAddBlock4'>
       <label className='regisLabel'>LINE 2:</label>
         <textarea/>
