@@ -20,14 +20,14 @@ export default function Header(
                     <Col></Col>
                 </Row>
                 <Row id='headerRow2'>
-                    <Col/>
-                    <Col xs={5}>
+                    <Col id='headingCol1'/>
+                    <Col xs={5} id='headingCol2'>
                         <span className='headingSpan'>
-                            <h1>ACTIVE ALERT</h1>
-                            <h2>{heading}</h2>
+                            <h1 className='appHeading'>ACTIVE ALERT</h1>
+                            <h2 className='pageHeading'>{heading}</h2>
                         </span>
                     </Col>
-                    <Col/>
+                    <Col id='headingCol3'/>
                 </Row>
                 <Row id='headerRow3'>
                     <Col/>

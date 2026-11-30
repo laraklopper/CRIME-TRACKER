@@ -5,7 +5,7 @@ import Header from '../components/Header'
 
 export default function Login({loggedIn, currentUser}) {
   return (
-    <div>
+    <div id='pageContainer'>
         <Header mainHeader={'LOGIN'} loggedIn={loggedIn} currentUser={currentUser}/>
     </div>
   )

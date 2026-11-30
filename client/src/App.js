@@ -16,6 +16,32 @@ import Users from './pages/Users';
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null)
+    const [userData, setUserData] = useState({
+  username: '',
+  fullName: {
+    firstName: '',
+    lastName: ''
+  },
+  dateOfBirth: '',
+  contactDetails: {
+    email: '',
+    phoneNumber: '',
+  },
+  address:{
+    line1: '',
+    line2:'',
+    city: '',
+    province: '',
+  },
+  residentialStatus: '',
+  reputation: '',
+  admin:false,
+  dataConsent: false,
+  optionalDataConsent: false,
+  password: '',
+
+  })
+
   const [loggedIn, setLoggedIn] = useState(false)
   return (
     <>
