@@ -128,20 +128,7 @@ const userSchema = new mongoose.Schema({
         type:Number,
         default: 0,
      },
-     /*Required field to allow all users
-    to see fullName, and contact details */
-    dataConsent: {
-        type: Boolean,
-        required: [true,'Consent for to allow users to see your contact details and fullName is required']
-    },
-    // optional data consent
-    /*OptionL consent to allow users to see address
-    and residential status data */
-    optionalDataConsent:{
-        type: Boolean,
-        default: false,
-    },
-     /*Field for user password
+       /*Field for user password
      *required for login
      Plaintext password used during development
      hash password using custom middleware function used 
@@ -162,6 +149,20 @@ const userSchema = new mongoose.Schema({
         type:Boolean,
         default: false,
     },
+     /*Required field to allow all users
+    to see fullName, and contact details */
+    dataConsent: {
+        type: Boolean,
+        required: [true,'Consent for to allow users to see your contact details and fullName is required']
+    },
+    // optional data consent
+    /*OptionL consent to allow users to see address
+    and residential status data */
+    optionalDataConsent:{
+        type: Boolean,
+        default: false,
+    },
+   
 }, {
     timestamps: true,
     toJSON: {virtuals: true},
