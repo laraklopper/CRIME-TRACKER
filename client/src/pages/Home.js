@@ -1,6 +1,11 @@
 import React from 'react'
 
-export default function Home() {
+export default function Home(
+   {
+    loggedIn,
+    currentUser
+  }
+) {
   return (
     <div>Home</div>
   )
