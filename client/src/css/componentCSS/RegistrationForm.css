@@ -35,3 +35,108 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+#regisUsernameBlock{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+}
+#regisFullNameBlock{
+        margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: baseline;
+}
+/* GROUP 2 */
+#regisGroup2{
+       display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+
+}
+#regisGroup2 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* GROUP 3 */
+#regisGroup3{
+       display: flex;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+
+}
+#regisGroup3 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+#regisAddBlock1,
+#regisAddBlock2,
+#regisAddBlock3,
+#regisAddBlock4,
+#regisAddBlock5{
+    display: flex;
+    margin: 0px;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0px;
+}
+/* GROUP 4 */
+#regisGroup4{
+       display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+
+}
+
+#regisGroup4 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* ======END OF INPUT====== */
+/* TEXT */
+.regisLabel{
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}

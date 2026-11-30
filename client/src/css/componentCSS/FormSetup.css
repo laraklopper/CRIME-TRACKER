@@ -1,0 +1,96 @@
+#formHeadingBlock{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    
+}
+#formHeading{
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+    font-family: "Fira Mono", monospace;
+}
+.formInputDiv{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
+}
+.textInputDiv{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+.inputText{
+       display: flex;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    width: 200px;
+    border-radius: 5px;
+    overflow-y: scroll;
+}
+.input{
+    display: flex;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    justify-content: center;
+    width: 200px;
+    border-radius: 5px;
+    height: 40px;
+    text-align: center;
+}
+.inputMsg{
+    margin: 0px;
+    padding: 0px;
+      font-family: "EB Garamond", serif;
+      letter-spacing: 1px;
+
+}
+.input:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px #323a4266;
+}
+/* ===============
+BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons
+====================== */
+/* BUTTONS */
+#showPswdBtn{
+    width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Fira Mono", monospace;
+  font-size: 16px;
+   font-weight: 700;
+   text-transform: uppercase;
+   height: 40px;
+   margin: 0px;
+   padding: 0px;
+   letter-spacing: 2px;
+   border: solid 2px #323A42;
+}
+#clearFormBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0px;
+    gap: 5px;
+    letter-spacing: 2px;
+    padding: 0px;
+    border: solid 2px #323A42;
+}
+#showPswdBtn:hover,
+#clearFormBtn:hover{
+    color: #E8F0F6;
+    background:#323A42;
+}
