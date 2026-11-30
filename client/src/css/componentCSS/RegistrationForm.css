@@ -1,0 +1,37 @@
+#registrationForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 10px 5px;
+    background-color: #777d83;
+}
+#registrationInput{
+    width: 80%;
+    background-color: #BFBFBF;
+}
+/* GROUP 1 */
+#regisGroup1{
+       display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+
+}
+#regisGroup1 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}

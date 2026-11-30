@@ -1,0 +1,23 @@
+#regisSection{
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#regisRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#regisCol{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#regisPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+
+}
