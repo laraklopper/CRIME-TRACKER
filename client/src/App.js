@@ -8,6 +8,11 @@ import ProtectedUserRoute from './protectedRoutes/ProtectedUserRoute'
 import Home from './pages/Home';
 import Alerts from './pages/Alerts';
 import Report from './pages/Report';
+import Profile from './pages/Profile';
+import ProtectedAdminRoute from './protectedRoutes/ProtectedAdminRoute';
+import ManageAlerts from './pages/ManageAlerts';
+import VerifyReports from './pages/VerifyReports';
+import Users from './pages/Users';
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null)
@@ -19,25 +24,40 @@ export default function App() {
           {loggedIn ? (
             <div>
               <Route exact path='/' element={
-                <ProtectedUserRoute>
-                  <Home/>
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Home currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/alerts' element={
-                <ProtectedUserRoute>
-                  <Alerts/>
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Alerts currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/report' element={
-                <ProtectedUserRoute>
-                  <Report/>
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Report currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/profile' element={
-                <ProtectedUserRoute>
-                  <Profile/>
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Profile currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
-              }
+              }/>
+              <Route path='/manageAlerts' element={
+                <ProtectedAdminRoute currentUser={currentUser}>
+                  <ManageAlerts currentUser={currentUser} loggedIn={loggedIn}/>
+                </ProtectedAdminRoute>
+              }/>
+              <Route path='/verify' element={
+                <ProtectedAdminRoute currentUser={currentUser}>
+                  <VerifyReports currentUser={currentUser} loggedIn={loggedIn}/>
+                </ProtectedAdminRoute>
+              }/>
+              <Route path='/manageUsers' element={
+                <ProtectedAdminRoute currentUser={currentUser}>
+                  <Users currentUser={currentUser} loggedIn={loggedIn}/>
+                </ProtectedAdminRoute>
+              }/>
             </div>
           ):(
             <div>
