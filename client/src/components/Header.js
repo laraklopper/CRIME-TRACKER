@@ -7,7 +7,9 @@ import { NavLink } from 'react-router-dom';
 export default function Header(
     {
         loggedIn,
-        currentUser
+        currentUser,
+        heading,
+        mainHeader
     }
 ) {
   return (
@@ -17,57 +19,90 @@ export default function Header(
                 <Row id='headerRow1'>
                     <Col></Col>
                 </Row>
-                      <Row id='headerRow2'>
-        <Col>1 of 3</Col>
-        <Col xs={5}>2 of 3 (wider)</Col>
-        <Col>3 of 3</Col>
-      </Row>
-
+                <Row id='headerRow2'>
+                    <Col/>
+                    <Col xs={5}>
+                        <span className='headingSpan'>
+                            <h1>ACTIVE ALERT</h1>
+                            <h2>{heading}</h2>
+                        </span>
+                    </Col>
+                    <Col/>
+                </Row>
                 <Row id='headerRow3'>
                     <Col/>
                     <Col xs={12} md={8}>
                     <div>
                         <nav>
                             <ul>
-                                {currentUser && (
-                                    <>
-                                        <li>
-                                            <NavLink to={'/'} className={'refLink'}>DASH BOARD</NavLink>
-                                        </li>
-                                        <li>
-                                            <NavLink to={'/noti'}
-                                        </li>
-                                    </>
+                            <Stack gap={3}>
+                            {currentUser && (
+                            <div className="p-2">
+                                <li className='linkItem'>
+                                    <NavLink to={'/'} className='refLink'>DASH BOARD</NavLink>
+                                </li>
+                                <li className='linkItem'>
+                                    <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
+                                </li>
+                                <li className='linkItem'>
+                                    <NavLink to={'/report'} className='refLink'>REPORT</NavLink>
+                                </li>
+                                <li className='linkItem'>
+                                    <NavLink to={'/profile'} className='refLink'>PROFILE</NavLink>
+                                </li>
+                            </div>
+                            )}
+                            {currentUser.admin && (
+                                <div className="p-2">
+                                    <li>
+                                        <NavLink to={'/manageAlerts'} className='refLink'>MANAGE ALERTS</NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to={'/verify'} className='refLink'>VERIFY REPORTS</NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
+                                    </li>
+                                </div>
                                 )}
+                            </Stack>      
                             </ul>
                         </nav>
                     </div>
-          
         </Col>
         <Col/>
                 </Row>
-
-
             </div>
-          
         ):(
             <div className='headerPanal'>
-                <Row>
+                <Row id='headerRow1'>
                     <Col/>
                 </Row>
-                <Row>
-        <Col>1 of 3</Col>
-        <Col xs={5}>
-            <span>
-
+                <Row id='headerRow2'>
+            <Col/>
+            <Col xs={5}>
+            <span className='headingSpan'>
+                <h1>ACTIVE ALERT</h1>
+                <h2>{mainHeader}</h2>
             </span>
         </Col>
-        <Col>3 of 3</Col>
+        <Col/>
       </Row>
-      <Row>
-        <Col>1 of 3</Col>
-        <Col xs={6}>2 of 3 (wider)</Col>
-        <Col>3 of 3</Col>
+      <Row id='headerRow3'>
+        <Col/>
+        <Col xs={6}>
+            <nav>
+                <ul>
+                    <li>
+                        <NavLink to={'/'} className='refLink'>LOGIN</NavLink>
+                    </li>
+                    <li>
+                        <NavLink to={'/reg'} className='refLink'>REGISTRATION</NavLink>
+                    </li>
+                </ul>
+            </nav>
+        </Col>
+        <Col/>
       </Row>
 
             </div>
