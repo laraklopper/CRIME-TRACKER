@@ -2,10 +2,25 @@ require('dotenv').config()
 
 
 const express = require('express');
-const connectDB = require('./config/connect')
+const cors = require('cors');
+const helmet = require('helmet');
+const connectDB = require('./config/connect');
+const mongoose = require('mongoose');
+
 const app = express()
 const port = process.env.PORT || 3001;
 
+if (!port) {
+    console.error('[ERROR app.js] : Port enviromental variable missing');
+    process.exit(1)
+}
+
+app.use(express.json())
+app.use(express.urlencoded({extended: true}))
+app.use(cors())
+app.use(helmet())
+
+mongoose.set('strictPopulate', false)
 //=============START THE SERVER=============
 // Connect to MongoDB first; only start listening once the DB is available.
 // This avoids “server started but DB is down” race conditions.
