@@ -43,6 +43,7 @@ export default function App() {
   })
 
   const [loggedIn, setLoggedIn] = useState(false)
+  const [error, setError] = useState(null)
   return (
     <>
       <Container id='appContainer' role='main'>
@@ -91,7 +92,7 @@ export default function App() {
                 <Login loggedIn={loggedIn} currentUser={currentUser}/>
               }/>
               <Route path='/reg' element={
-                <Register loggedIn={loggedIn} currentUser={currentUser}/>
+                <Register loggedIn={loggedIn} currentUser={currentUser} setError={setError}/>
               }/>
             </>
           )}

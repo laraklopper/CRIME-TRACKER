@@ -7,7 +7,7 @@ import { Asterisk, Eye, EyeOff, MapPinHouse, RotateCcw } from 'lucide-react';
 import { PROVINCES, residentStatus } from '../util/formUtil';
 
 export default function RegistrationForm({
-  newUserData, setNewUserData
+  newUserData, setNewUserData, addUser, loading
 }) {
   const [showPswd, setShowPswd] =useState(false)
 
@@ -32,8 +32,20 @@ export default function RegistrationForm({
     }
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault(e)
+    addUser()
+  }
+    //Function to clear form
+  const clearForm = () => {
+    const confirmClear = window.confirm('Are you sure you want to clear the form? All entered data will be lost.');
+    if (!confirmClear) return;
+    setNewUserData('');
+  }
+
+
   return (
-    <form id='registrationForm'>
+    <form id='registrationForm' aria-busy={loading} onSubmit={handleSubmit}>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN IN</h3>
         </div>
@@ -128,7 +140,7 @@ export default function RegistrationForm({
             placeholder='EMAIL'
             name='contactDetails.email'
             value={newUserData.contactDetails.email}
-            // onChange={}
+            onChange={handleInputChange}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -141,12 +153,12 @@ export default function RegistrationForm({
           className='input'
           required
           type='text'
-            // id=''
+            id='regisContactNumber'
             autoComplete='tel'
             placeholder='CONTACT NUMBER'
             name='contactDetails.contactNumber'
-            // value={}
-            // onChange={}
+            value={newUserData.contactDetails.contactNumber}
+            onChange={handleInputChange}
           />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -171,7 +183,6 @@ export default function RegistrationForm({
         </div>
 </div>
             <div className="p-2" id='regisAddBlock2'>
-       
           <label className='regisLabel'>CITY/TOWN:</label>
       <div className='formInputDiv'>
       <input
@@ -303,17 +314,23 @@ export default function RegistrationForm({
         variant='light'
         id='regisBtn'
         type='submit'
+        disabled={loading}
+        role='button'
+        aria-label={loading ? 'REGISTERING...' : 'REGISTER'}
+        aria-disabled={loading}
         >
-          REGISTER
+          {loading ? 'REGISTERING...' : 'REGISTER'}
         </Button>
       </div>
       <div className="vr" />
       <div className="p-2">
         <Button
         variant='danger'
-        id='clearFormBtn'>
-         
-         <RotateCcw/> CLEAR FORM
+        id='clearFormBtn'
+        onClick={clearForm}
+        disabled={loading}
+        >
+         <RotateCcw aria-hidden='true' focusable='false'/> CLEAR FORM
         </Button>
       </div>
     </Stack>

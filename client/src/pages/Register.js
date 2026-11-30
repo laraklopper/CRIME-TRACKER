@@ -1,15 +1,17 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/LoggedOut.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import RegistrationForm from '../components/RegistrationForm'
+import { useNavigate } from 'react-router-dom';
 
 export default function Register(
    {
     loggedIn,
-    currentUser
+    currentUser,
+    setError
   }
 ) {
   const [newUserData, setNewUserData] = useState({
@@ -36,6 +38,37 @@ export default function Register(
   optionalDataConsent: false,
   password: '',
   })
+  const [loading, setLoading] = useState(false)
+
+  const navigate = useNavigate()
+  const addUser = useCallback(async () => {
+    try {
+      setError(null)
+      setLoading(true)
+      const response = await fetch('http://localhost:3001/user/register',{
+        method: 'POST',
+        mode:'cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(newUserData)
+      })
+
+       const data = await response.json().catch(() => ({}));
+
+       if (response.ok) {
+        setNewUserData('')
+        navigate('/')
+       } else {
+        setError(data.message || 'Registration failed. Please try again')
+       }
+    } catch (error) {
+      setError('An error occurred during registration. Please try again.');// Set a generic error message for any unexpected errors
+      console.error('Registration error:', error);
+    }finally{
+      setLoading(false)
+    }
+  },[newUserData, setError, navigate])
   //=======================================
   return (
     <div id='pageContainer'>
@@ -47,6 +80,8 @@ export default function Register(
             <RegistrationForm
               newUserData={newUserData}
               setNewUserData={setNewUserData}
+              loading={loading}
+              addUser={addUser}
             />
           </div>
         </Col>
