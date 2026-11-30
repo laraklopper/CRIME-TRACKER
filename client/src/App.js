@@ -22,7 +22,7 @@ export default function App() {
       <Container>
         <Routes>
           {loggedIn ? (
-            <div>
+            <>
               <Route exact path='/' element={
                 <ProtectedUserRoute currentUser={currentUser}>
                   <Home currentUser={currentUser} loggedIn={loggedIn}/>
@@ -58,16 +58,16 @@ export default function App() {
                   <Users currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedAdminRoute>
               }/>
-            </div>
+            </>
           ):(
-            <div>
+            <>
               <Route exact path='/' element={
                 <Login loggedIn={loggedIn} currentUser={currentUser}/>
               }/>
               <Route path='/reg' element={
                 <Register loggedIn={loggedIn} currentUser={currentUser}/>
               }/>
-            </div>
+            </>
           )}
         </Routes>
       </Container>
