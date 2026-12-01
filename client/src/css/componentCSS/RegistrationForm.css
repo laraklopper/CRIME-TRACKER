@@ -155,7 +155,12 @@
     margin: 0px;
     padding: 0px;
 }
-#regisCheckBlock1,
+#regisCheckBlock1{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 5px;
+}
 #regisCheckBlock2{
     display: flex;
     align-items: baseline;
@@ -168,6 +173,32 @@
     padding: 0px;
     gap: 5px;
 }
+
+/* GROUP 5 */
+#regisGroup5{
+       display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+
+}
+
+#regisGroup5 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
 /* ======END OF INPUT====== */
 /* TEXT */
 .regisLabel{
@@ -178,8 +209,8 @@
   letter-spacing: 1px;
   padding: 0px;
 }
-/* GROUP 5 */
-#regisGroup5{
+/* GROUP 6 */
+#regisGroup6{
     display: flex;
     justify-content: center;
     margin: 0px;

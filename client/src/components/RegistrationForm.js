@@ -273,14 +273,19 @@ export default function RegistrationForm({
         </Button>
       </div>
       <div className="p-2 ms-auto"></div>
-      <div className="p-2">Third item</div>
+      <div className="p-2">
+        <p className='inputMsg'>PASSWORD MUST BE AT LEAST 8 CHARACTERS LONG AND <br/>CONTAIN AT LEAST ONE SPECIAL CHARACTER.</p>
+      </div>
     </Stack>
-    {/* STACK 7 */}
- <Stack  gap={3} id='regisStack7'>
+        </fieldset>
+        <fieldset id='regisGroup5'>
+        <legend>DATA CONSENT</legend>
+         {/* STACK 7 */}
+    <Stack  gap={3} id='regisStack7'>
       <div className="p-2" id='regisCheckBlock1'>
-        <label className='regisLabel'>I CONSENT TO USERS KNOWING MY <br/>NAME AND CONTACT DETAILS:</label>
+        <label className='regisLabel'><u>I CONSENT TO ALL USERS KNOWING:</u></label>
       <div className='regisCheckBoxDiv'>
-      
+      <label className='regisLabel'>FULL NAME</label>
             <input 
             type='checkbox'
             required
@@ -289,20 +294,41 @@ export default function RegistrationForm({
             // onChange={}
             />
       </div>
+  
+      <div className='regisCheckBoxDiv'>
+      <label className='regisLabel'>CONTACT DETAILS:</label>
+            <input 
+            type='checkbox'
+            />
+      </div>
+      <div className='regisCheckBoxDiv'>
+      <label className='regisLabel'>ADDRESS</label>
+            <input 
+            type='checkbox'
+            />  
+      </div> 
       </div>
       <div className="p-2" id='regisCheckBlock2'>
-        <label className='regisLabel'>I CONSENT TO USERS KNOWING MY ADDRESS:</label>
-        <input
+        <label className='regisLabel'>I CONSENT TO ADMIN USERS KNOWING MY NAME, CONTACT DETAILS, ADDRESS AND RESIDENTIAL STATUS:</label>
+        <input 
           type='checkbox'
+          required
+          // name=''  
+        // checked
+        // onChange={}
+        aria-required='true'
+        aria-label='I consent to admin users knowing my name, contact details, address and residential status'
         />
+                    <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+
       </div>
-      <div className="p-2"></div>
     </Stack>
    
+        
         </fieldset>
         </div>
         {/* END OF INPUT */}
-        <div id='regisGroup5'>
+        <div id='regisGroup6'>
           <Stack direction="horizontal" gap={3} id='regisStack8'>
       <div className="p-2">
             <p className='infoMsg' aria-live='polite' aria-hidden='true'>

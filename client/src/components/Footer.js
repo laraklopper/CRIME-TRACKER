@@ -60,7 +60,7 @@ export default function Footer(
                     <Col id='footerTimeCol'>
  <Stack direction="horizontal" gap={3} id='footerTimeStack'>
       <div className="p-2">{/* DATE AND TIME */}</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2 ms-auto"/>
       <div className="p-2"></div>
     </Stack>
                     </Col>
