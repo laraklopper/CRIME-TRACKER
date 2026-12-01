@@ -149,37 +149,40 @@ export default function App() {//export default App.js function component
                 <ProtectedUserRoute currentUser={currentUser}>
                   <Home 
                   logout={logout}
-                  currentUser={currentUser} loggedIn={loggedIn}/>
+                  setError={setError}
+                  setCurrentUser={setCurrentUser}
+                  currentUser={currentUser} 
+                  loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/alerts' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Alerts currentUser={currentUser} loggedIn={loggedIn}/>
+                  <Alerts currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/report' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Report currentUser={currentUser} loggedIn={loggedIn}/>
+                  <Report currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/profile' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Profile currentUser={currentUser} loggedIn={loggedIn}/>
+                  <Profile currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/manageAlerts' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <ManageAlerts currentUser={currentUser} loggedIn={loggedIn}/>
+                  <ManageAlerts currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/verify' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <VerifyReports currentUser={currentUser} loggedIn={loggedIn}/>
+                  <VerifyReports currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <Users currentUser={currentUser} loggedIn={loggedIn} users={users}/>
+                  <Users currentUser={currentUser} loggedIn={loggedIn} users={users} logout={logout}/>
                 </ProtectedAdminRoute>
               }/>
             </>

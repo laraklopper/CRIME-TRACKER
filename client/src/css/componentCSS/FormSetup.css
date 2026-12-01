@@ -25,6 +25,14 @@
     margin: 0px;
     padding: 0px;
 }
+.formLabel{
+     font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
 .inputText{
        display: flex;
     font-family: "Fira Mono", monospace;
@@ -53,6 +61,17 @@
 .input:focus-visible{
     outline: none;
     box-shadow: 0 0 0 3px #323a4266;
+}
+#adminMessageDiv{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#adminMsgStack{
+    display: flex;
+    align-items: center;
 }
 /* ===============
 BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons

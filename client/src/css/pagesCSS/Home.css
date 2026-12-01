@@ -1,0 +1,58 @@
+#homeSection1{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #7d9157;
+}
+#dashboardPanal{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#welcomeCol1,
+#welComeCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#welcomeCol2{
+     margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+.welcomeSpan{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+    padding: 10px 0px 5px 0px;
+}
+.welcomeSpan h4{
+    font-family: "Fira Sans", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-decoration: underline;
+}
+#adminRegisPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#adminRegisRow{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#adminRegisBlock1{
+    display: flex;
+    align-items: baseline;
+}

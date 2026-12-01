@@ -5,10 +5,13 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import AdminRegisForm from '../components/AdminRegisForm';
 
 export default function Home(
    {
     loggedIn,
+    setError,
+    setCurrentUser,
     currentUser,
     logout
   }
@@ -16,20 +19,30 @@ export default function Home(
   return (
     <div id='pageContainer'>
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
-      <section id='homePageSection'>
-        <div>
-          <Row>
-        <Col>1 of 3</Col>
-        <Col xs={6}>
-          <span>
+      <section id='homeSection1'>
+        <div id='dashboardPanal'>
+          <Row id='homeRow1'>
+        <Col id='welcomeCol1'></Col>
+        <Col xs={6} id='welcomeCol2'>
+          <span className='welcomeSpan'>
             <h4>WELCOME:</h4>
             <h4>{currentUser.username}</h4>
           </span>
         </Col>
-        <Col>3 of 3</Col>
+        <Col id='welcomeCol3'/>
       </Row>
-      <div>
-        
+      <div id='adminRegisPanal'>
+        <Row id='adminRegisRow'>
+          <Col md={12} id='adminRegisCol'>
+            <div id='adminRegisDiv'>
+              <AdminRegisForm
+                setCurrentUser={setCurrentUser}
+                setError={setError}
+                
+              />
+            </div>
+          </Col>
+        </Row>
       </div>
         </div>
 
