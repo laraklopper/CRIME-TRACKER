@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Home.css'
 import '../css/pagesCSS/PageSetup.css'
 import Row from 'react-bootstrap/Row';
@@ -16,6 +16,18 @@ export default function Home(
     logout
   }
 ) {
+   const userId = currentUser?._id
+    const dismissKey = `adminFormDismissed_${userId}`
+    const [dismissedForId, setDismissedForId] = useState(null)
+
+      const adminFormDismissed = Boolean(userId) && (
+      dismissedForId === userId ||
+      localStorage.getItem(dismissKey) === 'true'
+    )
+    const exitAdminForm = useCallback(() => {
+        localStorage.setItem(dismissKey, 'true')
+    setDismissedForId(userId)
+    },[setDismissedForId, userId, dismissKey])
   return (
     <div id='pageContainer'>
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
