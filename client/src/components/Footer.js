@@ -58,7 +58,7 @@ export default function Footer(
       <div className="p-2"></div>
       <div className="p-2 ms-auto"></div>
       <div className="p-2">
-        <Button variant="warning" onClick={logout}>
+        <Button variant="warning" id='logoutBtn' onClick={logout}>
             LOGOUT
         </Button>
       </div>

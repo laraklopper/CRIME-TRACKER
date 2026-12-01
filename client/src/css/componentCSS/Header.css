@@ -100,10 +100,11 @@ a:hover{
     display: flex;
 }
 #navigation{
-    width: fit-content;
+        width: 100%;
     margin: 0px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     border-radius: 8px;
     padding: 5px;
     background-color: #8797A8;
