@@ -17,8 +17,7 @@ const mediaSchema = new mongoose.Schema(
   { _id: false }
 );
 
-const alertSchema = new mongoose.Schema(
-  {
+const alertSchema = new mongoose.Schema({
     title: { 
         type: String, 
         required: true, 
@@ -41,11 +40,6 @@ const alertSchema = new mongoose.Schema(
         enum: SEVERITIES, 
         required: true 
     },
-    status: { 
-        type: String, 
-        enum: ALERT_STATUSES, 
-        default: 'pending' 
-    }, // only 'verified' is broadcast
     location: { 
         type: pointSchema, 
         required: true 
@@ -60,6 +54,7 @@ const alertSchema = new mongoose.Schema(
         validator: (d) => d <= new Date(), 
         message: 'occurredAt cannot be in the future' },
     },
+    //Field for User who reported the alert
     reportedBy: { 
         type: mongoose.SchemaTypes.ObjectId, 
         ref: 'User', 
@@ -70,6 +65,7 @@ const alertSchema = new mongoose.Schema(
         type: Boolean, 
         default: false 
     }, 
+    //Field for alert media
     media: {
       type: [mediaSchema],
       default: [],
@@ -77,23 +73,33 @@ const alertSchema = new mongoose.Schema(
         validator: (m) => m.length <= MAX_MEDIA, 
         message: `max ${MAX_MEDIA} photos` },
     },
-
-    // sapsCaseNumber: { type: String, trim: true, maxlength: 40 }, // optional CAS number from the reporter
-    // confirmationCount: { type: Number, default: 0, min: 0 }, 
-    // flagCount: { type: Number, default: 0, min: 0 }, // updated by Flag hook
-    // isHidden: { type: Boolean, default: false }, // auto-hidden after too many flags
+    //Field for how many users confirmed the alert/report
+    confirmationCount: { 
+        type: Number, 
+        default: 0, 
+        min: 0 
+    },
+    //=========NESTED alertVerification OBJECT================
     alertVerification: { 
+        //Field for admin user who verified the alert
         verifiedBy: {
             type: mongoose.SchemaType.ObjectId, 
             ref: 'User',
             required: true, 
         },
+        //Field for verification date
         date:{
             type: Date,
               validate: { 
                 validator: (d) => d <= new Date(), 
                 message: 'verification cannot be in the future' },
-             }    
+             },
+        //Field for alert status
+        status: { 
+            type: String, 
+            enum: ALERT_STATUSES, 
+            default: 'pending', // only 'verified' is broadcast  
+    }, 
     },
     // expiresAt: { 
     //     type: Date 
