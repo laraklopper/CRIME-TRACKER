@@ -4,7 +4,7 @@ file using the dotenv package*/
 require('dotenv').config();
 // Import Required modules and packages
 const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
-const User = require('../models/userSchema');// Import the User model, to check the token's account still exists
+const rateLimit = require('express-rate-limit');// Import the express-rate-limit package for rate limiting
 const bcrypt = require('bcrypt');// Import the bcrypt library for password hashing
 // Extract environmental variables (with safe fallbacks for local dev)
 const rawSecretKey = process.env.JWT_SECRET_KEY;// JWT secret key
@@ -94,6 +94,59 @@ const checkJwtToken = (req, res, next) => {
         });
     }
 }
+
+/*================================
+REQUEST LIMIT MIDDLEWARE
+===============================*/
+/**Middleware General API rate limiterapplied to sensitive endpoints to limit 
+  to 100 requests per 15 minutes per IP*/
+const generalRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // Define the time window for rate limiting (15 minutes)
+    max: 100, // Limit each IP to 100 requests per windowMs
+    message: 'Too many requests from this IP, please try again later',// Default message returned when the rate limit is exceeded
+    standardHeaders: true,// Include standard RateLimit headers in the response
+    legacyHeaders: false,// Disable the legacy X-RateLimit-* headers
+    // Custom function that runs when the rate limit is exceeded
+    handler: (req, res) => {
+        console.warn(`[WARN: middleware.js, generalRateLimiter] Rate limit exceeded for IP: ${req.ip}`);// Log a warning message in the console for debugging purposes
+        res.status(429).json({//Respond with a 429 (To many requests) status code and an error message
+            success: false,// Indicate the request was unsuccessful
+            message: 'Too many requests, please slow down',// User-friendly error message
+            /*Calculate approximately how many minutes remain until
+            the client can make requests again*/
+            retryAfter: Math.ceil(
+                (req.rateLimit.resetTime - Date.now()) / 1000 / 60
+            ) + ' minutes'// minutes until reset
+        });
+    },
+});
+
+/*Rate limiter Middleware to limit login 
+requests to 5 attempts per 15 minutes per IP*/
+const loginRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // Define the time window for rate limiting (15 minutes)
+    max: 5,// Allow a maximum of 5 failed login attempts from the same IP
+    // Default message returned when the rate limit is exceeded
+    message: 'Too many login attempts from this IP, please try again after 15 minutes',
+     standardHeaders: true, // Include the standard RateLimit HTTP headers
+    legacyHeaders: false, // Disable the legacy X-RateLimit-* headers
+    // Only count failed attempts (4xx, 5xx status codes)(status >= 400)
+    skipSuccessfulRequests: true, // Successful logins do not count towards the rate limit
+    handler: (req, res) => {// Custom handler executed when the login limit is exceeded
+        console.warn(// Log a warning in the console showing which IP exceeded the limit
+            `[WARN: middleware.js, loginRateLimiter] Rate limit exceeded for IP: ${req.ip}`
+        );
+        console.error(// Log an error message in console for debugging purposes
+            '[ERROR: middleware.js, loginRateLimiter]:Too many login attempts from this IP, please try again after 15 minutes'
+        );
+        res.status(429).json({//Respond with a 429 (To many requests) status code and an error message
+            success: false,
+            message: 'Too many login attempts from this IP, please try again after 15 minutes',
+            retryAfter: Math.ceil((req.rateLimit.resetTime - Date.now()) / 1000 / 60) + ' minutes'// minutes until reset
+        });
+    }
+})
+
 /*===============================
 PASSWORD VALIDATION MIDDLEWARE
 =========================*/
