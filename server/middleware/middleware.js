@@ -5,28 +5,30 @@ require('dotenv').config();
 // Import Required modules and packages
 const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
 const User = require('../models/userSchema');// Import the User model, to check the token's account still exists
-
+const bcrypt = require('bcrypt');// Import the bcrypt library for password hashing
 // Extract environmental variables (with safe fallbacks for local dev)
 const rawSecretKey = process.env.JWT_SECRET_KEY;// JWT secret key
 const rawExpiration = process.env.JWT_EXPIRATION;// JWT expiration time
 const rawAlgorithm = process.env.JWT_ALGORITHM;// JWT algorithm
+
 const secretKey = rawSecretKey || 'secretKey';// Fallback secret key
 const expirationTime = rawExpiration || '12h';// Fallback expiration time
 const jwtAlgorithm = rawAlgorithm || 'HS256';// Fallback JWT algorithm
 
+const { USER_MIN_AGE } = require('../util/userUtil');// Import the minimum age requirement for user registration
 // Industry standard, balances security and performance
 const SALT_ROUNDS = 10; // Number of hashing rounds 
 //=====CHECK IF ALL THE ENVIRONMENTAL VARIABLES A PRESENT=========
 // Conditional rendering to check if the environmental variables are missing
-if (!rawSecretKey) {
+if (!secretKey) {
     console.warn("[WARNING: userRoute.js]: JWT_SECRET_KEY not set. Using fallback key.");// Log a warning message in the console for debugging purposes
 }
 // Conditional rendering to check if the environmental variables are missing
-else if (!rawExpiration) {
+else if (!expirationTime) {
     console.warn('[WARNING: userRoute.js] Missing exiration time, using fallback time')// Log a warning message in the console for debugging purposes
 }
 // Conditional rendering to check if the environmental variables are missing
-else if (!rawAlgorithm) {
+else if (!jwtAlgorithm) {
     console.warn('[WARNING: userRoute.js] Missing jwt algorithm, using fallback algorithm.'); // Log a warning message in the console for debugging purposes
 }
 
