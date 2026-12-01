@@ -19,14 +19,17 @@ export default function LoginForm({
     password: false
   });
 
-  const usernameEmpty = useMemo(() => 
-  () => !String(userData.username || '').trim(),
-  [userData.username]
+   // Checks if username is empty
+  const usernameEmpty = useMemo(// Memorises the validation result until userData.username changes
+    () => !String(userData.username || '').trim(),// Returns true if username is empty, missing, or only contains spaces
+    [userData.username] // Recalculate only when the username value changes
   )
-  const passwordEmpty = useMemo(() => 
-  () => !String(userData.password || '').trim()
-  [userData.password]
+  // Checks if password is empty
+  const passwordEmpty = useMemo(// Memorises the validation result until userData.password changes
+    () => !String(userData.password || '').trim(),// Returns true if password is empty, missing, or only contains spaces
+    [userData.password]// Recalculate only when the password value changes
   )
+
 
   const showUsernameError = touched.username && usernameEmpty;
   const showPasswordError = touched.password && passwordEmpty;
@@ -73,6 +76,11 @@ export default function LoginForm({
           name='username'
           value={userData.username}
           onChange={handleInputChange}
+          onBlur={() => {
+                setUsernameMsg(false)
+                setTouched((prev) => ({ ...prev, username: true }))
+              }}
+              inputMode='text'
           // ARIA ATTRIBUTES:
           aria-label='Login Username Input'
           aria-required='true'

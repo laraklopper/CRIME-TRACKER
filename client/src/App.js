@@ -135,10 +135,12 @@ export default function App() {//export default App.js function component
         <Col id='errorCol1'/>
         <Col xs={5} id='errorCol2'>
           <div id='errorBlock'>
+          {error && (
               <span className='errorSpan'>
                 <Bug aria-hidden='true' focusable='false'/>
                 <p id='errorText'>{error}</p>
               </span>
+          )}
           </div>
         </Col>
         <Col id='errorCol3'/>
