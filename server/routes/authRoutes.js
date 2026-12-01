@@ -49,6 +49,7 @@ router.post('/register', generalRateLimiter, checkAge, checkPassword, async (req
       fullName: consentToShare?.fullName === true,
       contactDetails: consentToShare?.contactDetails === true,
       address: consentToShare?.address === true,
+      residentialStatus: consentToShare?.residentialStatus === true,
     },
     adminDataConsent: adminDataConsent === true,
   };

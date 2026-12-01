@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { emailRegex, phoneRegex, PROVINCES } = require('../util/userUtil');
+const { emailRegex, phoneRegex, PROVINCES, USER_MIN_AGE, ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS } = require('../util/userUtil');
 
 const userSchema = new mongoose.Schema({
     // Field for usename
@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema({
             type: String,
             required: [true, 'User First Name is required'],
             trim: true,
-            minlength: [2, 'First name must be at least 3 characters long'],
+            minlength: [2, 'First name must be at least 2 characters long'],
             maxlength: [50, 'First name cannot exceed 50 characters'],
         },
          //Field for lastName
@@ -72,9 +72,9 @@ const userSchema = new mongoose.Schema({
                 if (m < 0 || (m === 0 && today.getDate() < value.getDate())) {
                     age--;
                 }
-                return age >= 16;
+                return age >= USER_MIN_AGE;
             },
-            message: 'User must be at least 16 years old',
+            message: `User must be at least ${USER_MIN_AGE} years old`,
         },
     },
    
@@ -197,30 +197,112 @@ const userSchema = new mongoose.Schema({
             ref: 'User' 
         }, // which admin
         bannedAt:{ type: Date }, // when the ban was applied
-  until: { 
-    type: Date,
- } 
+        until: { type: Date }, // optional: ban is auto-lifted after this date (empty = permanent)
     },
-   
 }, {
     timestamps: true,
-    toJSON: {virtuals: true},
-    toObject: {virtuals: true}
 })
 
+//===============HELPERS==========================
+// Helper function to calculate age in full years from a Date
+const calculateAge = (dob) => {
+    if (!(dob instanceof Date) || Number.isNaN(dob.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    // Subtract a year if the birthday has not happened yet this year
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+    return age;
+};
+
 //===============VIRTUALS==========================
+/*All virtuals use optional chaining so they don't crash when a
+query projection excludes the nested object (e.g. .select('username'))*/
+
 // Virtual field to return full name as a single string
 userSchema.virtual('fullNameString').get(function () {
-    const { firstName, lastName } = this.fullName;
+    const { firstName = '', lastName = '' } = this.fullName || {};
     return `${firstName} ${lastName}`.trim();
 });
 
 // Virtual to generate a contact details string
 userSchema.virtual('contactDetailsString').get(function () {
-    const { email = '', contactNumber = '' } = this.contactDetails;
+    const { email = '', contactNumber = '' } = this.contactDetails || {};
     return `Email: ${email}, Phone: ${contactNumber}`;
 });
 
-// Virtual to generate address
+// Virtual to generate a single-line address string (skips empty parts such as line2)
+userSchema.virtual('addressString').get(function () {
+    const { streetAddress, line2, city, province } = this.address || {};
+    return [streetAddress, line2, city, province].filter(Boolean).join(', ');
+});
+
+// Virtual to return the user's current age in full years
+userSchema.virtual('age').get(function () {
+    return calculateAge(this.dateOfBirth);
+});
+
+/*Virtual to check if a ban is currently in effect.
+A ban with an 'until' date in the past is treated as lifted*/
+userSchema.virtual('isCurrentlyBanned').get(function () {
+    if (!this.ban?.isBanned) return false;
+    if (!this.ban.until) return true;// No end date: permanent ban
+    return this.ban.until > new Date();
+});
+
+/*Virtual to check if the user meets the admin requirements:
+- not already banned
+- property OWNER
+- ADMIN_MIN_AGE or older
+- registered for at least ADMIN_MIN_ACCOUNT_AGE_MS*/
+userSchema.virtual('isAdminEligible').get(function () {
+    const age = calculateAge(this.dateOfBirth);
+    const accountAgeMs = this.createdAt ? Date.now() - this.createdAt.getTime() : 0;
+    return (
+        !this.isCurrentlyBanned &&
+        this.residentialStatus === 'OWNER' &&
+        age !== null && age >= ADMIN_MIN_AGE &&
+        accountAgeMs >= ADMIN_MIN_ACCOUNT_AGE_MS
+    );
+});
+
+/*Virtual to return only the details this user has consented
+to share with other (non-admin) users*/
+userSchema.virtual('publicProfile').get(function () {
+    const consent = this.consentToShare || {};
+    return {
+        _id: this._id,
+        username: this.username,
+        reputation: this.reputation,
+        ...(consent.fullName && { fullName: this.fullNameString }),
+        ...(consent.contactDetails && { contactDetails: this.contactDetails }),
+        ...(consent.address && { address: this.addressString }),
+        ...(consent.residentialStatus && { residentialStatus: this.residentialStatus }),
+    };
+});
+
+//===============METHODS==========================
+// Instance method to lift a ban that has passed its 'until' date. Returns true if a ban was lifted
+userSchema.methods.liftExpiredBan = async function () {
+    if (this.ban?.isBanned && this.ban.until && this.ban.until <= new Date()) {
+        this.ban = { isBanned: false };
+        await this.save();
+        return true;
+    }
+    return false;
+};
+
+//===============JSON OUTPUT==========================
+/*Never send the password (or __v) to the client, even if it was
+explicitly selected with .select('+password')*/
+const hideSensitive = (doc, ret) => {
+    delete ret.password;
+    delete ret.__v;
+    return ret;
+};
+userSchema.set('toJSON', { virtuals: true, transform: hideSensitive });
+userSchema.set('toObject', { virtuals: true, transform: hideSensitive });
 
 module.exports = mongoose.model('User', userSchema)
