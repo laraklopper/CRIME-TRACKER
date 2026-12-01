@@ -7,6 +7,7 @@ const helmet = require('helmet');
 const connectDB = require('./config/connect');
 const mongoose = require('mongoose');
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes')
 const app = express()
 const port = process.env.PORT || 3001;
 
@@ -22,7 +23,7 @@ app.use(helmet())
 
 //=============ROUTES================
 app.use('/auth', authRoutes)
-
+app.use('/users', userRoutes)
 mongoose.set('strictPopulate', false)
 //=============START THE SERVER=============
 // Connect to MongoDB first; only start listening once the DB is available.
