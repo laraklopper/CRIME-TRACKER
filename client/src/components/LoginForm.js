@@ -1,12 +1,13 @@
-import React from 'react'
+import React, {useState} from 'react'
 import '../css/componentCSS/LoginForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 
 export default function LoginForm() {
+  const [showPassword, setShowPassword] = useState(false);
   return (
-    <form id='loginForm'>
+    <form id='loginForm' method='POST'>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN IN</h3>
         </div>
@@ -34,9 +35,8 @@ export default function LoginForm() {
         </div>
         <div id='loginBtnBlock'>
             <Button>
-                
+                LOGIN
             </Button>
-
         </div>
     </form>
   )
