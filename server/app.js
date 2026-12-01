@@ -6,7 +6,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const connectDB = require('./config/connect');
 const mongoose = require('mongoose');
-
+const authRoutes = require('./routes/authRoutes');
 const app = express()
 const port = process.env.PORT || 3001;
 
@@ -19,6 +19,9 @@ app.use(express.json())
 app.use(express.urlencoded({extended: true}))
 app.use(cors())
 app.use(helmet())
+
+//=============ROUTES================
+app.use('/auth', authRoutes)
 
 mongoose.set('strictPopulate', false)
 //=============START THE SERVER=============
