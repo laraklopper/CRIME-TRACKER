@@ -43,12 +43,12 @@ export default function App() {//export default App.js function component
 
   const navigate = useNavigate()
 
-  const clearSession = () => {
+  /*const clearSession = () => {
     setCurrentUser(null)
     setLoggedIn(false)
     setUserData(MAIN_USER_DATA)
     navigate('/')
-  }
+  }*/
 
   useEffect(() => {
       const fetchUsers = async () => {
