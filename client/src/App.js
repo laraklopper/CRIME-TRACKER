@@ -89,10 +89,19 @@ export default function App() {
           ):(
             <>
               <Route exact path='/' element={
-                <Login loggedIn={loggedIn} currentUser={currentUser}/>
+                <Login 
+                  loggedIn={loggedIn} 
+                  currentUser={currentUser} 
+                  setCurrentUser={setCurrentUser} 
+                  userData={userData} 
+                  setUserData={setUserData} 
+                  setError={setError}/>
               }/>
               <Route path='/reg' element={
-                <Register loggedIn={loggedIn} currentUser={currentUser} setError={setError}/>
+                <Register 
+                  loggedIn={loggedIn} 
+                  currentUser={currentUser} 
+                  setError={setError}/>
               }/>
             </>
           )}
