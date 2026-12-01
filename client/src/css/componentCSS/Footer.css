@@ -47,24 +47,7 @@
     margin: 0px;
     padding: 0px;
 }
-#footerClock{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-    list-style-type: none;
-}
-.footerClockSpan{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-}
+
 #footerLogoutStack{
     display: flex;
     align-items: baseline;
@@ -87,6 +70,41 @@
     margin: 0px;
     padding: 0px;
 }
+/* CLOCK */
+#footerClock{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    list-style-type: none;
+}
+#dateItem,
+#timeItem{
+    display: flex;
+    background-color: transparent;
+    margin: 0px;
+    padding: 0px;
+}
+.clockText{
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+}
+.footerClockSpan{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+/* BUTTON */
+
+
 #logoutBtn{
     width: 100px;
     height: 30px;
