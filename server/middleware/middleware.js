@@ -14,6 +14,8 @@ const secretKey = rawSecretKey || 'secretKey';// Fallback secret key
 const expirationTime = rawExpiration || '12h';// Fallback expiration time
 const jwtAlgorithm = rawAlgorithm || 'HS256';// Fallback JWT algorithm
 
+// Industry standard, balances security and performance
+const SALT_ROUNDS = 10; // Number of hashing rounds 
 //=====CHECK IF ALL THE ENVIRONMENTAL VARIABLES A PRESENT=========
 // Conditional rendering to check if the environmental variables are missing
 if (!rawSecretKey) {
@@ -90,3 +92,117 @@ const checkJwtToken = (req, res, next) => {
         });
     }
 }
+/*===============================
+PASSWORD VALIDATION MIDDLEWARE
+=========================*/
+/*Middleware to hash password before registration or password changes
+ * Expects req.body.password to be present*/
+const hashPassword = async (req, res, next) => {
+    try {
+        const {password, newPassword} = req.body || {};// Extract the password and newPassword from the request body
+        //Conditional rendering for password hashing
+        // Hash password for registration/login
+        if (password && !newPassword) {
+             const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS)// Generate a secure hash of the password using bcrypt
+            req.body.password = hashedPassword; // Replace the plain-text password with the hashed password
+            console.log('[INFO: middleware.js, hashPassword] Password hashed for registration/login'); // Log a message in the console for debugging purposes
+        }
+        // Conditional rendering to check if this is a password update request
+        // Hash new password for password changes
+        if (newPassword) {
+            const hashedNewPassword = await bcrypt.hash(newPassword, SALT_ROUNDS);// Generate a secure hash of the new password
+            req.body.newPassword = hashedNewPassword;// Replace the plain-text new password with its hash
+            console.log('[INFO: hashPassword] New password hashed for update');// Log a message in the console for debugging purposes
+        }
+
+        next();// Call the next middleware or route handler
+    } catch (error) {
+        console.error('[ERROR: middleware.js, hashPassword] Error hashing password:', error.message);// Log an error message in the console for debugging purposes
+        return res.status(500).json({ // Return a 500 (Internal Server Error) status code with a message
+            message: 'Error processing password' //Message
+        });
+    }
+}
+/*Middleware to ensure that the password has a minimum of 
+eight characters and at least one special character*/
+const checkPassword = (req, res, next) => {
+    console.log('[DEBUG: middleware.js checkPassword] Middleware triggered');// Log message in the console for debugging purposes
+
+    // Support both registration (password) and password change (newPassword)
+    const pwd = req.body?.password ?? req.body?.newPassword;
+
+    //Conditional rendering to check if password input is provided
+    if (typeof pwd !== 'string') {
+        console.error('[ERROR: middleware.js, checkPassword]: Password is required');// Log a error message in the console for debugging purposes
+        return res.status(400).json({//Return a 400 (Bad Request) status code with a error message
+             message: 'Password is required.' //Error Message
+            });
+    }
+    // Regular expression used to validate password strength
+    const passwordRegex = /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+
+    //Conditional rendering to test the password against the regular expression
+    if (!passwordRegex.test(pwd)) {
+        console.error('[ERROR: middleware.js, checkPassword] Weak password');//Log an error message in the console for debugging purposes
+        return res.status(400).json(// Respond with a 400 (Bad Request) status and an error message
+            { message: 'Password must be at least 8 characters long and contain one special character.' }//Error message
+        );
+    }
+    return next();// Call the next middleware or route handler
+}
+
+/*====================================
+AGE VALIDATION MIDDLEWARE
+========================*/
+/*Middleware function to check the user's age at registration.
+All users must be USER_MIN_AGE (16) or older. The admin age requirement
+(ADMIN_MIN_AGE) is checked separately by PATCH /auth/setAdmin*/
+const checkAge = (req, res, next) => {
+    console.log('[DEBUG: middleware.js checkAge] Middleware triggered');// Log message in the console for debugging purposes
+    try {
+        const { dateOfBirth } = req.body || {};// Extract the date of birth from the request body
+        console.log('[DEBUG: middleware.js checkAge] Received date of birth:', dateOfBirth);// Log message in the console for debugging purposes
+
+        // Conditional rendering to check if the date of birth is provided in the request body
+        if (!dateOfBirth || typeof dateOfBirth !== 'string') {
+            console.error(`[ERROR: middleware.js, checkAge] Date of Birth is required`);// Log an error message in the console for debugging purposes
+            return res.status(400).json({// Respond with a 400 (Bad Request) status if missing
+                message: 'Date of Birth is required.'//Error Message
+            });
+        }
+
+
+        const dob = new Date(dateOfBirth);// Convert string to JavaScript Date object
+        //Conditional rendering to check if date conversion succeeded
+        if (Number.isNaN(dob.getTime())) {
+            console.error(`[ERROR: middleware.js, checkAge] Invalid Date of Birth format`);// Log a error message in the console for debugging purposes
+            return res.status(400).json({ message: 'Invalid Date of Birth format.' });// Respond with a 400 (Bad Request) status if date of Birth is invalid
+        }
+        const now = new Date();
+        if (dob > now) {
+            console.error(`[ERROR: middleware.js, checkAge]:Date of Birth cannot be in the future.`); // Log a error message in the console for debugging purposes
+            // Respond with a 400 (Bad Request) status if future date
+            return res.status(400).json({
+                message: 'Date of Birth cannot be in the future.'//Error message
+            });
+        }
+        const years = calculateAge(dob);// Calculate the user's age in years
+
+        // Block registration if user is below the minimum age
+        if (years < USER_MIN_AGE) {
+            console.error(// Log a error message in the console for debugging purposes
+                `[ERROR: middleware.js, checkAge]: User is under the minimum age of ${USER_MIN_AGE}.`
+            );
+            return res.status(400).json({ // Respond with a 400 (Bad Request) status
+                message: `You must be at least ${USER_MIN_AGE} years old to register.` //Error Message
+            });
+        }
+
+        // If age validation passes, continue
+        next();// Call the next middleware or route handler
+    } catch (error) {
+        console.error('[ERROR: middleware.js checkAge]', error.message);// Log a error message in the console for debugging purposes
+        return res.status(500).json({ message: 'Internal Server Error' });// Return 500 (Internal Server Error) response
+    }
+}
+module.exports = { checkJwtToken, hashPassword, checkPassword, checkAge };// Export the middleware functions for use in other parts of the application
