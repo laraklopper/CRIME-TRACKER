@@ -7,7 +7,7 @@ import Button from 'react-bootstrap/Button';
 export default function LoginForm() {
   return (
     <form id='loginForm'>
-        <div className='formHeadingBlock'>
+        <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN IN</h3>
         </div>
         <div id='loginInput'>
