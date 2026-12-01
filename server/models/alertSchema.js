@@ -1,0 +1,143 @@
+import mongoose from 'mongoose';
+import { ALERT_STATUSES, addressSchema, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } from '../util/schemaUtil';
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const mediaSchema = new mongoose.Schema(
+  {
+    url: { // storage URL (EXIF already stripped)
+        type: String, 
+        required: true 
+    }, 
+    type: { // images only in v1
+        type: String, 
+        enum: ['image'], 
+        default: 'image' 
+    }, 
+  },
+  { _id: false }
+);
+
+const alertSchema = new mongoose.Schema(
+  {
+    title: { 
+        type: String, 
+        required: true, 
+        trim: true, 
+        maxlength: 120 
+    },
+    description: { 
+        type: String, 
+        required: true, 
+        trim: true, 
+        maxlength: 2000 
+    }, // strip HTML before saving
+    category: { 
+        type: mongoose.SchemaTypes.ObjectId,
+        ref: 'Category', 
+        required: true 
+    },
+    severity: { 
+        type: String, 
+        enum: SEVERITIES, 
+        required: true 
+    },
+    status: { 
+        type: String, 
+        enum: ALERT_STATUSES, 
+        default: 'pending' }, // only 'verified' is broadcast
+    location: { 
+        type: pointSchema, 
+        required: true 
+    }, // where it happened
+    address: {
+     type: addressSchema
+    },
+    // zone: {
+    //      type: mongoose.SchemaTypes.ObjectId, 
+    //      ref: 'Zone' 
+    //     }, // set automatically in pre('save')
+    occurredAt: {
+      type: Date,
+      required: true,
+      validate: { 
+        validator: (d) => d <= new Date(), 
+        message: 'occurredAt cannot be in the future' },
+    },
+    reportedBy: { 
+        type: mongoose.SchemaTypes.ObjectId, 
+        ref: 'User', 
+        required: true 
+    }, // kept even if anonymous
+    isAnonymous: { 
+        type: Boolean, 
+        default: false 
+    }, // hide reporter from the public
+    media: {
+      type: [mediaSchema],
+      default: [],
+      validate: { validator: (m) => m.length <= MAX_MEDIA, message: `max ${MAX_MEDIA} photos` },
+    },
+    // sapsCaseNumber: { type: String, trim: true, maxlength: 40 }, // optional CAS number from the reporter
+    // confirmationCount: { type: Number, default: 0, min: 0 }, // updated by AlertUpdate hook
+    // flagCount: { type: Number, default: 0, min: 0 }, // updated by Flag hook
+    // isHidden: { type: Boolean, default: false }, // auto-hidden after too many flags
+    verifiedBy: { 
+        type: mongoose.SchemaType.ObjectId, 
+        ref: 'User',
+        required: true, 
+    },
+    verifiedAt: Date,
+    resolvedAt: Date,
+    expiresAt: { 
+        type: Date 
+    }, // drops off the live feed — NOT a TTL delete
+  },
+  { timestamps: true }
+);
+
+// ---------- Indexes ----------
+alertSchema.index({ location: '2dsphere' }); // near-me + fan-out queries
+alertSchema.index({ status: 1, occurredAt: -1 }); // public feed
+alertSchema.index({ zone: 1, status: 1, occurredAt: -1 }); // zone feed
+alertSchema.index({ category: 1, occurredAt: -1 }); // trend stats
+alertSchema.index({ reportedBy: 1, createdAt: -1 }); // my reports + rate limiting
+
+// ---------- Hooks ----------
+alertSchema.pre('validate', function () {
+  if (!this.expiresAt && this.occurredAt) {
+    this.expiresAt = new Date(this.occurredAt.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
+  }
+});
+
+// alertSchema.pre('save', async function () {
+//   if (this.isModified('location')) {
+//     const Zone = mongoose.model('Zone'); // looked up at runtime to avoid circular imports
+//     const zone = await Zone.findOne({
+//       boundary: { $geoIntersects: { $geometry: this.location } }, // point inside polygon
+//     }).select('_id');
+//     this.zone = zone?._id; // undefined if outside every zone
+//   }
+//   if (this.isModified('status')) {
+//     if (this.status === 'verified' && !this.verifiedAt) this.verifiedAt = new Date();
+//     if (this.status === 'resolved' && !this.resolvedAt) this.resolvedAt = new Date();
+//   }
+// });
+
+// ---------- Query helpers ----------
+alertSchema.query.live = function () {
+  return this.where({ status: 'verified', isHidden: false, expiresAt: { $gt: new Date() } }); // Alert.find().live()
+};
+
+// ---------- Methods ----------
+// Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is staff or the reporter
+alertSchema.methods.toPublicJSON = function (viewer) {
+  const obj = this.toJSON();
+  const reporterId = String(this.reportedBy?._id ?? this.reportedBy);
+  const canSeeReporter =
+    viewer && (['moderator', 'partner', 'admin'].includes(viewer.role) || String(viewer._id) === reporterId);
+  if (this.isAnonymous && !canSeeReporter) delete obj.reportedBy;
+  delete obj.__v;
+  return obj;
+};
+
+export default mongoose.model('Alert', alertSchema);
