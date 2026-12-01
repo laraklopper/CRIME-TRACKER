@@ -44,7 +44,8 @@ const alertSchema = new mongoose.Schema(
     status: { 
         type: String, 
         enum: ALERT_STATUSES, 
-        default: 'pending' }, // only 'verified' is broadcast
+        default: 'pending' 
+    }, // only 'verified' is broadcast
     location: { 
         type: pointSchema, 
         required: true 
@@ -52,11 +53,7 @@ const alertSchema = new mongoose.Schema(
     address: {
      type: addressSchema
     },
-    // zone: {
-    //      type: mongoose.SchemaTypes.ObjectId, 
-    //      ref: 'Zone' 
-    //     }, // set automatically in pre('save')
-    occurredAt: {
+    alertDate: {
       type: Date,
       required: true,
       validate: { 
@@ -68,29 +65,39 @@ const alertSchema = new mongoose.Schema(
         ref: 'User', 
         required: true 
     }, // kept even if anonymous
+    //Optional field if user who reported the alert wants to be kept anonymous
     isAnonymous: { 
         type: Boolean, 
         default: false 
-    }, // hide reporter from the public
+    }, 
     media: {
       type: [mediaSchema],
       default: [],
-      validate: { validator: (m) => m.length <= MAX_MEDIA, message: `max ${MAX_MEDIA} photos` },
+      validate: { 
+        validator: (m) => m.length <= MAX_MEDIA, 
+        message: `max ${MAX_MEDIA} photos` },
     },
+
     // sapsCaseNumber: { type: String, trim: true, maxlength: 40 }, // optional CAS number from the reporter
-    // confirmationCount: { type: Number, default: 0, min: 0 }, // updated by AlertUpdate hook
+    // confirmationCount: { type: Number, default: 0, min: 0 }, 
     // flagCount: { type: Number, default: 0, min: 0 }, // updated by Flag hook
     // isHidden: { type: Boolean, default: false }, // auto-hidden after too many flags
-    verifiedBy: { 
-        type: mongoose.SchemaType.ObjectId, 
-        ref: 'User',
-        required: true, 
+    alertVerification: { 
+        verifiedBy: {
+            type: mongoose.SchemaType.ObjectId, 
+            ref: 'User',
+            required: true, 
+        },
+        date:{
+            type: Date,
+              validate: { 
+                validator: (d) => d <= new Date(), 
+                message: 'verification cannot be in the future' },
+             }    
     },
-    verifiedAt: Date,
-    resolvedAt: Date,
-    expiresAt: { 
-        type: Date 
-    }, // drops off the live feed — NOT a TTL delete
+    // expiresAt: { 
+    //     type: Date 
+    // }, // drops off the live feed — NOT a TTL delete
   },
   { timestamps: true }
 );
