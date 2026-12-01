@@ -41,10 +41,10 @@ export default function Login({userData, setUserData, loggedIn, currentUser, log
   return (
     <div id='pageContainer'>
         <Header mainHeader={'LOGIN'} loggedIn={loggedIn} currentUser={currentUser}/>
-        <section>
-           <Row>
-        <Col/>
-        <Col xs={5}>
+        <section id='loginSection'>
+           <Row id='loginRow'>
+        <Col id='loginCol1'/>
+        <Col id='loginCol2' xs={5}>
           <div id='loginPanal'>
             <LoginForm
               setUserData={setUserData}
@@ -54,7 +54,7 @@ export default function Login({userData, setUserData, loggedIn, currentUser, log
             />
           </div>
         </Col>
-        <Col/>
+        <Col id='loginCol3'/>
       </Row>
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>

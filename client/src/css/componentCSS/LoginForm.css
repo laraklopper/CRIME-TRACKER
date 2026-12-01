@@ -2,8 +2,75 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 450px;
+    width: 400px;
     margin: 0px;
+    gap: 10px;
     padding: 10px 5px;
     background-color: #777d83;
+}
+#loginInput{
+    background-color: #BFBFBF;
+    padding: 5px;
+    width: 70%;
+    margin: 0px;
+    padding: 10px;
+    border-radius: 8px;
+}
+.loginLabel{
+      font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
+#loginStack1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
+#usernameBlock1{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    align-items: center;
+}
+#loginStack2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
+#passwordBlock1,
+#passwordBlock2{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    align-items: center;
+}
+#loginBtn{
+  width: 180px;
+    height: 40px;
+    color: #000;
+    font-weight: 700;
+    font-family: "Roboto Mono", monospace;
+    display: flex;
+    letter-spacing: 2px;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    color: #000;
+    align-items: center;
+    border: solid 2px #323A42;
+}
+#loginBtn:hover{
+    color: #E8F0F6;
+    background:#323A42
 }

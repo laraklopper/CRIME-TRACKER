@@ -1,8 +1,38 @@
-#loginSection, 
+#loginSection{
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #7d9157;
+} 
+#loginPanal{
+    width: 500px;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+#loginRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#loginCol2{
+    margin: 0px;
+    padding: 10px 0px;
+}
+#loginCol1,#loginCol3{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+
 #regisSection{
     margin: 0px;
     padding: 0px;
     width: 100%;
+    background-color: #7d9157;
 }
 #regisRow{
     width: 100%;

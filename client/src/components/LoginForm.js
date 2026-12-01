@@ -1,9 +1,9 @@
-import React, {useState} from 'react'
+import React, {useMemo, useState} from 'react'
 import '../css/componentCSS/LoginForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Eye, EyeOff } from 'lucide-react';
+import { Bug, Eye, EyeOff } from 'lucide-react';
 
 export default function LoginForm({
   userData, 
@@ -12,6 +12,25 @@ export default function LoginForm({
   loading
 }) {
   const [showPassword, setShowPassword] = useState(false);
+  const [showPswdMsg, setShowPswdMsg] = useState(false);
+  const [usernameMsg, setUsernameMsg] = useState(false);
+  const [touched, setTouched] = useState({
+    username: false,
+    password: false
+  });
+
+  const usernameEmpty = useMemo(() => 
+  () => !String(userData.username || '').trim(),
+  [userData.username]
+  )
+  const passwordEmpty = useMemo(() => 
+  () => !String(userData.password || '').trim()
+  [userData.password]
+  )
+
+  const showUsernameError = touched.username && usernameEmpty;
+  const showPasswordError = touched.password && passwordEmpty;
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -21,8 +40,23 @@ export default function LoginForm({
     }));
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    submitLogin();
+  }
+
+  // ========= IDs USED BY aria-labelledby / aria-describedby =========
+  // Keeps ARIA references stable and readable
+  const formTitleId = 'loginFormTitle';
+  const usernameHelpId = 'loginUsernameHelp';
+  const passwordHelpId = 'loginPasswordHelp';
+  // error IDs (for aria-describedby)
+  const usernameErrorId = 'loginUsernameError';
+  const passwordErrorId = 'loginPasswordError';
+
   return (
-    <form id='loginForm' method='POST'>
+    <form id='loginForm' method='POST' onSubmit={handleSubmit} aria-labelledby={formTitleId} aria-busy={loading}>
+    <p className='visually-hidden' id={formTitleId}>LOGIN FORM</p>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN IN</h3>
         </div>
@@ -30,20 +64,72 @@ export default function LoginForm({
             <Stack gap={3} id='loginStack1'>
       <div className="p-2" id='usernameBlock1'>
         <label className='loginLabel'>USERNAME:</label>
+        <input 
+        className='input'
+          placeholder='USERNAME'
+          id='loginUsername'
+          required
+          autoComplete='username'
+          name='username'
+          value={userData.username}
+          onChange={handleInputChange}
+          // ARIA ATTRIBUTES:
+          aria-label='Login Username Input'
+          aria-required='true'
+          aria-invalid={showUsernameError ? 'true': 'false'}
+          aria-describedby={[
+            usernameMsg ? usernameHelpId : null,
+            showUsernameError ? usernameErrorId : null,
+          ]
+          .filter(Boolean)
+          .join('')}
+        />
       </div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
+      {showUsernameError && (
+        <div className="p-2" id={usernameErrorId} aria-live='assertive'>
+        <span className='errorSpan'>
+        <Bug color='#B82C3A' aria-hidden='true' focusable='false'/>
+          <p id='errorText'>Username is required.</p>
+        </span>
+      </div>
+      )}
+      {usernameMsg && (
+        <div className="p-2" id={usernameHelpId} aria-live='polite'>
+          <p id='helpText'>Please enter your username.</p>    
+      </div>
+      )}
     </Stack>
         <Stack gap={3} id='loginStack2'>
       <div className="p-2" id='passwordBlock1'>
         <label 
           className='loginLabel'
-          required
+          >PASSWORD:</label>
+          <input
+          className='input'
+          id='loginPswd'
+           required
+           placeholder='PASSWORD'
+           autoComplete='current-password'
           name='password'
           value={userData.password}
           type={showPassword ? 'text' : 'password'}
           onChange={handleInputChange}
-          >PASSWORD:</label>
+           onFocus={() => setShowPswdMsg(true)}
+                onBlur={() => {
+                  setShowPswdMsg(false)
+                  setTouched((prev) => ({ ...prev, password: true }))
+                }}
+                //ARIA ATTRIBUTES:
+                aria-label='password'
+                aria-required="true"
+                aria-invalid={showPasswordError ? 'true' : 'false'}
+                aria-describedby={[
+                  showPswdMsg ? passwordHelpId : null,
+                  showPasswordError ? passwordErrorId : null,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+          />
       </div>
       <div className="p-2" id='passwordBlock2'>
         <Button
@@ -68,13 +154,33 @@ export default function LoginForm({
           </>
         )}</Button>
       </div>  
-      {/* <div className="p-2"></div> */}
-      {/* <div className="p-2"></div> */}
+      {/* password error message */}
+          {showPasswordError && (
+            <div id={passwordErrorId} aria-live='assertive'>
+              <p className='loginErrorMessage'>
+                <Bug size={20} fontWeight={900} aria-hidden='true' focusable='false' />Password is required</p>
+            </div>
+          )}
+          {/* password help message */}
+          {showPswdMsg && (
+            <div className="p-2" id={passwordHelpId} aria-live='polite'>
+              <p className='loginHelpMessage'>We will never share your password</p>
+            </div>
+          )}
     </Stack>
         </div>
         <div id='loginBtnBlock'>
-            <Button>
-                LOGIN
+            <Button
+            id='loginBtn'
+            variant='light'
+            type='submit'
+            disabled={loading}
+            // ARIA ATTRIBUTES:
+            aria-busy={loading}
+            aria-label={loading ? 'LOGGING IN...' : 'LOGIN'}
+            aria-disabled={loading}
+            >
+                {loading ? 'LOGGING IN...' : 'LOGIN'}
             </Button>
         </div>
     </form>
