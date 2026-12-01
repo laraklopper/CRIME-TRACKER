@@ -109,11 +109,11 @@ const alertSchema = new mongoose.Schema({
 );
 
 // ---------- Indexes ----------
-alertSchema.index({ location: '2dsphere' }); // near-me + fan-out queries
-alertSchema.index({ status: 1, occurredAt: -1 }); // public feed
-alertSchema.index({ zone: 1, status: 1, occurredAt: -1 }); // zone feed
-alertSchema.index({ category: 1, occurredAt: -1 }); // trend stats
-alertSchema.index({ reportedBy: 1, createdAt: -1 }); // my reports + rate limiting
+// alertSchema.index({ location: '2dsphere' }); // near-me + fan-out queries
+// alertSchema.index({ status: 1, occurredAt: -1 }); // public feed
+// alertSchema.index({ zone: 1, status: 1, occurredAt: -1 }); // zone feed
+// alertSchema.index({ category: 1, occurredAt: -1 }); // trend stats
+// alertSchema.index({ reportedBy: 1, createdAt: -1 }); // my reports + rate limiting
 
 // ---------- Hooks ----------
 alertSchema.pre('validate', function () {
