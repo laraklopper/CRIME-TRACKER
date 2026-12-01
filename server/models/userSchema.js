@@ -121,7 +121,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['RENTER', 'RENTAL RESIDENT', 'OWNER', 'RESIDENT'],
         required: [true, 'Residential/ownership status is required'],
-        default: Resident,//default to resident
+        default: 'RESIDENT',//default to resident
      },
     // Field for user reputation
      reputation: {
@@ -150,17 +150,55 @@ const userSchema = new mongoose.Schema({
         default: false,
     },
      /*Required field to allow all users
-    to see fullName, and contact details */
-    dataConsent: {
-        type: Boolean,
-        required: [true,'Consent for to allow users to see your contact details and fullName is required']
+    to see either fullName or contactNumber, address or all three. This is to protect user privacy
+     and allow users to control what information they share with all other users. */
+    consentToShare: {
+        fullName: {
+            type: Boolean,
+            default: false,
+        },
+        contactDetails: {
+            type: Boolean,
+            default: false,
+        },
+        address: {
+            type: Boolean,
+            default: false,
+        },
+        residentialStatus: {
+            type: Boolean,
+            default: false,
+        },
     },
-    // optional data consent
-    /*OptionL consent to allow users to see address
-    and residential status data */
-    optionalDataConsent:{
+    /*users must give admin users consent to see fullName, 
+    contactDetails, address and residentialStatus*/
+    adminDataConsent: {
         type: Boolean,
-        default: false,
+        required: [true, 'Consent for admin users to see your details is required'],
+        validate: {
+            validator: (v) => v === true,
+            message: 'You must consent to admin users seeing your details to register'
+        }
+    },
+    // =========NESTED BAN OBJECt==============
+    ban: {// optional: temporary ban, auto-lifted after this date
+        isBanned: { 
+            type: Boolean, 
+            default: false
+         },// true if the user is currently banned
+        reason: { //reason given for ban
+            type: String, 
+            maxlength: 300,
+            required: [true, 'reason for ban is required']
+         }, // shown to admin and banned user
+        bannedBy: { 
+            type: mongoose.SchemaTypes.ObjectId, 
+            ref: 'User' 
+        }, // which admin
+        bannedAt:{ type: Date }, // when the ban was applied
+  until: { 
+    type: Date,
+ } 
     },
    
 }, {
