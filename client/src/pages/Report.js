@@ -1,5 +1,7 @@
 import React from 'react'
+import '../css/pagesCSS/PageSetup.css'
 import Header from '../components/Header'
+import Footer from '../components/Footer'
 
 export default function Report(
   {
@@ -9,8 +11,9 @@ export default function Report(
   }
 ) {
   return (
-    <div>
+    <div id='pageContainer'>
       <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
+      <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
 }
