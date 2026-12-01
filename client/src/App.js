@@ -4,7 +4,7 @@
 - manages the state of the application, including user authentication and error handling.
  */
 //IMPORT REQUIRED LIBRARIES AND COMPONENTS:
-import React, { useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 // IMPORT CSS STYLESHEETS:
 import './App.css'
 // BOOTSTRAP COMPONENTS:
@@ -30,41 +30,104 @@ import VerifyReports from './pages/VerifyReports';
 import Users from './pages/Users';
 //IMPORT ICONS FROM LUCIDE-REACT:
 import { Bug } from 'lucide-react';
-
+import { MAIN_USER_DATA } from './util/userUtil';
 
 //========MAIN APP FUNCTION========
 export default function App() {//export default App.js function component
   //======STATE VARIABLES======
   const [users, setUsers] = useState([])//State to hold the list of users
   const [currentUser, setCurrentUser] = useState(null)//State to hold the currently logged-in user
-    const [userData, setUserData] = useState({//State to hold the login form data
-      username: '',
-      fullName: {
-        firstName: '',
-        lastName: ''
-      },
-      dateOfBirth: '',
-      contactDetails: {
-        email: '',
-        phoneNumber: '',
-      },
-      address:{
-        line1: '',
-        line2:'',
-        city: '',
-        province: '',
-      },
-      residentialStatus: '',
-      reputation: '',
-      admin:false,
-      dataConsent: false,
-      optionalDataConsent: false,
-      password: '',
-  })
+  const [userData, setUserData] = useState(MAIN_USER_DATA)//State to hold the login form data
   const [loggedIn, setLoggedIn] = useState(false)//State to hold the login status of the user
   const [error, setError] = useState(null)//State to hold the error message shown in the global error banner (null hides it)
 
   const navigate = useNavigate()
+
+  const clearSession = () => {
+    setCurrentUser(null)
+    setLoggedIn(false)
+    setUserData(MAIN_USER_DATA)
+    navigate('/')
+  }
+
+  useEffect(() => {
+      const fetchUsers = async () => {
+        try {
+          const token = localStorage.getItem('token')
+          if(!loggedIn || !token) return
+          const response = await fetch('http://localhost:3001/users/fetchUsers',{
+            method: 'GET',
+            mode:'cors',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            }
+          })
+          const fetchedUsers = await response.json().catch(() => ({}));
+         if (!response.ok) throw new Error(fetchedUsers?.message || fetchedUsers?.error || 'Failed to fetch users');
+         if(Array.isArray(fetchedUsers)) {
+          setUsers(fetchedUsers)
+          setError(null)
+          console.log(`[SUCCESS: App.js] Fetched ${fetchedUsers.length} users`)
+         } else {
+          throw new Error('Invalid response format: expected an array of users');
+         }
+        } catch (error) {
+          setError(error.message)
+          console.error(`[ERROR: App.js] ${error.message}`)
+        }}
+
+        const fetchCurrentUser = async () => {
+          try {
+            const token = localStorage.getItem('token')
+            if(!loggedIn || !token) return
+            const response = await fetch('http://localhost:3001/user/currentUser',{
+              method: 'GET',
+              mode:'cors',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+              }
+              })
+              const fetchedUser = await response.json().catch(() => ({}));
+              if (!response.ok) {
+                throw new Error(fetchedUser?.message || fetchedUser?.error || 'Failed to fetch current user');
+              }
+              if (fetchedUser && typeof fetchedUser === 'object' && !fetchedUser.error) {
+                setCurrentUser(fetchedUser)
+                setError(null)
+                console.log('[SUCCESS: App.js] Fetched current user data');
+              } else {
+                throw new Error('Invalid data format received from server');
+              }
+      
+      } catch (error) {
+        console.error('Error fetching current user data:', error.message);
+        setError(`Error fetching current user data: ${error.message}`);
+      }
+    }
+    //Conditional rendering to check if the user is logged in before fetching data
+      if(loggedIn) {
+        fetchUsers()
+        fetchCurrentUser()
+      }
+  },[loggedIn ])
+
+  const logout = useCallback(() => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('username')
+    localStorage.removeItem('loggedIn')
+    setLoggedIn(false)
+    setError('');// Clear any existing error messages
+    setUserData()
+    setUserData({//Reset the userData
+      username: '',
+      password: ''
+    })
+      /*Use the navigate function to redirect the
+    user to the login page after logging out*/
+    navigate('/')
+  },[navigate])
   return (
     <>
       <Container id='appContainer' role='main'>
@@ -72,12 +135,10 @@ export default function App() {//export default App.js function component
         <Col id='errorCol1'/>
         <Col xs={5} id='errorCol2'>
           <div id='errorBlock'>
-            {error && (
               <span className='errorSpan'>
                 <Bug aria-hidden='true' focusable='false'/>
                 <p id='errorText'>{error}</p>
               </span>
-            )}
           </div>
         </Col>
         <Col id='errorCol3'/>
