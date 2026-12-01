@@ -5,8 +5,9 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import LoginForm from '../components/LoginForm';
+import Footer from '../components/Footer';
 
-export default function Login({userData, setUserData, loggedIn, currentUser, setCurrentUser, setError}) {
+export default function Login({userData, setUserData, loggedIn, currentUser, logout, setCurrentUser, setError}) {
   const [loading, setLoading] = useState(false )
 
   const submitLogin = useCallback(async () => {
@@ -56,6 +57,7 @@ export default function Login({userData, setUserData, loggedIn, currentUser, set
         <Col/>
       </Row>
         </section>
+        <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
 }

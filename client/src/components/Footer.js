@@ -1,4 +1,5 @@
 import React from 'react'
+import '../css/componentCSS/Footer.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -12,16 +13,71 @@ export default function Footer(
     }
 ) {
   return (
-    <footer>
+    <footer id='footer'>
         {loggedIn ?(
             <div className='footerPanal'>
-                
+                <Row id='footerRow1'>
+                    <Col id='footerCol1'>
+                        <Stack direction="horizontal" gap={3} id='footerTimeStack'>
+      <div className="p-2">
+        {/* DATE AND TIME */}
+      </div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
+                    </Col>
+                </Row>
+                <Row id='footerRow2'>
+                    <Col id='footerLogoutCol'>
+                    <Stack direction="horizontal" gap={3} id='footerLogoutStack'>
+      <div className="p-2">First item</div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">
+        <Button variant="warning" onClick={logout}>
+            LOGOUT
+        </Button>
+      </div>
+    </Stack>
+                    </Col>
+                </Row>
+                <Row id='footerRow3'>
+        <Col id='copyRightCol1'/>
+        <Col Col xs={12} md={8} id='copyRightCol2'>
+            <span id='footerCopyRightSpan'>
+            {/* copyright notice */}
+                <p className='copyRightText'>© 2026 Crime Tracker. All rights reserved.</p>
+            </span>
+        </Col>
+        <Col id='copyRightCol3'/>
+      </Row>
+
 
             </div>
 
         ): (
             <div className='footerPanal'>
-
+    <Row id='footerRow1'>
+                    <Col id='footerTimeCol'>
+ <Stack direction="horizontal" gap={3} id='footerTimeStack'>
+      <div className="p-2">{/* DATE AND TIME */}</div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2"></div>
+    </Stack>
+                    </Col>
+                </Row>
+                <Row id='footerRow2'>
+                    <Col id='footerCol2'></Col>
+                </Row>
+                <Row id='footerRow3'>
+        <Col id='copyrightCol1'>1 of 3</Col>
+        <Col Col xs={12} md={8} id='copyrightCol2'>
+            <span id='footerCopyRightSpan'>
+            {/* copyright notice */}
+                <p className='copyRightText'>© 2026 Crime Tracker. All rights reserved.</p>
+            </span>
+        </Col>
+        <Col id='copyrightCol3'/>
+      </Row>
             </div>
 
         )}

@@ -178,7 +178,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/manageUsers' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <Users currentUser={currentUser} loggedIn={loggedIn}/>
+                  <Users currentUser={currentUser} loggedIn={loggedIn} users={users}/>
                 </ProtectedAdminRoute>
               }/>
             </>
@@ -190,11 +190,13 @@ export default function App() {//export default App.js function component
                   currentUser={currentUser} 
                   setCurrentUser={setCurrentUser} 
                   userData={userData} 
+                  logout={logout}
                   setUserData={setUserData} 
                   setError={setError}/>
               }/>
               <Route path='/reg' element={
                 <Register 
+                logout={logout}
                   loggedIn={loggedIn} 
                   currentUser={currentUser} 
                   setError={setError}/>

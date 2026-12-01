@@ -1,0 +1,71 @@
+#footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #06677A;
+}
+.footerPanal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+
+#footerRow1, #footerRow2,
+#footerRow3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#footerCol1{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#footerLogoutCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#footerCopyrightCol1,
+
+#footerCopyrightCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#footerCopyrightCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#footerLogoutStack{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#footerCopyRightSpan{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+.copyRightText{
+    font-family: "Roboto Condensed", sans-serif;
+    letter-spacing: 1px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0px;
+    padding: 0px;
+}

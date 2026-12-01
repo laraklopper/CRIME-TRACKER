@@ -6,11 +6,13 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import RegistrationForm from '../components/RegistrationForm'
 import { useNavigate } from 'react-router-dom';
+import Footer from '../components/Footer';
 
 export default function Register(
    {
     loggedIn,
     currentUser,
+    logout,
     setError
   }
 ) {
@@ -87,6 +89,7 @@ export default function Register(
         </Col>
       </Row>
       </section>
+      <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
 }
