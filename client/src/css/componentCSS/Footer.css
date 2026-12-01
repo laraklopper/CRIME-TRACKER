@@ -47,6 +47,32 @@
     margin: 0px;
     padding: 0px;
 }
+#footerTimeList{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    list-style-type: none;
+}
+#footerTimeList > li{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#footerTimeList > li > span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
 #footerLogoutStack{
     display: flex;
     align-items: baseline;

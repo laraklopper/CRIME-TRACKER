@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import '../css/componentCSS/Footer.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
+import { CalendarRange, Clock } from 'lucide-react';
+import { dateDisplay, timeDisplay } from '../util/dateUtil';
 
 export default function Footer(
     {
@@ -12,6 +14,15 @@ export default function Footer(
         logout
     }
 ) {
+    const [date, setDate] = useState(new Date())
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setDate(new Date())
+        }, 10000);
+        return () => clearInterval(timer)
+
+    },[])
   return (
     <footer id='footer'>
         {loggedIn ?(
@@ -20,10 +31,24 @@ export default function Footer(
                     <Col id='footerCol1'>
                         <Stack direction="horizontal" gap={3} id='footerTimeStack'>
       <div className="p-2">
-        {/* DATE AND TIME */}
+          <ul id='footerTimeList'>
+        <li>
+            <span className='footerDateSpan'>
+              <CalendarRange/>
+                <h6 className='clockText'>{dateDisplay(date)}</h6>
+            </span>
+            </li>
+            <li>
+            <span className='footerTimeSpan'>
+                <Clock/>
+                <h6 className='clockText'>{timeDisplay(date)}</h6>
+                </span>
+            </li>
+            
+        </ul>
       </div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2 ms-auto"></div>
+      <div className="p-2"></div>
     </Stack>
                     </Col>
                 </Row>
@@ -59,7 +84,22 @@ export default function Footer(
     <Row id='footerRow1'>
                     <Col id='footerTimeCol'>
  <Stack direction="horizontal" gap={3} id='footerTimeStack'>
-      <div className="p-2">{/* DATE AND TIME */}</div>
+      <div className="p-2">
+        <ul id='footerTimeList'>
+        <li>
+            <span className='footerDateSpan'>
+              <CalendarRange/>
+                <h6 className='clockText'>{dateDisplay(date)}</h6>
+            </span>
+            </li>
+            <li>
+            <span className='footerTimeSpan'>
+                <Clock/>
+                <h6 className='clockText'>{timeDisplay(date)}</h6>
+                </span>
+            </li>
+        </ul>
+      </div>
       <div className="p-2 ms-auto"/>
       <div className="p-2"></div>
     </Stack>
