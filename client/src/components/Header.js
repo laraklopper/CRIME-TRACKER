@@ -32,7 +32,7 @@ export default function Header(
                 <Row id='headerRow3'>
                     <Col id='navCol1'/>
                     <Col xs={12} md={8} id='navCol2'>
-                    <div>
+                    <div id='navDiv'>
                         <nav id='navigation'>
                             <ul id='navbar'>
                             <Stack gap={3} id='navStack'>

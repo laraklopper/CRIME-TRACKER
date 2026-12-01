@@ -24,6 +24,20 @@
     margin: 0px;
     padding: 0px;
 }
+#navCol1,
+#navCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#navCol2{
+    margin: 0px;
+    padding: 0px;
+}
+#navDiv{
+    padding: 10px 0px;
+    margin: 0px;
+    width: 100%;
+}
 .headingSpan{
     display: flex;
     flex-direction: column;

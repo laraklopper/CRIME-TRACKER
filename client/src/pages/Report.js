@@ -1,5 +1,6 @@
 import React from 'react'
 import '../css/pagesCSS/PageSetup.css'
+import '../css/pagesCSS/Reports.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
