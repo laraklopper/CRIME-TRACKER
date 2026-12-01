@@ -118,12 +118,9 @@ export default function App() {//export default App.js function component
     localStorage.removeItem('username')
     localStorage.removeItem('loggedIn')
     setLoggedIn(false)
+    setCurrentUser(null)// Clear the logged-in user
     setError('');// Clear any existing error messages
-    setUserData()
-    setUserData({//Reset the userData
-      username: '',
-      password: ''
-    })
+    setUserData(MAIN_USER_DATA)//Reset the login form data
       /*Use the navigate function to redirect the
     user to the login page after logging out*/
     navigate('/')
@@ -190,8 +187,9 @@ export default function App() {//export default App.js function component
                 <Login 
                   loggedIn={loggedIn} 
                   currentUser={currentUser} 
-                  setCurrentUser={setCurrentUser} 
-                  userData={userData} 
+                  setCurrentUser={setCurrentUser}
+                  setLoggedIn={setLoggedIn}
+                  userData={userData}
                   logout={logout}
                   setUserData={setUserData} 
                   setError={setError}/>

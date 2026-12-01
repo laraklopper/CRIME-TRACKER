@@ -95,6 +95,18 @@ const checkJwtToken = (req, res, next) => {
     }
 }
 
+/*Helper function to create a signed JWT for a logged-in user.
+The payload is what checkJwtToken attaches to req.user*/
+const generateToken = (user) => jwt.sign(
+    {
+        userId: user._id.toString(),
+        username: user.username,
+        isAdmin: user.admin === true,
+    },
+    secretKey,
+    { expiresIn: expirationTime, algorithm: jwtAlgorithm }
+);
+
 /*================================
 REQUEST LIMIT MIDDLEWARE
 ===============================*/
@@ -209,6 +221,18 @@ const checkPassword = (req, res, next) => {
 /*====================================
 AGE VALIDATION MIDDLEWARE
 ========================*/
+// Helper function to calculate a person's age in full years from a Date object
+const calculateAge = (dob) => {
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    // Subtract a year if the birthday has not happened yet this year
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+    return age;
+}
+
 /*Middleware function to check the user's age at registration.
 All users must be USER_MIN_AGE (16) or older. The admin age requirement
 (ADMIN_MIN_AGE) is checked separately by PATCH /auth/setAdmin*/
@@ -262,4 +286,4 @@ const checkAge = (req, res, next) => {
 }
 
 //Export middleware functions for use in other parts of the application
-module.exports = { checkJwtToken, hashPassword, checkPassword, checkAge, loginRateLimiter, generalRateLimiter };// Export the middleware functions for use in other parts of the application
+module.exports = { checkJwtToken, generateToken, hashPassword, checkPassword, checkAge, loginRateLimiter, generalRateLimiter };// Export the middleware functions for use in other parts of the application

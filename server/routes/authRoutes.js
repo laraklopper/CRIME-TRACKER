@@ -8,18 +8,21 @@ auth/login auth/register routes do not require a <Bearer> header for user author
 const express = require('express')
 const router = express.Router()
 const User = require('../models/userSchema');
-const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword } = require('./middleware');
+const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword, generateToken } = require('./middleware');
 
 router.post('/login', loginRateLimiter, async (req, res) => {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
+    // Both fields must be non-empty strings (also blocks query objects like {"$ne": ""})
+    if (typeof username !== 'string' || typeof password !== 'string' || !username.trim() || !password) {
+        return res.status(400).json({ message: 'Username and password are required' });
+    }
     try {
-        const user = await User.findOne({ username
-, password });
+        // Plaintext password comparison during development (password is select:false, so it is not returned)
+        const user = await User.findOne({ username: username.trim(), password });
         if (!user) {
             return res.status(401).json({ message: 'Invalid username or password' });
         }
-        // Generate a token (for simplicity, using a dummy token here)
-        const token = 'dummy-token'; //
+        const token = generateToken(user);// Signed JWT, verified by checkJwtToken on protected routes
         res.json({ message: 'Login successful', token, user });
     } catch (error) {
         console.error('Error during login:', error);
@@ -28,9 +31,29 @@ router.post('/login', loginRateLimiter, async (req, res) => {
 });
 
 router.post('/register', generalRateLimiter, checkAge, checkPassword, async (req, res) => {
-  const newUserData = req.body;
+  const {
+    username, fullName, dateOfBirth, contactDetails, address,
+    residentialStatus, password, consentToShare, adminDataConsent,
+  } = req.body || {};
+  /*Only copy the fields a user may set at registration, so a client
+  cannot send admin, reputation or ban values*/
+  const newUserData = {
+    username,
+    fullName,
+    dateOfBirth,
+    contactDetails,
+    address,
+    residentialStatus,
+    password,
+    consentToShare: {
+      fullName: consentToShare?.fullName === true,
+      contactDetails: consentToShare?.contactDetails === true,
+      address: consentToShare?.address === true,
+    },
+    adminDataConsent: adminDataConsent === true,
+  };
   try {
-    const existingUser = await User.findOne({ username: newUserData.username });
+    const existingUser = await User.findOne({ username });
     if (existingUser) {
       return res.status(400).json({ message: 'Username already exists' });
     }
@@ -38,7 +61,18 @@ router.post('/register', generalRateLimiter, checkAge, checkPassword, async (req
     await newUser.save();
     res.status(201).json({ message: 'User registered successfully' });
   }
-    catch (error) {
+  catch (error) {
+    // Schema validation failed: return the first readable message
+    if (error.name === 'ValidationError') {
+      const firstError = Object.values(error.errors)[0];
+      return res.status(400).json({ message: firstError?.message || 'Invalid registration details' });
+    }
+    // Unique index violation (username or contact number already registered)
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0] || 'field';
+      const label = field.includes('contactNumber') ? 'Contact number' : 'Username';
+      return res.status(400).json({ message: `${label} is already registered` });
+    }
     console.error('Error during registration:', error);
     res.status(500).json({ message: 'Internal server error' });
   } });

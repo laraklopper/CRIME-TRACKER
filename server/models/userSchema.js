@@ -41,7 +41,7 @@ const userSchema = new mongoose.Schema({
             lowercase: true,
             trim: true,
             validate: {
-                validator: (v) => emailRegex(v),
+                validator: (v) => emailRegex.test(v),
                 message: (props) => `${props.value} is not a valid email address`,
             },
         },
@@ -52,7 +52,7 @@ const userSchema = new mongoose.Schema({
             unique: true,
             trim: true,
             validate: {
-                validator: (v) => phoneRegex(v),
+                validator: (v) => phoneRegex.test(v),
                 message: 'Invalid South African contact number (e.g., +27 82 123 4567 or 082 123 4567)' 
             }
         },
@@ -189,7 +189,8 @@ const userSchema = new mongoose.Schema({
         reason: { //reason given for ban
             type: String, 
             maxlength: 300,
-            required: [true, 'reason for ban is required']
+            // Only required when the user is actually banned
+            required: [function () { return this.ban?.isBanned === true; }, 'reason for ban is required']
          }, // shown to admin and banned user
         bannedBy: { 
             type: mongoose.SchemaTypes.ObjectId, 

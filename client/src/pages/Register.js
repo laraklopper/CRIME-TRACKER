@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import RegistrationForm from '../components/RegistrationForm'
 import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { initialUserData } from '../util/formUtil';
 
 export default function Register(
    {
@@ -16,30 +17,7 @@ export default function Register(
     setError
   }
 ) {
-  const [newUserData, setNewUserData] = useState({
-      username: '',
-  fullName: {
-    firstName: '',
-    lastName: ''
-  },
-  dateOfBirth: '',
-  contactDetails: {
-    email: '',
-    phoneNumber: '',
-  },
-  address:{
-    line1: '',
-    line2:'',
-    city: '',
-    province: '',
-  },
-  residentialStatus: '',
-  reputation: '',
-  admin:false,
-  dataConsent: false,
-  optionalDataConsent: false,
-  password: '',
-  })
+  const [newUserData, setNewUserData] = useState(initialUserData)
   const [loading, setLoading] = useState(false)
 
   const navigate = useNavigate()
@@ -47,19 +25,28 @@ export default function Register(
     try {
       setError(null)
       setLoading(true)
-      const response = await fetch('http://localhost:3001/user/register',{
+      // Optional line 2: send nothing rather than an empty string (schema minlength is 2)
+      const line2 = newUserData.address.line2.trim()
+      const payload = {
+        ...newUserData,
+        address: {
+          ...newUserData.address,
+          line2: line2 || undefined,
+        },
+      }
+      const response = await fetch('http://localhost:3001/auth/register',{
         method: 'POST',
         mode:'cors',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(newUserData)
+        body: JSON.stringify(payload)
       })
 
        const data = await response.json().catch(() => ({}));
 
        if (response.ok) {
-        setNewUserData('')
+        setNewUserData(initialUserData())
         navigate('/')
        } else {
         setError(data.message || 'Registration failed. Please try again')

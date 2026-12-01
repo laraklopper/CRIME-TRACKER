@@ -45,6 +45,8 @@ export default function LoginForm({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setTouched({ username: true, password: true });// Show inline errors for any empty field
+    if (usernameEmpty || passwordEmpty) return;// Don't send the request with missing fields
     submitLogin();
   }
 
@@ -66,8 +68,8 @@ export default function LoginForm({
         <div id='loginInput'>
             <Stack gap={3} id='loginStack1'>
       <div className="p-2" id='usernameBlock1'>
-        <label className='loginLabel'>USERNAME:</label>
-        <input 
+        <label className='loginLabel' htmlFor='loginUsername'>USERNAME:</label>
+        <input
         className='input'
           placeholder='USERNAME'
           id='loginUsername'
@@ -76,13 +78,13 @@ export default function LoginForm({
           name='username'
           value={userData.username}
           onChange={handleInputChange}
+          onFocus={() => setUsernameMsg(true)}
           onBlur={() => {
                 setUsernameMsg(false)
                 setTouched((prev) => ({ ...prev, username: true }))
               }}
               inputMode='text'
           // ARIA ATTRIBUTES:
-          aria-label='Login Username Input'
           aria-required='true'
           aria-invalid={showUsernameError ? 'true': 'false'}
           aria-describedby={[
@@ -90,7 +92,7 @@ export default function LoginForm({
             showUsernameError ? usernameErrorId : null,
           ]
           .filter(Boolean)
-          .join('')}
+          .join(' ') || undefined}
         />
       </div>
       {showUsernameError && (
@@ -109,8 +111,9 @@ export default function LoginForm({
     </Stack>
         <Stack gap={3} id='loginStack2'>
       <div className="p-2" id='passwordBlock1'>
-        <label 
+        <label
           className='loginLabel'
+          htmlFor='loginPswd'
           >PASSWORD:</label>
           <input
           className='input'
@@ -128,7 +131,6 @@ export default function LoginForm({
                   setTouched((prev) => ({ ...prev, password: true }))
                 }}
                 //ARIA ATTRIBUTES:
-                aria-label='password'
                 aria-required="true"
                 aria-invalid={showPasswordError ? 'true' : 'false'}
                 aria-describedby={[
@@ -136,29 +138,27 @@ export default function LoginForm({
                   showPasswordError ? passwordErrorId : null,
                 ]
                   .filter(Boolean)
-                  .join(' ')}
+                  .join(' ') || undefined}
           />
       </div>
       <div className="p-2" id='passwordBlock2'>
         <Button
         variant='warning'
         id='showPswdBtn'
-        onClick={() => setShowPassword(!showPassword)}
+        onClick={() => setShowPassword((prev) => !prev)}
         type='button'
         // ARIA ATTRIBUTES:
         aria-pressed={showPassword}
-        aria-label={showPassword ? 'Hide password' : 'Show password'}
-        aria-expanded={showPassword}
-        aria-controls='passwordInput'
+        aria-controls='loginPswd'
         >{showPassword ? (
           <>
             HIDE PASSWORD
-            <EyeOff/>
+            <EyeOff aria-hidden='true'/>
           </>
         ) : (
           <>
             SHOW PASSWORD
-            <Eye/>
+            <Eye aria-hidden='true'/>
           </>
         )}</Button>
       </div>  
@@ -183,10 +183,6 @@ export default function LoginForm({
             variant='light'
             type='submit'
             disabled={loading}
-            // ARIA ATTRIBUTES:
-            aria-busy={loading}
-            aria-label={loading ? 'LOGGING IN...' : 'LOGIN'}
-            aria-disabled={loading}
             >
                 {loading ? 'LOGGING IN...' : 'LOGIN'}
             </Button>
