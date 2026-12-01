@@ -30,14 +30,14 @@ export default function Header(
                     <Col id='headingCol3'/>
                 </Row>
                 <Row id='headerRow3'>
-                    <Col/>
-                    <Col xs={12} md={8}>
+                    <Col id='navCol1'/>
+                    <Col xs={12} md={8} id='navCol2'>
                     <div>
-                        <nav>
-                            <ul>
-                            <Stack gap={3}>
+                        <nav id='navigation'>
+                            <ul id='navbar'>
+                            <Stack gap={3} id='navStack'>
                             {currentUser && (
-                            <div className="p-2">
+                            <div className="p-2" id='navBlock1'>
                                 <li className='linkItem'>
                                     <NavLink to={'/'} className='refLink'>DASH BOARD</NavLink>
                                 </li>
@@ -53,7 +53,7 @@ export default function Header(
                             </div>
                             )}
                             {currentUser.admin && (
-                                <div className="p-2">
+                                <div className="p-2" id='navBlock2'>
                                     <li>
                                         <NavLink to={'/manageAlerts'} className='refLink'>MANAGE ALERTS</NavLink>
                                     </li>
@@ -70,7 +70,7 @@ export default function Header(
                         </nav>
                     </div>
         </Col>
-        <Col/>
+        <Col id='navCol3'/>
                 </Row>
             </div>
         ):(

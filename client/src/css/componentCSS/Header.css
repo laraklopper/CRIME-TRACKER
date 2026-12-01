@@ -82,6 +82,9 @@ a:hover{
     padding: 0px;
     background-color: gainsboro;
 }
+#navStack{
+    display: flex;
+}
 #navigation{
     width: fit-content;
     margin: 0px;
@@ -106,6 +109,12 @@ a:hover{
     justify-content: center;
     align-items: center;
     list-style-type: none;
+}
+#navBlock1{
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    
 }
 .refLink{
     display: flex;
