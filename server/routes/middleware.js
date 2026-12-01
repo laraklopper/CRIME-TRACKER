@@ -260,4 +260,6 @@ const checkAge = (req, res, next) => {
         return res.status(500).json({ message: 'Internal Server Error' });// Return 500 (Internal Server Error) response
     }
 }
-module.exports = { checkJwtToken, hashPassword, checkPassword, checkAge };// Export the middleware functions for use in other parts of the application
+
+//Export middleware functions for use in other parts of the application
+module.exports = { checkJwtToken, hashPassword, checkPassword, checkAge, loginRateLimiter, generalRateLimiter };// Export the middleware functions for use in other parts of the application

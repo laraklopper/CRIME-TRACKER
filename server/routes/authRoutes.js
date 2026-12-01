@@ -7,9 +7,10 @@ All passwords are saved in Plaintext for development,
 auth/login auth/register routes do not require a <Bearer> header for user authorization*/
 const express = require('express')
 const router = express.Router()
-const User = require('../models/userSchema')
+const User = require('../models/userSchema');
+const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword } = require('./middleware');
 
-router.post('/login', async (req, res) => {
+router.post('/login', loginRateLimiter, async (req, res) => {
   const { username, password } = req.body;
     try {
         const user = await User.findOne({ username
@@ -26,7 +27,7 @@ router.post('/login', async (req, res) => {
     }
 });
 
-router.post('/register', async (req, res) => {
+router.post('/register', generalRateLimiter, checkAge, checkPassword, async (req, res) => {
   const newUserData = req.body;
   try {
     const existingUser = await User.findOne({ username: newUserData.username });
