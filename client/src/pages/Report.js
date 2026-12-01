@@ -4,7 +4,8 @@ import Header from '../components/Header'
 export default function Report(
   {
     loggedIn,
-    currentUser
+    currentUser,
+    logout
   }
 ) {
   return (

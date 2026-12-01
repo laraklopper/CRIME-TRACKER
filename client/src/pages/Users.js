@@ -4,7 +4,8 @@ import Header from '../components/Header'
 export default function Users(
    {
     loggedIn,
-    currentUser
+    currentUser,
+    logout
   }
 ) {
   return (

@@ -147,7 +147,9 @@ export default function App() {//export default App.js function component
             <>
               <Route exact path='/' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Home currentUser={currentUser} loggedIn={loggedIn}/>
+                  <Home 
+                  logout={logout}
+                  currentUser={currentUser} loggedIn={loggedIn}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/alerts' element={
