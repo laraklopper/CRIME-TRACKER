@@ -15,6 +15,7 @@ export default function Profile(
   {
     loggedIn,
     currentUser,
+    setError,
     logout
   }
 ) {
@@ -211,7 +212,9 @@ export default function Profile(
                   <Col id='editPswdCol1'/>
                   <Col xs={6} id='editPswd2'>
                     <div id='editPswdBlock'>
-                      <EditPassword/>
+                      <EditPassword
+                        setError={setError}
+                      />
                     </div>
                   </Col>
                   <Col id='editPswd3'/>
