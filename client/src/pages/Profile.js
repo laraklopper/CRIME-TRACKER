@@ -37,7 +37,8 @@ export default function Profile(
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
       <section id='profileSection1'>
       {/* USER PROFILE */}
-        <div id='profilePanal'>
+      <div id='profilePanal'>
+        <div id='userProfile'>
           <Row id='profileHeaderRow'>
             <Col id='profileHeaderCol'>
                <Stack direction="horizontal" gap={3} id='profileHeader' style={{borderBottom: 'solid 2px'}}>
@@ -199,6 +200,7 @@ export default function Profile(
     </Stack>
             </Col>
           </Row>
+          </div>
           <div id='editUserDetailPanal'>
             {updateProfile && (
               <div id='editProfilePanal'>
@@ -230,7 +232,6 @@ export default function Profile(
             )}
           </div>
         </div>
-
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
