@@ -1,0 +1,204 @@
+#editProfileForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    gap: 10px;
+    background-color: #777d83;
+}
+
+#editProfileInput{
+    display: flex;
+    flex-direction: column;
+
+    margin: 0px;
+    padding: 10px;
+    width: 90%;
+    background-color: #BFBFBF;
+        gap: 10px;
+}
+/* GROUP 1 */
+#editProfileGroup1{
+     display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#editProfileGroup1  >legend{
+      float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     font-weight: 700;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+}
+#editProfileStack1{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#editUsernameBlock{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+#editFullNameBlock{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+/* GROUP 2 */
+#editProfileGroup2{
+     display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#editProfileGroup2  >legend{
+      float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     font-weight: 700;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+}
+#editProfileStack1{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#editContactBlock1,
+#editContactBlock2{
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+/* GROUP 3 */
+#editProfileGroup3{
+     display: flex;
+     align-items: baseline;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#editProfileGroup3  >legend{
+      float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     font-weight: 700;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+}
+#editProfileStack3,
+#editProfileStack4{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+
+}
+#editAddBlock1,
+#editAddBlock2,
+#editAddBlock3{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+    justify-content: space-between;
+}
+#editAddBlock4{
+       display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+    justify-content: flex-start;
+    width: 100%;
+}
+#editAddBlock5,
+#editAddBlock6{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+/* GROUP 4 */
+#editProfileGroup4{
+     display: flex;
+     align-items: baseline;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#editProfileGroup4  >legend{
+      float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     font-weight: 700;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+}
+
+.editProfileCheckBoxDiv{
+       display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+#editProfileBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    border: solid 2px #323A42;
+}
+/* TEXT */
+.editUserLabel{
+      font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
