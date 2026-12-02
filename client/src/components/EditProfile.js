@@ -16,7 +16,19 @@ export default function EditProfile(
 ) {
 
   const handleInputChange = (event) => {
-
+    const { name, value } = event.target;// Get the input name and value from the changed field
+    if (name.includes('.')) {// Check if the input name represents a nested object field
+      const [parent, field] = name.split('.');// Split the field name into parent and child keys
+      setEditProfileData((prev) => ({// Update nested state without removing existing nested values
+        ...prev,
+        [parent]: {
+          ...prev[parent],
+          [field]: value// Update only the specific nested field
+        }
+      }))
+    } else {
+      setEditProfileData((prev) => ({ ...prev, [name]: value }))// Update normal top-level fields
+    }
   }
 
   const handleSubmit = (event) => {
@@ -24,7 +36,7 @@ export default function EditProfile(
     editProfile()
   }
   return (
-    <form id='editProfileForm'>
+    <form id='editProfileForm' method='PATCH' onSubmit={handleSubmit}>
       <div id='formHeadingBlock'>
         <h3 id='formHeading'>EDIT PROFILE</h3>
       </div>
@@ -39,10 +51,10 @@ export default function EditProfile(
         <input
           className='input'
           placeholder={currentUser.username || 'USERNAME'}
-          // name=''
-          // value={}
-          // onChange={}
-          
+          name='username'
+          value={editProfileData.username}
+          onChange={handleInputChange}
+          // ARIA ATTRIBUTES:
         />
       </div>
       <div className="p-2" id='editFullNameBlock'>
@@ -53,9 +65,9 @@ export default function EditProfile(
             className='input'
             id='editFirstName'
             placeholder={currentUser.fullName.firstName || 'FIRST NAME'}
-            // name=''
-            // value={}
-            // onChange={}
+            name='fullName.firstName'
+            value={editProfileData.fullName.firstName}
+            onChange={handleInputChange}
           />
         </div>
         <div className='inputDiv'>
@@ -85,7 +97,7 @@ export default function EditProfile(
           placeholder={currentUser.contactDetails.email || 'EMAIL'}
           name='contactDetails.email'
           value={editProfileData.contactDetails.email}
-          // onChange={}
+          onChange={handleInputChange}
         />
       </div>
       <div className="p-2" id='editContactBlock2'>
@@ -93,9 +105,10 @@ export default function EditProfile(
         <input
           className='input'
           id='editContactNumberInput'
+          placeholder={currentUser.contactDetails.contactNumber || 'CONTACT NUMBER'}
           name='contactDetails.contactNumber'
           value={editProfileData.contactDetails.contactNumber}
-          // onClick={}
+          onClick={handleInputChange}
         />
       </div>
     </Stack>
@@ -109,9 +122,10 @@ export default function EditProfile(
         <label className='editUserLabel'>EDIT STREET ADDRESS:</label>
         <textarea
         className='inputText'
-        // name=''
-        // value={}
-        // onChange={}
+        placeholder={currentUser.address.streetAddress || 'STREET ADDRESS'}
+        name='address.streetAddress'
+        value={editProfileData.address.streetAddress}
+        onChange={handleInputChange}
           rows={3}
         />
       </div>
@@ -120,19 +134,20 @@ export default function EditProfile(
         <input
         className='input'
         // id=''
-// placeholder=''
-        // name=''
-        // value={}
-      // onChange={}  
+placeholder={currentUser.address.city || 'CITY/TOWN'}
+        name='address.city'
+        value={editProfileData.address.city}
+      onChange={handleInputChange}  
                 />
       </div>
       <div className="p-2" id='editAddBlock3'>
         <label className='editUserLabel'>EDIT RESIDENTIAL STATUS:</label>
         <select
         className='input'
+      
         // name=''
         // value={}
-        // onChange={}
+        onChange={handleInputChange}
 
         >
           <option>SELECT</option>
@@ -148,8 +163,9 @@ export default function EditProfile(
         <label className='editUserLabel' hidden>LINE 2</label>
         <textarea
         className='inputText'
-          // name=''
-          // value={}
+        placeholder={currentUser.address.line2 || 'OPTIONAL ADDRESS DETAILS'}
+          name='address.line2 '
+          value={editProfileData.address.line2}
           rows={3}
         />
       </div>
@@ -158,11 +174,11 @@ export default function EditProfile(
         <select
         className='input'
         // id=''
-        // name=''
-        // value={}
+        name='address.province'
+        value={editProfileData.address.province}
         // onChange={}
         >
-          <option>SELECT</option>
+          <option value={''}>SELECT</option>
           {PROVINCES.map ((prov) => (
             <option key={prov} value={prov}>{prov}</option>
           ))}
@@ -223,6 +239,10 @@ export default function EditProfile(
         <Button
         variant='danger'
         id='clearFormBtn'
+        // onClick={}
+        type='button'
+        disabled={profileLoading}
+        // ARIA ATTRIBUTES
         >
           CLEAR FORM
         </Button>
