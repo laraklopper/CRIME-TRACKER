@@ -82,7 +82,7 @@
 /* GROUP 3 */
 #editProfileGroup3{
      display: flex;
-       flex-direction: column;
+     align-items: baseline;
     width: 100%;
     padding: 0px;
     margin: 0px;
@@ -102,6 +102,23 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#editAddBlock1,
+#editAddBlock2,
+#editAddBlock3{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+#editAddBlock4,
+#editAddBlock5,
+#editAddBlock6{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+/* //================ */
 #editPasswordForm{
     display: flex;
     flex-direction: column;

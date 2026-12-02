@@ -76,12 +76,33 @@ export default function EditProfile(
           className='input'
         />
       </div>
-      {/* <div className="p-2">Third item</div> */}
     </Stack>
         </fieldset>
         {/* GROUP 3 */}
         <fieldset id='editProfileGroup3'>
           <legend><MapPinHouse/>EDIT USER ADDRESS</legend>
+              <Stack gap={3} id='editProfileStack3'>
+      <div className="p-2" id='editAddBlock1'>
+        <label>STREET ADDRESS:</label>
+        <textarea
+        className='inputText'
+        // name=''
+        // value={}
+        // onChange={}
+          rows={3}
+        />
+      </div>
+      <div className="p-2">
+        <label className='editUserLabel'>CITY/TOWN:</label>
+      </div>
+      <div className="p-2">Third item</div>
+    </Stack>
+    <Stack gap={3}>
+      <div className="p-2">First item</div>
+      <div className="p-2">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
+
         </fieldset>
       </div>
       <div>
