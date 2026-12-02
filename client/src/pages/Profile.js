@@ -208,7 +208,9 @@ export default function Profile(
                   <Col id='editProfileCol1'/>
                   <Col xs={12} md={10} id='editProfileCol2'>
                     <div id='editProfileBlock'>
-                      <EditProfile/>
+                      <EditProfile
+                        currentUser={currentUser}
+                      />
                     </div>
                   </Col>
                   <Col id='editProfileCol3'/>
