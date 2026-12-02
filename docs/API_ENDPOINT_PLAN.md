@@ -57,8 +57,9 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 |--------|----------|------|---|
 | `POST` | `/auth/login`  | User login  | NONE | 
 | `POST` | `/auth/register` | Create a new user |  NONE |
-| `PATCH` | `/auth/setAdmin` | JWT | `checkJwtToken` | Upgrade the logged-in user to admin (21+, minimum account age) | JWT |
-| `PATCH` | `/auth/clearAdmin` | JWT | `checkJwtToken` | Remove admin status from the logged-in user | JWT |
+| `PATCH` | `/auth/setAdmin` | Upgrade the logged-in user to admin (OWNER, 21+, not banned, minimum account age, one-time offer). Returns a new token and user | JWT (`checkJwtToken`) |
+| `PATCH` | `/auth/declineAdmin` | Decline the one-time admin offer. Returns a new token and user | JWT (`checkJwtToken`) |
+| `PATCH` | `/auth/clearAdmin` | Remove admin status from the logged-in user (the offer is not offered again). Returns a new token and user | JWT (`checkJwtToken`) |
 |`DELETE`| || Route to delete Current(loggedIn) users account/profile| |
 ### 2.2. USER ROUTES
 

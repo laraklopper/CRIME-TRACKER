@@ -17,7 +17,7 @@ const {checkJwtToken} =require('./middleware')
 ────────────────────────────────────────────────────────────────────────────────*/
 router.get('/me', checkJwtToken, async (req, res) => {
     try {
-        const userId = req.user.id;
+        const userId = req.user.userId;// Set by generateToken in middleware.js
         const user = await User.findById(userId)
 
         if (!user) {

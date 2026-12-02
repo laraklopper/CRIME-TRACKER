@@ -141,12 +141,23 @@ const userSchema = new mongoose.Schema({
         select: false,
     },
     // Optional admin field
-    /*Admin requirements:
-    - user must be a registered for 3 months(1 day during development)
-    - user must be the owner
-    - user must be 18 years or older*/
+    /*Admin requirements (see isAdminEligible):
+    - user must be registered for ADMIN_MIN_ACCOUNT_AGE_MS (3 months, 1 day during development)
+    - user must be the property OWNER
+    - user must be ADMIN_MIN_AGE (21) or older
+    - user must not be banned*/
     admin:{// admin field to indicate if the user has administrative privileges
         type:Boolean,
+        default: false,
+    },
+    // Date the user became an admin
+    adminSince: {
+        type: Date,
+    },
+    /*The admin registration option is only offered once. Set to true when the
+    user accepts, declines or gives up admin status, so it is never offered again*/
+    adminOfferUsed: {
+        type: Boolean,
         default: false,
     },
      /*Required field to allow all users
@@ -258,14 +269,13 @@ userSchema.virtual('isCurrentlyBanned').get(function () {
 - ADMIN_MIN_AGE or older
 - registered for at least ADMIN_MIN_ACCOUNT_AGE_MS*/
 userSchema.virtual('isAdminEligible').get(function () {
-    const age = calculateAge(this.dateOfBirth);
-    const accountAgeMs = this.createdAt ? Date.now() - this.createdAt.getTime() : 0;
-    return (
-        !this.isCurrentlyBanned &&
-        this.residentialStatus === 'OWNER' &&
-        age !== null && age >= ADMIN_MIN_AGE &&
-        accountAgeMs >= ADMIN_MIN_ACCOUNT_AGE_MS
-    );
+    return this.adminIneligibleReason() === null;
+});
+
+/*Virtual used by the client to decide whether to show AdminRegisForm:
+the user meets the requirements, is not an admin and has not used the one-time offer*/
+userSchema.virtual('adminOfferAvailable').get(function () {
+    return !this.admin && !this.adminOfferUsed && this.isAdminEligible;
 });
 
 /*Virtual to return only the details this user has consented
@@ -284,6 +294,18 @@ userSchema.virtual('publicProfile').get(function () {
 });
 
 //===============METHODS==========================
+/*Instance method returning the first admin requirement the user does not meet,
+or null if the user meets them all. Used by isAdminEligible and PATCH /auth/setAdmin*/
+userSchema.methods.adminIneligibleReason = function () {
+    if (this.isCurrentlyBanned) return 'Banned users cannot register as admin';
+    if (this.residentialStatus !== 'OWNER') return 'Only property owners can register as admin';
+    const age = calculateAge(this.dateOfBirth);
+    if (age === null || age < ADMIN_MIN_AGE) return `Admin users must be ${ADMIN_MIN_AGE} years or older`;
+    const accountAgeMs = this.createdAt ? Date.now() - this.createdAt.getTime() : 0;
+    if (accountAgeMs < ADMIN_MIN_ACCOUNT_AGE_MS) return 'Your account is not old enough to register as admin yet';
+    return null;
+};
+
 // Instance method to lift a ban that has passed its 'until' date. Returns true if a ban was lifted
 userSchema.methods.liftExpiredBan = async function () {
     if (this.ban?.isBanned && this.ban.until && this.ban.until <= new Date()) {

@@ -81,7 +81,7 @@ export default function App() {//export default App.js function component
           try {
             const token = localStorage.getItem('token')
             if(!loggedIn || !token) return
-            const response = await fetch('http://localhost:3001/user/currentUser',{
+            const response = await fetch('http://localhost:3001/users/me',{
               method: 'GET',
               mode:'cors',
               headers: {
