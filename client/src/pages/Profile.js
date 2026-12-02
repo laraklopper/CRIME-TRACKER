@@ -10,6 +10,7 @@ import Footer from '../components/Footer'
 import { dateDisplay } from '../util/dateUtil';
 import EditProfile from '../components/EditProfile';
 import EditPassword from '../components/EditPassword';
+import { Trash } from 'lucide-react';
 
 export default function Profile(
   {
@@ -180,13 +181,19 @@ export default function Profile(
           <Row id='profileFooterRow'>
             <Col id='profileFooterCol'>
               <Stack direction="horizontal" gap={3} id='profileFooter'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">
+      </div>
+      <div className="p-2 ms-auto">
+      </div>
       <div className="vr" />
       <div className="p-2">
         <Button
-        variant='danger'>
-          DELETE PROFILE
+        variant='danger'
+        id='deleteProfileBtn'
+        type='button'
+        // ARIA ATTRIBUTES:
+        >
+          DELETE PROFILE<Trash aria-hidden='true' focusable='false'/>
         </Button>
       </div>
     </Stack>

@@ -165,19 +165,32 @@
 }
 #toggleEditProfileBtn,
 #toggleEditPswdBtn,
+#deleteProfileBtn,
 #clearAdminBtn{
     display: flex;
     justify-content: center;
-    align-items: baseline;
+    align-items: center;
     height: 40px;
     width: 200px;
+    gap: 5px;
      font-family: "Fira Mono", monospace;
   font-weight: 700;
   border: solid 2px #323A42;
   color: #000;
+  text-transform: uppercase;
 }
 #toggleEditProfileBtn:hover,
 #toggleEditPswdBtn:hover,
+#deleteProfileBtn:hover,
 #clearAdminBtn:hover{
     background-color: #323A42;
+    color: #E8F0F6;
+}
+#toggleEditProfileBtn:active,
+#toggleEditPswdBtn:active,
+#toggleEditProfileBtn[aria-pressed =true],
+#toggleEditPswdBtn[aria-pressed = true]{
+    background-color: #323A42;
+    color: #E8F0F6;
+    text-decoration: underline;
 }
