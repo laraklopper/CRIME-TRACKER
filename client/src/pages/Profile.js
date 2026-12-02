@@ -27,6 +27,7 @@ export default function Profile(
   const [changePswd, setChangePswd] = useState(false)
   const [updateProfile, setUpdateProfile] = useState(false)
   const [profileLoading, setProfileLoading] = useState(false)
+  const [adminLoading, setAdminLoading] = useState(false)
 
   // Reset the edit profile form (blank text fields, consent matches the current user)
   const resetEditProfile = useCallback(() => {
@@ -111,6 +112,51 @@ export default function Profile(
     }
   },[setError, setCurrentUser, editProfileData, currentUser, resetEditProfile])
 
+  /*Send a PATCH request to /auth/clearAdmin. The server returns
+  a fresh token (without the admin claim) and the updated user*/
+  const clearAdmin = useCallback(async() => {
+    setError?.(null)// Clear old errors
+    const token = localStorage.getItem('token');
+    if (!token) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return
+    }
+
+    setAdminLoading(true)
+    try {
+      const response = await fetch('http://localhost:3001/auth/clearAdmin', {
+        method: 'PATCH',
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+      })
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const errorMessage = data.message || 'Failed to remove admin status.'
+        setError?.(errorMessage)
+        console.error('[ERROR: Profile.js, clearAdmin]', errorMessage)
+        alert(errorMessage)
+        return
+      }
+      // Save the new token and show the updated details
+      if (data.token) localStorage.setItem('token', data.token)
+      if (data.user) setCurrentUser?.(data.user)
+      console.log('[SUCCESS: Profile.js] Admin status removed')
+      alert(data.message || 'Admin status removed.')
+    } catch (error) {
+      const msg = 'Unable to reach the server. Please try again.'
+      setError?.(msg)
+      console.error('[ERROR: Profile.js, clearAdmin]', error?.message)
+      alert(msg)
+    } finally {
+      setAdminLoading(false)
+    }
+  },[setError, setCurrentUser])
+
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile(prev => (!prev))
     setChangePswd(false)
@@ -132,7 +178,9 @@ export default function Profile(
       toggleEditProfile={toggleEditProfile}
       toggleEditPassword={toggleEditPassword}
       updateProfile={updateProfile}
-        changePswd={changePswd}
+      changePswd={changePswd}
+      clearAdmin={clearAdmin}
+      adminLoading={adminLoading}
       />
           <div id='editUserDetailPanal'>
             {updateProfile && (
