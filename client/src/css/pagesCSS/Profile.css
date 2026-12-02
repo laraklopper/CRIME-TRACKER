@@ -1,0 +1,38 @@
+#profileSection1{
+    display: flex;
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+    background-color: #7d9157;
+}
+#profileDiv{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#profilePanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    
+}
+#profileRow1{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#profileCol1{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#profileBody{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+}
