@@ -4,12 +4,14 @@ POST: /register - submit registration to add a new user
 PATCH: /setAdmin - upgrade user to admin (OWNER, 21+, not banned, user for 1 day during development)
 PATCH: /declineAdmin - decline the one-time admin registration offer
 PATCH: /clearAdmin - remove admin status from the user
-All passwords are saved in Plaintext for development,
+Passwords are stored and compared with util/passwordUtil.js (plaintext in development,
+bcrypt when HASH_PASSWORDS=true),
 auth/login auth/register routes do not require a <Bearer> header for user authorization*/
 const express = require('express')
 const router = express.Router()
 const User = require('../models/userSchema');
 const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword, generateToken, checkJwtToken, registrationRateLimiter } = require('./middleware');
+const { preparePassword, passwordMatches } = require('../util/passwordUtil');
 
 router.post('/login', loginRateLimiter, async (req, res) => {
   const { username, password } = req.body || {};
@@ -18,9 +20,10 @@ router.post('/login', loginRateLimiter, async (req, res) => {
         return res.status(400).json({ message: 'Username and password are required' });
     }
     try {
-        // Plaintext password comparison during development (password is select:false, so it is not returned)
-        const user = await User.findOne({ username: username.trim(), password });
-        if (!user) {
+        // Find the user by username, then compare the password with the same helper /users/editPassword uses
+        const user = await User.findOne({ username: username.trim() })
+            .select('+password');// password is select:false, include it for the comparison (removed again by toJSON)
+        if (!user || !(await passwordMatches(password, user.password))) {
             return res.status(401).json({ message: 'Invalid username or password' });
         }
         const token = generateToken(user);// Signed JWT, verified by checkJwtToken on protected routes
@@ -59,6 +62,7 @@ router.post('/register', generalRateLimiter, checkAge, checkPassword, registrati
     if (existingUser) {
       return res.status(400).json({ message: 'Username already exists' });
     }
+    newUserData.password = await preparePassword(password);// Stored the same way /auth/login and /users/editPassword expect
     const newUser = new User(newUserData);
     await newUser.save();
     res.status(201).json({ message: 'User registered successfully' });

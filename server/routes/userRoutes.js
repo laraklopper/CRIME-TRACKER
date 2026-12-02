@@ -12,6 +12,7 @@ const express = require('express');
 const router = express.Router()
 const User = require('../models/userSchema')
 const {checkJwtToken, checkPassword, passwordUpdateRateLimiter} =require('./middleware')
+const { preparePassword, passwordMatches } = require('../util/passwordUtil')
 /*──────────────────────────── GET ROUTES ─────────────────────────────────────
    GET: READ — Used to fetch information from the database
 ────────────────────────────────────────────────────────────────────────────────*/
@@ -60,8 +61,8 @@ Body: { currentPassword, newPassword }
 - checkJwtToken: user must be logged in (sets req.user.userId)
 - passwordUpdateRateLimiter: max 3 attempts per hour per IP (runs before validation so every attempt counts)
 - checkPassword: newPassword must be 8+ characters with one special character
-Passwords are stored in plaintext during development (see /auth/login),
-so the comparison and update below use plaintext as well.*/
+Passwords are compared and stored with util/passwordUtil.js, the same helpers
+/auth/login and /auth/register use, so the new password works at the next login.*/
 router.patch('/editPassword', checkJwtToken, passwordUpdateRateLimiter, checkPassword, async (req, res) => {
     try {
         const userId = req.user.userId;// Set by generateToken in middleware.js
@@ -87,19 +88,25 @@ router.patch('/editPassword', checkJwtToken, passwordUpdateRateLimiter, checkPas
             return res.status(404).json({ success: false, message: 'User not found.' });//Send a 404 (Not Found) status code with a message
         }
 
-        // Plaintext comparison during development (matches /auth/login)
-        if (user.password !== currentPassword) {
+        // Same comparison /auth/login uses, so the password that works here is the one that works at login
+        if (!(await passwordMatches(currentPassword, user.password))) {
             console.error('[ERROR: userRoutes.js, /editPassword] Current password is incorrect');
             return res.status(401).json({ success: false, message: 'Current password is incorrect.' });
         }
 
         /* Update only the password field. updateOne avoids re-validating the
-        whole user document (e.g. older documents missing newer required fields)*/
-        await User.updateOne(
+        whole user document (e.g. older documents missing newer required fields).
+        preparePassword stores it in the same format /auth/login compares against*/
+        const result = await User.updateOne(
             { _id: user._id },
-            { $set: { password: newPassword } },
+            { $set: { password: await preparePassword(newPassword) } },
             { runValidators: true }// Still apply the password field's min/max length rules
         );
+        // Conditional rendering to make sure the password was actually saved
+        if (result.matchedCount === 0) {
+            console.error('[ERROR: userRoutes.js, /editPassword] Password was not saved');
+            return res.status(500).json({ success: false, message: 'Password could not be saved. Please try again.' });
+        }
 
         console.log(`[SUCCESS: userRoutes.js, /editPassword] Password updated for user: ${userId}`);
         return res.status(200).json({ success: true, message: 'Password changed successfully.' });

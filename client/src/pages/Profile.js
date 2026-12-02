@@ -223,6 +223,7 @@ export default function Profile(
                     <div id='editPswdBlock'>
                       <EditPassword
                         setError={setError}
+                        logout={logout}
                       />
                     </div>
                   </Col>

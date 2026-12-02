@@ -13,7 +13,8 @@ const NO_ERRORS = { current: null, new: null };
 
 export default function EditPassword(
     {
-        setError
+        setError,
+        logout
     }
 ) {
     const [currentPassword, setCurrentPassword] = useState('')
@@ -111,7 +112,9 @@ export default function EditPassword(
 
             clearForm();// Clear form fields directly — avoids the window.confirm in resetForm
             console.log('[SUCCESS: EditPassword.js] Password successfully changed');
-            alert(data.message || 'Password changed successfully.');// Notify the user of success
+            // Notify the user of success, then end the session so they log in again with the new password
+            alert(`${data.message || 'Password changed successfully.'} Please log in with your new password.`);
+            logout?.();
         } catch (error) {
             const msg = 'Unable to reach the server. Please try again.';
             setError?.(msg);
@@ -120,7 +123,7 @@ export default function EditPassword(
         } finally {
             setLoading(false)// Always re-enable the form, whatever the outcome
         }
-    },[setError, validate, clearForm, currentPassword, newPassword])
+    },[setError, validate, clearForm, logout, currentPassword, newPassword])
 
     const handleSubmit = (e) => {
         e.preventDefault()// Always stop the browser's default form submit (page reload)
