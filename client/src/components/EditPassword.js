@@ -9,7 +9,6 @@ export default function EditPassword() {
     const [showNewPswd, setShowNewPswd] = useState(false)
     const [passwordMsg, setPasswordMsg] = useState(false)// Controls the visibility of the password guidance message
     const [loading, setLoading] = useState(false)
-    
   return (
     <div>EditPassword</div>
   )
