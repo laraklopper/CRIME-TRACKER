@@ -155,14 +155,17 @@
     margin: 0px;
     padding: 0px;
 }
-#editProfileBlock{
+#editProfileBlock,
+#editPswdBlock{
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     margin: 0px;
     padding: 10px 0px;
+    background-color: #8e8989e6;
 }
+
 #toggleEditProfileBtn,
 #toggleEditPswdBtn,
 #deleteProfileBtn,

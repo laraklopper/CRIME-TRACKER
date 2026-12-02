@@ -234,8 +234,8 @@ export default function EditPassword(
       )}
     </Stack>
     </div>
-    <Stack gap={3}>
-    <div className="p-2">
+    <Stack gap={3} id='editPswdStack3'>
+    <div className="p-2" id='editPswdBtnBlock1'>
         <Button
         variant='warning'
         id='editPswdBtn'
@@ -248,7 +248,7 @@ export default function EditPassword(
             {loading ? 'Saving…' : 'EDIT PASSWORD'}
         </Button>
     </div>
-      <div className="p-2">
+      <div className="p-2" id='editPswdBtnBlock2'>
         <Button
          variant="danger"
         id='clearFormBtn'

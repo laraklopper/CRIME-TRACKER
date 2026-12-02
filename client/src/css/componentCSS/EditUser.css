@@ -5,11 +5,65 @@
     margin: 0px;
     padding: 0px;
     width: 450px;
+    gap: 10px;
+    background-color: #777d83;
+}
+/* INPUT */
+#editPasswordInput{
+    width: 80%;
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 10px 0px;
+    flex-direction: column;
+    background-color: #BFBFBF;
 }
 .editPswdDiv{
     display: flex;
     align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
 }
+/* STACK 1 */
+#editPswdStack1{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#editCurrentPswdBlock1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* STACK 2 */
+#editPswdStack2{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#editNewPswdBlock1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* STACK3 */
+#editPswdStack3{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#editPswdBtnBlock1{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+/* TEXT */
 .editUserLabel{
       font-weight: 700;
     font-family: "Fira Mono", monospace;
@@ -18,6 +72,8 @@
   letter-spacing: 1px;
   padding: 0px;
 }
+/* BUTTONS */
+#editPswdBtn,
 #showEditPswdBtn1,
 #showEditPswdBtn2{
     display: flex;
@@ -26,8 +82,15 @@
     width: 40px;
     height: 40px;
     color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
     border: solid 2px #323A42;
 }
+#editPswdBtn{
+    width: 200px;
+}
+#editPswdBtn:hover,
 #showEditPswdBtn1:hover,
 #showEditPswdBtn2:hover{
     background-color: #323A42;
