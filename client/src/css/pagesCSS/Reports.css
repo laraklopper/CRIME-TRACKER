@@ -1,0 +1,24 @@
+#reportSection1{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#addReportRow{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#addReportCol{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#addReportPanal{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
