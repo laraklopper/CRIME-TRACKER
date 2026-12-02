@@ -2,7 +2,7 @@
 mounted at /users by app.js
 -GET: /fetchUsers - fetch all users (admin only)
 -GET: /currentUser - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
--PATCH: /editProfile/:id - update user information (current user only)
+-PATCH: /editProfile - update user information (current user only, identified by the JWT)
 -PATCH: /editPassword - edit user password (current user only, identified by the JWT)
 - DELETE: /deleteUser/:id - delete a userProfile (current user only)
 All routes require a valid JWT token in the Authorization header for user authorization, except for the auth/login and auth/register routes which are handled in authRoutes.js and do not require a <Bearer> header for user authorization.
@@ -56,6 +56,109 @@ router.get('/fetchUsers', checkJwtToken, async (req, res) => {
 /*──────────────────────────── PATCH ROUTES ───────────────────────────────────
    PATCH: UPDATE — Used to partially update information in the database
 ────────────────────────────────────────────────────────────────────────────────*/
+/* PATCH /users/editProfile
+Body (every field is optional, only the fields sent are changed):
+{ username, fullName: { firstName, lastName }, contactDetails: { email, contactNumber },
+  address: { streetAddress, line2, city, province }, residentialStatus,
+  consentToShare: { fullName, contactDetails, address, residentialStatus } }
+- checkJwtToken: user must be logged in. The user is identified by the JWT (req.user.userId),
+  never by an id in the URL, so a user can only edit their own profile.
+- Only the fields listed in EDITABLE_TEXT_FIELDS / CONSENT_FIELDS can be changed, so a client
+  cannot send admin, reputation, ban, password or dateOfBirth values.
+- Empty strings are ignored (the form leaves a field blank to keep the current value).
+Returns { success, message, user } with the updated user.*/
+const EDITABLE_TEXT_FIELDS = [
+    'username',
+    'fullName.firstName',
+    'fullName.lastName',
+    'contactDetails.email',
+    'contactDetails.contactNumber',
+    'address.streetAddress',
+    'address.line2',
+    'address.city',
+    'address.province',
+    'residentialStatus',
+];
+const CONSENT_FIELDS = ['fullName', 'contactDetails', 'address', 'residentialStatus'];
+
+// Helper to read a nested value from the request body using a dotted path, e.g. 'address.city'
+const getPath = (obj, path) => path.split('.').reduce((acc, key) => (acc == null ? undefined : acc[key]), obj);
+
+// Readable labels for unique index errors
+const DUPLICATE_LABELS = {
+    username: 'Username',
+    'contactDetails.contactNumber': 'Contact number',
+};
+
+router.patch('/editProfile', checkJwtToken, async (req, res) => {
+    try {
+        const userId = req.user.userId;// Set by generateToken in middleware.js
+        const body = req.body || {};
+        const updates = {};// Dotted paths so only the sent nested fields are changed, e.g. { 'address.city': 'Durban' }
+
+        // Copy each editable text field that was sent as a non-empty string
+        for (const path of EDITABLE_TEXT_FIELDS) {
+            const value = getPath(body, path);
+            if (value === undefined || value === null) continue;
+            // Only accept strings (also blocks query objects such as { $gt: '' })
+            if (typeof value !== 'string') {
+                console.error(`[ERROR: userRoutes.js, /editProfile] Invalid value for ${path}`);
+                return res.status(400).json({ success: false, message: `Invalid value for ${path}.` });
+            }
+            const trimmed = value.trim();
+            if (trimmed) updates[path] = trimmed;// Blank = keep the current value
+        }
+
+        // Copy each consent checkbox that was sent as a boolean
+        if (body.consentToShare && typeof body.consentToShare === 'object') {
+            for (const field of CONSENT_FIELDS) {
+                const value = body.consentToShare[field];
+                if (typeof value === 'boolean') updates[`consentToShare.${field}`] = value;
+            }
+        }
+
+        // Conditional rendering to check that there is something to update
+        if (Object.keys(updates).length === 0) {
+            console.error('[ERROR: userRoutes.js, /editProfile] No changes sent');
+            return res.status(400).json({ success: false, message: 'No changes to save.' });
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            { $set: updates },
+            {
+                returnDocument: 'after',// Return the user after the update
+                runValidators: true,// Apply the schema rules (length, regex, enum) to the changed fields
+                context: 'query',
+            }
+        );
+        // Conditional rendering to check if user exists
+        if (!updatedUser) {
+            console.error('[ERROR: userRoutes.js, /editProfile] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+
+        console.log(`[SUCCESS: userRoutes.js, /editProfile] Profile updated for user: ${userId}`, Object.keys(updates));
+        return res.status(200).json({ success: true, message: 'Profile updated successfully.', user: updatedUser });
+    } catch (error) {
+        // Schema validation failed: return the first readable message
+        if (error.name === 'ValidationError') {
+            const firstError = Object.values(error.errors)[0];
+            console.error('[ERROR: userRoutes.js, /editProfile]', firstError?.message);
+            return res.status(400).json({ success: false, message: firstError?.message || 'Invalid profile details.' });
+        }
+        // Unique index violation (username or contact number already used by another user)
+        if (error.code === 11000) {
+            const field = Object.keys(error.keyPattern || {})[0] || '';
+            const label = DUPLICATE_LABELS[field] || 'Value';
+            console.error(`[ERROR: userRoutes.js, /editProfile] Duplicate ${field}`);
+            return res.status(409).json({ success: false, message: `${label} is already registered.` });
+        }
+        console.error('[ERROR: userRoutes.js, /editProfile]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+})
+
 /* PATCH /users/editPassword
 Body: { currentPassword, newPassword }
 - checkJwtToken: user must be logged in (sets req.user.userId)

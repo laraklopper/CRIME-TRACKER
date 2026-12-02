@@ -167,7 +167,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/profile' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Profile setError={setError} currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
+                  <Profile setError={setError} currentUser={currentUser} setCurrentUser={setCurrentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/manageAlerts' element={

@@ -65,5 +65,5 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 
 - GET : users/fetchUsers
 - GET : users/me
-- PATCH : /users/editProfile/
+- PATCH : /users/editProfile (current user, identified by the JWT; only the fields sent are changed)
 - PATCH : /users/editPassword/

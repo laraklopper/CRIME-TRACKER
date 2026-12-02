@@ -8,51 +8,114 @@ import Footer from '../components/Footer'
 import EditProfile from '../components/EditProfile';
 import EditPassword from '../components/EditPassword';
 import UserProfile from '../components/UserProfile';
-import { initialUserData } from '../util/formUtil';
+import {
+  initialEditProfileData,
+  buildEditProfilePayload,
+  validateEditProfilePayload
+} from '../util/formUtil';
 
 export default function Profile(
   {
     loggedIn,
     currentUser,
+    setCurrentUser,
     setError,
     logout
   }
 ) {
-  const [editProfileData, setEditProfileData] = useState(initialUserData)
+  const [editProfileData, setEditProfileData] = useState(() => initialEditProfileData(currentUser))
   const [changePswd, setChangePswd] = useState(false)
   const [updateProfile, setUpdateProfile] = useState(false)
   const [profileLoading, setProfileLoading] = useState(false)
 
+  // Reset the edit profile form (blank text fields, consent matches the current user)
+  const resetEditProfile = useCallback(() => {
+    setEditProfileData(initialEditProfileData(currentUser))
+  }, [currentUser])
+
+  /*Send the changed fields to PATCH /users/editProfile.
+  Returns true if the profile was updated*/
   const editProfile = useCallback(async() => {
     setError?.(null)// Clear old errors
+
+    const payload = buildEditProfilePayload(editProfileData, currentUser)// Only send changed fields
+    // Conditional rendering to stop if nothing was changed
+    if (Object.keys(payload).length === 0) {
+      const msg = 'No changes to save.'
+      setError?.(msg)
+      alert(msg)
+      return false
+    }
+    // Conditional rendering to stop if any field is invalid
+    const validationError = validateEditProfilePayload(payload)
+    if (validationError) {
+      setError?.(validationError)
+      alert(validationError)
+      return false
+    }
+
+    const token = localStorage.getItem('token');
+    //Conditional rendering to check if token exists
+    if (!token) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return false
+    }
+
     setProfileLoading(true)// Display loading state while saving
     try {
-      const token = localStorage.getItem('token');
-
-      const response = await fetch('http://localhost:3001/users/editProfile/:id', {
-        method: 'PATCH',
+      // Send a PATCH request to the '/editProfile' endpoint. The server identifies the user from the JWT
+      const response = await fetch('http://localhost:3001/users/editProfile', {
+        method: 'PATCH',//HTTP request method
         mode: 'cors',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        }
+          'Content-Type': 'application/json',// Specify the Content-Type in the request payload
+          'Authorization': `Bearer ${token}`// Attach JWT token for authorization
+        },
+        body: JSON.stringify(payload)// Convert the changed fields to a JSON string
       })
 
-        const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
       /* Conditional rendering to check if the response
          is not successful (status code is not in the range 200-299)*/
       if (!response.ok) {
-        setError?.(data.message || 'Failed to update profile.')
+        const errorMessage = data.message || 'Failed to update profile.'
+        setError?.(errorMessage)
+        console.error('[ERROR: Profile.js, editProfile]', errorMessage)
+        alert(errorMessage)
         return false
       }
+
+      // Show the updated details straight away
+      if (data.user) {
+        setCurrentUser?.(data.user)
+        // Keep the stored username in sync if it was changed
+        if (data.user.username) localStorage.setItem('username', data.user.username)
+        setEditProfileData(initialEditProfileData(data.user))
+      } else {
+        resetEditProfile()
+      }
+      console.log('[SUCCESS: Profile.js] Profile successfully updated')
+      alert(data.message || 'Profile updated successfully.')
+      setUpdateProfile(false)// Close the form
+      return true
     } catch (error) {
-      setError()
+      const msg = 'Unable to reach the server. Please try again.'
+      setError?.(msg)
+      console.error('[ERROR: Profile.js, editProfile]', error?.message)
+      alert(msg)
+      return false
+    } finally {
+      setProfileLoading(false)// Always re-enable the form, whatever the outcome
     }
-  },[setError])
+  },[setError, setCurrentUser, editProfileData, currentUser, resetEditProfile])
+
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile(prev => (!prev))
     setChangePswd(false)
-  },[])
+    resetEditProfile()// Always open with a fresh form
+  },[resetEditProfile])
     const toggleEditPassword = useCallback(() => {
     setChangePswd(prev => (!prev))
     setUpdateProfile(false)
@@ -83,6 +146,7 @@ export default function Profile(
                         editProfile={editProfile}
                         editProfileData={editProfileData}
                         setEditProfileData={setEditProfileData}
+                        resetEditProfile={resetEditProfile}
                         profileLoading={profileLoading}
                       />
                     </div>
