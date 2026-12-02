@@ -8,6 +8,8 @@ import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { dateDisplay } from '../util/dateUtil';
+import EditProfile from '../components/EditProfile';
+import EditPassword from '../components/EditPassword';
 
 export default function Profile(
   {
@@ -49,6 +51,7 @@ export default function Profile(
         aria-pressed={updateProfile}
         aria-expanded={updateProfile}
         aria-label={updateProfile ? 'Hide Form': 'Edit Profile'}
+        aria-controls='editProfilePanal'
         >
           {updateProfile ? 'Hide Form': 'Edit Profile'}
         </Button>
@@ -63,7 +66,7 @@ export default function Profile(
         aria-pressed={changePswd}
         aria-expanded={changePswd}
         aria-label={changePswd ? 'Hide Password': 'Edit Password'}
-        // aria-controls=''
+        aria-controls='editPasswordPanal'
         >
           {changePswd ? 'Hide Password': 'Edit Password'}
         </Button>
@@ -188,15 +191,30 @@ export default function Profile(
     </Stack>
             </Col>
           </Row>
-          <div>
+          <div id='editUserDetailPanal'>
             {updateProfile && (
-              <div>
-                <Row>
-                  <Col>
-                    <div>
-                      
+              <div id='editProfilePanal'>
+                <Row id='editProfileRow'>
+                  <Col id='editProfileCol1'/>
+                  <Col xs={12} md={10} id='editProfileCol2'>
+                    <div id='editProfileBlock'>
+                      <EditProfile/>
                     </div>
                   </Col>
+                  <Col id='editProfileCol3'/>
+                </Row>
+              </div>
+            )}
+            {changePswd && (
+              <div id='editPasswordPanal'>
+                <Row id='editPswdRow'>
+                  <Col id='editPswdCol1'/>
+                  <Col xs={6} id='editPswd2'>
+                    <div id='editPswdBlock'>
+                      <EditPassword/>
+                    </div>
+                  </Col>
+                  <Col id='editPswd3'/>
                 </Row>
               </div>
             )}
