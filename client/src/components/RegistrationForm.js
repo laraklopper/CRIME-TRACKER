@@ -141,7 +141,6 @@ export default function RegistrationForm({
             </div>
           </Stack>
         </fieldset>
-
         {/* GROUP 2: Contact details */}
         <fieldset id='regisGroup2'>
           <legend>CONTACT DETAILS</legend>
@@ -185,7 +184,6 @@ export default function RegistrationForm({
             </div>
           </Stack>
         </fieldset>
-
         {/* GROUP 3: ADDRESS + RESIDENTIAL STATUS */}
         <fieldset id='regisGroup3'>
           <legend><MapPinHouse aria-hidden='true' focusable='false' /> ADDRESS</legend>

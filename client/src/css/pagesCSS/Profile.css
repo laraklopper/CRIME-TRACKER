@@ -15,54 +15,8 @@
     gap: 10px;
     background-color: #d9d9d9;
 }
-#userProfile{
-    display: flex;
-    flex-direction: column;
-    margin: 0px;
-    width: 100%;
-    background-color: gray;
-    padding: 10px;
-}
-#profileRow1{
-    display: flex;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#profileCol1{
-    display: flex;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#profileHeaderRow,
-#profileFooterRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#profileBodyRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-    background-color: #a6a6a6;
-}
-#profileHeaderCol,
-#profileFooterCol{
-    display: flex;
-    align-items: baseline;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#profileBodyCol1,
-#profileBodyCol2{
-    display: flex;
-    flex-direction: column;
-    
-    margin: 0px;
-    padding: 0px;
-}
+
+/*  */
 #profileHeader{
     display: flex;
     margin: 0px;
