@@ -3,13 +3,12 @@ mounted at /users by app.js
 -GET: /fetchUsers - fetch all users (admin only)
 -GET: /currentUser - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
 -PATCH: /editProfile/:id - update user information (current user only)
--PATCH: /editPassword/:id - edit user password (current user only)
+-PATCH: /editPassword - edit user password (current user only, identified by the JWT)
 - DELETE: /deleteUser/:id - delete a userProfile (current user only)
 All routes require a valid JWT token in the Authorization header for user authorization, except for the auth/login and auth/register routes which are handled in authRoutes.js and do not require a <Bearer> header for user authorization.
 */
 require('dotenv').config()
 const express = require('express');
-const bcrypt = require('bcrypt');
 const router = express.Router()
 const User = require('../models/userSchema')
 const {checkJwtToken, checkPassword, passwordUpdateRateLimiter} =require('./middleware')
@@ -56,36 +55,57 @@ router.get('/fetchUsers', checkJwtToken, async (req, res) => {
 /*──────────────────────────── PATCH ROUTES ───────────────────────────────────
    PATCH: UPDATE — Used to partially update information in the database
 ────────────────────────────────────────────────────────────────────────────────*/
-// PATCH /users/editPassword
-router.patch('/editPassword', checkJwtToken, checkPassword, passwordUpdateRateLimiter, async (req, res) => {
+/* PATCH /users/editPassword
+Body: { currentPassword, newPassword }
+- checkJwtToken: user must be logged in (sets req.user.userId)
+- passwordUpdateRateLimiter: max 3 attempts per hour per IP (runs before validation so every attempt counts)
+- checkPassword: newPassword must be 8+ characters with one special character
+Passwords are stored in plaintext during development (see /auth/login),
+so the comparison and update below use plaintext as well.*/
+router.patch('/editPassword', checkJwtToken, passwordUpdateRateLimiter, checkPassword, async (req, res) => {
     try {
-         const userId = req.user.id;// Extract userId from the decoded token payload
-            const { currentPassword, newPassword } = req.body || {};//Extract currentPassword and new (already hashed) password from the request body
+        const userId = req.user.userId;// Set by generateToken in middleware.js
+        const { currentPassword, newPassword } = req.body || {};// Extract the current and new password from the request body
 
-            const user = await User.findById(userId)
-                .select('+password')// Include the password field for comparison
-                .exec();// Execute the query
-                // Conditional rendering to check if user exists
-            if (!user) {
-                console.error('[ERROR: userRoutes.js, /editPassword] User not found');
-                return res.status(404).json({ message: 'User not found.' });//Send a 404 (Not Found) status code with a message
-            }
+        // Conditional rendering to check that the current password is a non-empty string (also blocks query objects)
+        if (typeof currentPassword !== 'string' || !currentPassword) {
+            console.error('[ERROR: userRoutes.js, /editPassword] Current password is required');
+            return res.status(400).json({ success: false, message: 'Current password is required.' });
+        }
+        // Conditional rendering to check that the new password is different from the current password
+        if (currentPassword === newPassword) {
+            console.error('[ERROR: userRoutes.js, /editPassword] New password matches current password');
+            return res.status(400).json({ success: false, message: 'New password must be different from the current password.' });
+        }
 
-            const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.password);
-            if (!isCurrentPasswordValid) {
-                console.error('[ERROR: userRoutes.js, /editPassword] Current password is incorrect');
-                return res.status(401).json({ message: 'Current password is incorrect.' });
-            }
+        const user = await User.findById(userId)
+            .select('+password')// Include the password field for comparison (select: false in the schema)
+            .exec();// Execute the query
+        // Conditional rendering to check if user exists
+        if (!user) {
+            console.error('[ERROR: userRoutes.js, /editPassword] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });//Send a 404 (Not Found) status code with a message
+        }
 
-            user.password = newPassword;
-            await user.save();// Save the updated user
+        // Plaintext comparison during development (matches /auth/login)
+        if (user.password !== currentPassword) {
+            console.error('[ERROR: userRoutes.js, /editPassword] Current password is incorrect');
+            return res.status(401).json({ success: false, message: 'Current password is incorrect.' });
+        }
 
-            console.log(`[INFO: userRoutes.js, /editPassword] Password updated for user: ${userId}`);
-            return res.status(200).json({ message: 'Password changed successfully.' });
+        /* Update only the password field. updateOne avoids re-validating the
+        whole user document (e.g. older documents missing newer required fields)*/
+        await User.updateOne(
+            { _id: user._id },
+            { $set: { password: newPassword } },
+            { runValidators: true }// Still apply the password field's min/max length rules
+        );
 
+        console.log(`[SUCCESS: userRoutes.js, /editPassword] Password updated for user: ${userId}`);
+        return res.status(200).json({ success: true, message: 'Password changed successfully.' });
     } catch (error) {
-         console.error('[ERROR: userRoutes.js, /editPassword]', error.message);
-            res.status(500).json({ success: false, message: 'Internal Server Error' });
+        console.error('[ERROR: userRoutes.js, /editPassword]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 })
 

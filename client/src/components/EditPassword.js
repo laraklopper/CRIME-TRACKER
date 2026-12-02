@@ -3,7 +3,13 @@ import '../css/componentCSS/EditUser.css'
 import '../css/componentCSS/FormSetup.css'
 import Button from 'react-bootstrap/Button';
 import Stack from 'react-bootstrap/Stack';
-import { Asterisk, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { Asterisk, Bug, Eye, EyeOff, RotateCcw } from 'lucide-react';
+
+// Regex pattern to check for at least 8 characters and one special character (matches checkPassword in middleware.js)
+const STRONG_PASSWORD_REGEX = /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+const isStrongPassword = (pwd) => STRONG_PASSWORD_REGEX.test(String(pwd || ''));// Ensure pwd is a string before testing
+
+const NO_ERRORS = { current: null, new: null };
 
 export default function EditPassword(
     {
@@ -17,59 +23,65 @@ export default function EditPassword(
     // Controls whether the new password is displayed as plain text (true) or hidden behind dots/asterisks (false)
     const [showNewPswd, setShowNewPswd] = useState(false)
     const [passwordMsg, setPasswordMsg] = useState(false)// Controls the visibility of the password guidance message
+    const [fieldErrors, setFieldErrors] = useState(NO_ERRORS)// Inline error message for each input
     const [loading, setLoading] = useState(false)
 
-    const isStrongPassword =useCallback((pwd)=> {
-        return /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/ //Regex pattern to check for at least 8 characters and one special character
-            .test(
-                String(pwd || '')// Ensure pwd is a string before testing
-            );
-    },[])
+    // Clear all inputs and errors without asking (used after a successful change)
+    const clearForm = useCallback(() => {
+        setCurrentPassword('')
+        setNewPassword('')
+        setShowCurrentPswd(false)
+        setShowNewPswd(false)
+        setFieldErrors(NO_ERRORS)
+        setError?.(null)
+    }, [setError])
+
+    // Clear button: ask the user first
     const resetForm = useCallback(() => {
         const confirmReset = window.confirm(
             "Are you sure you want to clear the form"
         )
         if(!confirmReset) return;
-        setCurrentPassword('')
-        setNewPassword('')
-        setError?.(null)
-    },[setError])
+        clearForm()
+    },[clearForm])
+
+    /* Validate the inputs before sending the request.
+    Returns an object with an error message per field (null = valid)*/
+    const validate = useCallback(() => {
+        const errors = { current: null, new: null };
+        if (!currentPassword) {
+            errors.current = 'Current password is required.';
+        }
+        if (!newPassword) {
+            errors.new = 'New password is required.';
+        } else if (newPassword === currentPassword) {
+            errors.new = 'New password must be different from the current password.';
+        } else if (!isStrongPassword(newPassword)) {
+            errors.new = 'New password must be at least 8 characters long and include at least one special character.';
+        }
+        return errors;
+    }, [currentPassword, newPassword])
 
     const editPassword = useCallback(async () => {
-        setLoading(true)
         setError?.(null)
+        const errors = validate();
+        setFieldErrors(errors);
+        // Conditional rendering to stop if any field is invalid
+        if (errors.current || errors.new) return;
+
+        const token = localStorage.getItem('token');
+        //Conditional rendering to check if token exists
+        if (!token) {
+            const msg = 'User is not authenticated. Please log in again.';
+            setError?.(msg);
+            alert(msg);
+            return;
+        }
+
+        setLoading(true)
         try {
-            if (!currentPassword || !newPassword) {
-                const msg = 'Both current and new passwords are required.';
-                setError?.(msg);
-                alert(msg);// Alert the user of the error
-                return;// Exit the function early
-            }
-            // Conditional rendering to check if new password is different from current password
-            if (newPassword === currentPassword) {
-                const msg = 'New password must be different from the current password.';// Error message
-                setError?.(msg);// Set the error state to display the error in the UI
-                alert(msg);// Alert user of error
-                return;// Exit the function early
-            }
-            // Conditional rendering to check password strength
-            if (!isStrongPassword(newPassword)) {
-                const msg = 
-                    'New password must be at least 8 characters long and include at least one special character.';
-                setError?.(msg);
-                alert(msg);
-                return;
-            }
-            const token = localStorage.getItem('token');
-            //Conditional rendering to check if token exists
-            if (!token) {
-                const msg = 'User is not authenticated. Please log in again.';
-                setError?.(msg);
-                alert(msg);
-                return;
-            }
             // Send a PATCH request to the '/editPassword' endpoint
-            const response = await fetch ('http://localhost:3001/users/editPassword',{
+            const response = await fetch('http://localhost:3001/users/editPassword', {
                 method: 'PATCH',//HTTP request method
                 mode: 'cors',
                 headers: {
@@ -86,42 +98,46 @@ export default function EditPassword(
                is not successful (status code is not in the range 200-299)*/
             if (!response.ok) {
                 const errorMessage = data.message || 'Failed to change password.';
-                setError?.(errorMessage);
-                alert(errorMessage);
+                // Show a wrong current password next to the current password input
+                if (response.status === 401 && errorMessage === 'Current password is incorrect.') {
+                    setFieldErrors({ current: errorMessage, new: null });
+                } else {
+                    setError?.(errorMessage);
+                    alert(errorMessage);
+                }
+                console.error('[ERROR: EditPassword.js, editPassword]', errorMessage);
                 return;
             }
 
-            // Clear form fields directly — avoids the window.confirm in resetForm
-            setCurrentPassword('');
-            setNewPassword('');
-            setError?.(null);//Clear any previous error messages
-            console.log('[SUCCESS: EditPasswordForm.js] Password successfully changed');
-            setLoading(false);// Set loading to false after successful response
-            alert('Password changed successfully.');// Notify the user of success
+            clearForm();// Clear form fields directly — avoids the window.confirm in resetForm
+            console.log('[SUCCESS: EditPassword.js] Password successfully changed');
+            alert(data.message || 'Password changed successfully.');// Notify the user of success
         } catch (error) {
-            const msg = error?.message || 'An error occurred while changing the password.';// Default error message
+            const msg = 'Unable to reach the server. Please try again.';
             setError?.(msg);
-            console.error('[ERROR: EditPasswordForm.js, editPassword]', msg);// Log the error message in the console for debugging
-            alert('Error changing password');// Alert user of error
-        }finally{
-            setError()
+            console.error('[ERROR: EditPassword.js, editPassword]', error?.message);// Log the error message in the console for debugging
+            alert(msg);// Alert user of error
+        } finally {
+            setLoading(false)// Always re-enable the form, whatever the outcome
         }
-    },[setError, isStrongPassword, newPassword, setLoading, currentPassword])
+    },[setError, validate, clearForm, currentPassword, newPassword])
 
     const handleSubmit = (e) => {
-        const confirmChange= window.confirm(
+        e.preventDefault()// Always stop the browser's default form submit (page reload)
+        if (loading) return;
+        const confirmChange = window.confirm(
             "Are you sure you want to change your password"
         )
-        if(!confirmChange) {
-            return;
-        }
-        e.preventDefault()
+        if(!confirmChange) return;
         editPassword()
     }
 
     const formTitleId = 'editPasswordFormTitle';
+    const currentErrorId = 'currentPswdError';
+    const newErrorId = 'newPswdError';
+    const passwordHelpId = 'editPswdHelp';
   return (
-    <form id='editPasswordForm' onSubmit={handleSubmit} aria-busy={loading}>
+    <form id='editPasswordForm' onSubmit={handleSubmit} aria-busy={loading} aria-labelledby={formTitleId} noValidate>
         <div id='formHeadingBlock'>
             <p className='visually-hidden' id={formTitleId}>Edit password form</p>
             <h3 id='formHeading'>EDIT PASSWORD</h3>
@@ -130,7 +146,7 @@ export default function EditPassword(
         {/* EDIT PASSWORD STACK 1 */}
             <Stack gap={3} id='editPswdStack1'>
       <div className="p-2" id='editCurrentPswdBlock1'>
-        <label className='editUserLabel'>CURRENT PASSWORD:</label>
+        <label className='editUserLabel' htmlFor='currentPswdInput'>CURRENT PASSWORD:</label>
         <div className='editPswdDiv'>
         <input
             className='input'
@@ -139,42 +155,50 @@ export default function EditPassword(
             placeholder='CURRENT PASSWORD'
             id='currentPswdInput'
             name='currentPassword'
+            autoComplete='current-password'
             value={currentPassword}
-            onChange={(e) => setCurrentPassword(e.target.value)}
+            disabled={loading}
+            // EVENTS
+            onChange={(e) => {
+                setCurrentPassword(e.target.value)
+                if (fieldErrors.current) setFieldErrors((prev) => ({ ...prev, current: null }))
+            }}
             onFocus={() => setPasswordMsg(true)}
             onBlur={() => setPasswordMsg(false)}
             // ARIA ATTRIBUTES:
-            aria-label='Current password input'
             aria-required='true'
+            aria-invalid={fieldErrors.current ? 'true' : 'false'}
+            aria-describedby={fieldErrors.current ? currentErrorId : undefined}
         />
         <Button  variant='warning'
-            size='sm'  
-            id='showEditPswdBtn2'
+            size='sm'
+            id='showEditPswdBtn1'
             type='button'
             disabled={loading}
             onClick={() => setShowCurrentPswd((prev) => !prev)}
             // ARIA ATTRIBUTES:
-            aria-label={showCurrentPswd ? 'Hide Password': 'ShowPassword'}
+            aria-label={showCurrentPswd ? 'Hide current password': 'Show current password'}
             aria-pressed={showCurrentPswd}
-            aria-expanded={showCurrentPswd}
             aria-controls='currentPswdInput'
             >
             {showCurrentPswd ? (
-                <>
-                <EyeOff size={16} fontWeight={700} aria-hidden='true' focusable='false'/>
-            </>): (
-                <>
-                <Eye size={16} fontWeight={700} aria-hidden='true' focusable='false'/>
-                </>
+                <EyeOff size={16} aria-hidden='true' focusable='false'/>
+            ) : (
+                <Eye size={16} aria-hidden='true' focusable='false'/>
             )}
-
         </Button>
-                        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-
+        <small><Asterisk color='#C22419' size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
-      {/* error message*/}
-      <div className="p-2" id='editCurrentPswdBlock2'></div>
+      {/* Error message */}
+      <div className="p-2" id='editCurrentPswdBlock2'>
+        {fieldErrors.current && (
+            <span className='errorSpan' id={currentErrorId} aria-live='assertive'>
+                <Bug color='#B82C3A' aria-hidden='true' focusable='false'/>
+                <p id='errorText'>{fieldErrors.current}</p>
+            </span>
+        )}
+      </div>
     </Stack>
     {/* EDIT PASSWORD STACK 2 */}
     <Stack gap={3} id='editPswdStack2'>
@@ -190,45 +214,57 @@ export default function EditPassword(
             type={showNewPswd ? 'text' : 'password'}
             name='newPassword'
             value={newPassword}
+            disabled={loading}
             // EVENTS
-            onChange={(e)=> setNewPassword}
-             onFocus={() => setPasswordMsg(true)}
+            onChange={(e) => {
+                setNewPassword(e.target.value)
+                if (fieldErrors.new) setFieldErrors((prev) => ({ ...prev, new: null }))
+            }}
+            onFocus={() => setPasswordMsg(true)}
             onBlur={() => setPasswordMsg(false)}
             // ARIA ATTRIBUTES:
             aria-required='true'
-            aria-label='New Password Input'
+            aria-invalid={fieldErrors.new ? 'true' : 'false'}
+            aria-describedby={[
+                fieldErrors.new ? newErrorId : null,
+                passwordMsg ? passwordHelpId : null,
+            ].filter(Boolean).join(' ') || undefined}
         />
-            <Button 
+            <Button
             variant='warning'
-            size='sm'  
+            size='sm'
             id='showEditPswdBtn2'
             type='button'
             disabled={loading}
             onClick={() => setShowNewPswd((prev) => !prev)}
             // ARIA ATTRIBUTES:
-            aria-label={showNewPswd ? 'Hide New Password': 'Show New password'}
+            aria-label={showNewPswd ? 'Hide new password': 'Show new password'}
             aria-pressed={showNewPswd}
-            aria-expanded={showNewPswd}
             aria-controls='newPasswordInput'
             >
             {showNewPswd ? (
-                <>
-                <EyeOff size={16} fontWeight={700} aria-hidden='true' focusable='false'/>
-            </>): (
-                <>
-                <Eye size={16} fontWeight={700} aria-hidden='true' focusable='false'/>
-                </>
+                <EyeOff size={16} aria-hidden='true' focusable='false'/>
+            ) : (
+                <Eye size={16} aria-hidden='true' focusable='false'/>
             )}
         </Button>
-                <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        <small><Asterisk color='#C22419' size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       {/* Error message */}
-      <div className="p-2" id='editNewPswdBlock2'></div>
+      <div className="p-2" id='editNewPswdBlock2'>
+        {fieldErrors.new && (
+            <span className='errorSpan' id={newErrorId} aria-live='assertive'>
+                <Bug color='#B82C3A' aria-hidden='true' focusable='false'/>
+                <p id='errorText'>{fieldErrors.new}</p>
+            </span>
+        )}
+      </div>
       {passwordMsg && (
-        <div className="p-2" aria-live='polite'>
-            <h6 className='msgText' aria-label='Password Message Text'>
-                We will never share <br/>your password
+        <div className="p-2" id={passwordHelpId} aria-live='polite'>
+            <h6 className='msgText'>
+                At least 8 characters and one special character.<br/>
+                We will never share your password
              </h6>
         </div>
       )}
@@ -241,9 +277,7 @@ export default function EditPassword(
         id='editPswdBtn'
         type='submit'
         disabled={loading}
-        aria-label={loading ? 'Saving…' : 'EDIT PASSWORD'}
         aria-disabled={loading}
-        role='button'
         >
             {loading ? 'Saving…' : 'EDIT PASSWORD'}
         </Button>
@@ -256,7 +290,7 @@ export default function EditPassword(
         onClick={resetForm}
         disabled={loading}
         // ARIA ATTRIBUTES:
-        aria-label='Clear edit password form button'
+        aria-label='Clear edit password form'
         aria-disabled={loading}
         >
         <RotateCcw aria-hidden='true' focusable='false'/>CLEAR FORM
