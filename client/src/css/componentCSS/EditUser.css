@@ -39,6 +39,12 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#editFullNameBlock{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+/* GROUP 2 */
 #editProfileGroup2{
      display: flex;
        flex-direction: column;
@@ -51,6 +57,41 @@
     border-radius: 5px;
 }
 #editProfileGroup2  >legend{
+      float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     font-weight: 700;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+}
+#editProfileStack2{
+    margin: 0px;
+    padding: 0px;
+}
+#editContactBlock1,
+#editContactBlock2{
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+/* GROUP 3 */
+#editProfileGroup3{
+     display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#editProfileGroup3  >legend{
       float: none;
     width: auto;
     font-size: 14px;

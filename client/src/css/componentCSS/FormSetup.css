@@ -12,6 +12,10 @@
     padding: 0px;
     font-family: "Fira Mono", monospace;
 }
+.inputDiv{
+    display: flex;
+    align-items: baseline;
+}
 .formInputDiv{
     display: flex;
     align-items: center;

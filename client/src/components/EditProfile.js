@@ -3,6 +3,7 @@ import '../css/componentCSS/EditUser.css'
 import '../css/componentCSS/FormSetup.css'
 import Button from 'react-bootstrap/Button';
 import Stack from 'react-bootstrap/Stack';
+import { MapPinHouse } from 'lucide-react';
 export default function EditProfile(
   {currentUser}
 ) {
@@ -28,26 +29,59 @@ export default function EditProfile(
           
         />
       </div>
-      <div className="p-2">
+      <div className="p-2" id='editFullNameBlock'>
         <label className='editUserLabel'>EDIT FULL NAME:</label>
         <div className='inputDiv'>
+        <label className='editUserLabel' htmlFor='editFirstName' hidden>FIRST NAME:</label>
           <input
             className='input'
+            id='editFirstName'
+            placeholder={currentUser.fullName.firstName || 'FIRST NAME'}
             // name=''
             // value={}
             // onChange={}
           />
         </div>
         <div className='inputDiv'>
-          <input/>
+        <label className='editUserLabel' htmlFor='editLastName' hidden>LAST NAME:</label>
+          <input
+            className='input'
+            id='editLastName'
+            placeholder={currentUser.fullName.lastName || 'LAST NAME'}
+            // name=''
+            // value={}
+            // onChange={}
+          />
         </div>
       </div>
-      <div className="p-2">Third item</div>
     </Stack>
         </fieldset>
         {/* GROUP 2 */}
         <fieldset id='editProfileGroup2'>
-          <legend>CONTACT DETAILS</legend>
+          <legend>EDIT CONTACT DETAILS</legend>
+          <Stack gap={3} id='editProfileStack2'>
+      <div className="p-2" id='editContactBlock1'>
+        <label className='editUserLabel'>EDIT EMAIL:</label>
+        <input
+          className='input'
+          type='email'
+          // name=''
+          // value={}
+          // onChange={}
+        />
+      </div>
+      <div className="p-2" id='editContactBlock2'>
+        <label className='editUserLabel'>EDIT CONTACT NUMBER:</label>
+        <input
+          className='input'
+        />
+      </div>
+      {/* <div className="p-2">Third item</div> */}
+    </Stack>
+        </fieldset>
+        {/* GROUP 3 */}
+        <fieldset id='editProfileGroup3'>
+          <legend><MapPinHouse/>EDIT USER ADDRESS</legend>
         </fieldset>
       </div>
       <div>
