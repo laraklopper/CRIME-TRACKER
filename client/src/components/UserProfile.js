@@ -1,7 +1,7 @@
 import React from 'react'
-
-export default function ProfilePanal() {
+import '../css/componentCSS/UserProfile.css'
+export default function UserProfile() {
   return (
-    <div>ProfilePanal</div>
+    <div>UserProfile</div>
   )
 }
