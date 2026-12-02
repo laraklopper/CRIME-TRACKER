@@ -71,7 +71,7 @@ export default function Profile(
         aria-label={changePswd ? 'Hide Password': 'Edit Password'}
         aria-controls='editPasswordPanal'
         >
-          {changePswd ? 'Hide Password': 'Edit Password'}
+          {changePswd ? 'Hide Form': 'Edit Password'}
         </Button>
       </div>
     </Stack>
