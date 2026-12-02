@@ -3,15 +3,12 @@ import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/Profile.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Stack from 'react-bootstrap/Stack';
-import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { dateDisplay } from '../util/dateUtil';
 import EditProfile from '../components/EditProfile';
 import EditPassword from '../components/EditPassword';
-import { Trash } from 'lucide-react';
 import UserProfile from '../components/UserProfile';
+import { initialUserData } from '../util/formUtil';
 
 export default function Profile(
   {
@@ -21,9 +18,37 @@ export default function Profile(
     logout
   }
 ) {
+  const [editProfileData, setEditProfileData] = useState(initialUserData)
   const [changePswd, setChangePswd] = useState(false)
   const [updateProfile, setUpdateProfile] = useState(false)
+  const [profileLoading, setProfileLoading] = useState(false)
 
+  const editProfile = useCallback(async() => {
+    setError?.(null)// Clear old errors
+    setProfileLoading(true)// Display loading state while saving
+    try {
+      const token = localStorage.getItem('token');
+
+      const response = await fetch('http://localhost:3001/users/editProfile/:id', {
+        method: 'PATCH',
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        }
+      })
+
+        const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      /* Conditional rendering to check if the response
+         is not successful (status code is not in the range 200-299)*/
+      if (!response.ok) {
+        setError?.(data.message || 'Failed to update profile.')
+        return false
+      }
+    } catch (error) {
+      setError()
+    }
+  },[setError])
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile(prev => (!prev))
     setChangePswd(false)
@@ -55,6 +80,10 @@ export default function Profile(
                     <div id='editProfileBlock'>
                       <EditProfile
                         currentUser={currentUser}
+                        editProfile={editProfile}
+                        editProfileData={editProfileData}
+                        setEditProfileData={setEditProfileData}
+                        profileLoading={profileLoading}
                       />
                     </div>
                   </Col>

@@ -7,8 +7,22 @@ import Stack from 'react-bootstrap/Stack';
 import { MapPinHouse } from 'lucide-react';
 import { PROVINCES, residentStatus } from '../util/formUtil';
 export default function EditProfile(
-  {currentUser}
+  {currentUser,
+    profileLoading,
+    editProfile,
+    editProfileData,
+    setEditProfileData
+  }
 ) {
+
+  const handleInputChange = (event) => {
+
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    editProfile()
+  }
   return (
     <form id='editProfileForm'>
       <div id='formHeadingBlock'>
@@ -68,15 +82,20 @@ export default function EditProfile(
         <input
           className='input'
           type='email'
-          // name=''
-          // value={}
+          placeholder={currentUser.contactDetails.email || 'EMAIL'}
+          name='contactDetails.email'
+          value={editProfileData.contactDetails.email}
           // onChange={}
         />
       </div>
       <div className="p-2" id='editContactBlock2'>
-        <label className='editUserLabel'>EDIT CONTACT NUMBER:</label>
+        <label className='editUserLabel' htmlFor='editContactNumberInput'>EDIT CONTACT NUMBER:</label>
         <input
           className='input'
+          id='editContactNumberInput'
+          name='contactDetails.contactNumber'
+          value={editProfileData.contactDetails.contactNumber}
+          // onClick={}
         />
       </div>
     </Stack>
@@ -193,7 +212,8 @@ export default function EditProfile(
         variant='warning'
         id='editProfileBtn'
         type='submit'
-        
+        disabled={profileLoading}
+        // ARIA ATTRIBUTES
         >
           EDIT USER
         </Button>

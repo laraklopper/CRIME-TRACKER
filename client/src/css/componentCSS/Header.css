@@ -125,11 +125,14 @@ a:hover{
     align-items: center;
     list-style-type: none;
 }
-#navBlock1{
+#navBlock1,
+#navBlock2{
     display: flex;
     width: 100%;
     align-items: baseline;
-    
+    justify-content: center;
+    gap: 10px;
+    padding: 0px;
 }
 .refLink{
     display: flex;
