@@ -9,9 +9,10 @@ All routes require a valid JWT token in the Authorization header for user author
 */
 require('dotenv').config()
 const express = require('express');
+const bcrypt = require('bcrypt');
 const router = express.Router()
 const User = require('../models/userSchema')
-const {checkJwtToken} =require('./middleware')
+const {checkJwtToken, checkPassword, passwordUpdateRateLimiter} =require('./middleware')
 /*──────────────────────────── GET ROUTES ─────────────────────────────────────
    GET: READ — Used to fetch information from the database
 ────────────────────────────────────────────────────────────────────────────────*/
@@ -51,5 +52,42 @@ router.get('/fetchUsers', checkJwtToken, async (req, res) => {
         return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
     }
 })
+
+/*──────────────────────────── PATCH ROUTES ───────────────────────────────────
+   PATCH: UPDATE — Used to partially update information in the database
+────────────────────────────────────────────────────────────────────────────────*/
+// PATCH /users/editPassword
+router.patch('/editPassword', checkJwtToken, checkPassword, passwordUpdateRateLimiter, async (req, res) => {
+    try {
+         const userId = req.user.id;// Extract userId from the decoded token payload
+            const { currentPassword, newPassword } = req.body || {};//Extract currentPassword and new (already hashed) password from the request body
+
+            const user = await User.findById(userId)
+                .select('+password')// Include the password field for comparison
+                .exec();// Execute the query
+                // Conditional rendering to check if user exists
+            if (!user) {
+                console.error('[ERROR: userRoutes.js, /editPassword] User not found');
+                return res.status(404).json({ message: 'User not found.' });//Send a 404 (Not Found) status code with a message
+            }
+
+            const isCurrentPasswordValid = await bcrypt.compare(currentPassword, user.password);
+            if (!isCurrentPasswordValid) {
+                console.error('[ERROR: userRoutes.js, /editPassword] Current password is incorrect');
+                return res.status(401).json({ message: 'Current password is incorrect.' });
+            }
+
+            user.password = newPassword;
+            await user.save();// Save the updated user
+
+            console.log(`[INFO: userRoutes.js, /editPassword] Password updated for user: ${userId}`);
+            return res.status(200).json({ message: 'Password changed successfully.' });
+
+    } catch (error) {
+         console.error('[ERROR: userRoutes.js, /editPassword]', error.message);
+            res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+})
+
 
 module.exports = router;

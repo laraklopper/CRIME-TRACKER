@@ -159,6 +159,49 @@ const loginRateLimiter = rateLimit({
     }
 })
 
+/**Rate limiter middleware to limit registration attempts to 3 per hour per IP to
+ help prevent spam account creation*/
+const registrationRateLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // Define the time window for rate limiting (1 hour)
+    max: 3, // Limit each IP to 3 registration attempts per hour
+    message: 'Too many registration attempts, please try again later',// Default message returned when the rate limit is exceeded
+    standardHeaders: true,// Include the standard RateLimit HTTP headers in the response
+    legacyHeaders: false,// Disable the legacy X-RateLimit-* headers
+    handler: (req, res) => {// Custom function that executes when the rate limit is exceeded
+        console.warn(// Log a warning in the console showing which IP address exceeded the rate limit
+            `[WARN: middleware.js, registrationRateLimiter] Rate limit exceeded for IP: ${req.ip}`
+        );
+        res.status(429).json({//Respond with a 429 (To many requests) status code and an error message
+            success: false, // Indicate that the request was unsuccessful
+            message: 'Too many registration attempts from this IP, please try again in an hour',// User-friendly error message
+             /*Calculate approximately how many minutes remain 
+             until another password reset request can be made*/ 
+            retryAfter:
+                Math.ceil(
+                    (req.rateLimit.resetTime - Date.now()) / 1000 / 60
+                ) + ' minutes'
+        });
+    },
+});
+/*Rate limiter middleware to limit password updates*/
+const passwordUpdateRateLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 3, // Limit each IP to 3 password updates per hour
+    message: 'Too many password update attempts, please try again later',//Counts all password update attempts
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => {
+        console.warn(`[WARN: middleware.js, passwordUpdateRateLimiter] Rate limit exceeded for IP: ${req.ip}`);
+        res.status(429).json({//Respond with a 429 (To many requests) status code and an error message
+            success: false,// Indicate that the request was unsuccessful
+            message: 'Too many password update attempts, please try again in an hour',// User-friendly error message
+            retryAfter: Math.ceil(// Calculate how many minutes remain before another login attempt is allowed
+                (req.rateLimit.resetTime - Date.now()) / 1000 / 60
+            ) + ' minutes'// minutes until reset
+        });
+    },
+});
+
 /*===============================
 PASSWORD VALIDATION MIDDLEWARE
 =========================*/
@@ -286,4 +329,4 @@ const checkAge = (req, res, next) => {
 }
 
 //Export middleware functions for use in other parts of the application
-module.exports = { checkJwtToken, generateToken, hashPassword, checkPassword, checkAge, loginRateLimiter, generalRateLimiter };// Export the middleware functions for use in other parts of the application
+module.exports = { checkJwtToken, generateToken, hashPassword, checkPassword, checkAge, registrationRateLimiter, loginRateLimiter, generalRateLimiter, passwordUpdateRateLimiter };// Export the middleware functions for use in other parts of the application

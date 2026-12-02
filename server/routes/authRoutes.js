@@ -9,7 +9,7 @@ auth/login auth/register routes do not require a <Bearer> header for user author
 const express = require('express')
 const router = express.Router()
 const User = require('../models/userSchema');
-const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword, generateToken, checkJwtToken } = require('./middleware');
+const { loginRateLimiter, generalRateLimiter, checkAge, checkPassword, generateToken, checkJwtToken, registrationRateLimiter } = require('./middleware');
 
 router.post('/login', loginRateLimiter, async (req, res) => {
   const { username, password } = req.body || {};
@@ -31,7 +31,7 @@ router.post('/login', loginRateLimiter, async (req, res) => {
     }
 });
 
-router.post('/register', generalRateLimiter, checkAge, checkPassword, async (req, res) => {
+router.post('/register', generalRateLimiter, checkAge, checkPassword, registrationRateLimiter, async (req, res) => {
   const {
     username, fullName, dateOfBirth, contactDetails, address,
     residentialStatus, password, consentToShare, adminDataConsent,
