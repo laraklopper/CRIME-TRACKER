@@ -3,6 +3,14 @@ export const MAIN_USER_DATA = {
   username: '',
   password: '',
 }
+// Labels for the consentToShare fields on the user model
+export const CONSENT_LABELS = {
+  fullName: 'FULL NAME',
+  contactDetails: 'CONTACT DETAILS',
+  address: 'ADDRESS',
+  residentialStatus: 'RESIDENTIAL STATUS',
+}
+
 //-----------AGE FUNCTIONS-----------
 /* Age in whole years on today's date. A birthday that has not come round yet
 this year has not been had, so the year difference is reduced by one.
