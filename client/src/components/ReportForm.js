@@ -5,10 +5,28 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, RotateCcwIcon } from 'lucide-react';
 export default function ReportForm({currentUser}) {
+
+    const clearForm = () => {
+        const confirmClear = window.confirm(// Ask the user to confirm before clearing all input fields
+            "Are you sure you want to clear the form?"
+        );
+        if (!confirmClear) return;
+    }
   return (
     <form id='addReportForm'>
-        <div id='formHeadingBlock'>
-            <h3 id='formHeading'>REPORT ALERT</h3>
+            <p className='visually-hidden'>report alert form</p>
+
+        <Stack gap={3} id='reportFormHeadStak'>
+      
+      <div className="p-2" id='formHeadingBlock'><h3 id='formHeading'>REPORT ALERT</h3></div>
+      <div className="p-2">
+        <p>REPORT ANY ALERTS</p>
+      </div>
+      
+    </Stack>
+
+        <div >
+            
         </div>
         <div id='reportFormInput'>
             {/* GROUP 1: Title + DESCRIPTION + CATEGORY + SEVERITY */}
@@ -167,6 +185,7 @@ export default function ReportForm({currentUser}) {
         </Button>
       </div>
     </Stack>
+    <div><h5>REPORTS HAVE TO BE VERIFIED</h5></div>
         </div>
     </form>
   )
