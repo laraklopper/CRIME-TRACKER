@@ -4,13 +4,20 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, Cctv, MapPin, RotateCcwIcon } from 'lucide-react';
-export default function ReportForm({currentUser}) {
+export default function ReportForm(
+    {   
+        alertData,
+        setAdletData,
+        currentUser
+    }
+    ) {
 
     const clearForm = () => {
         const confirmClear = window.confirm(// Ask the user to confirm before clearing all input fields
             "Are you sure you want to clear the form?"
         );
         if (!confirmClear) return;
+        setAdletData('')
     }
   return (
     <form id='addReportForm'>
@@ -108,7 +115,7 @@ export default function ReportForm({currentUser}) {
                 required
                 // placeholder=''
                 // name=''
-                // value={}
+                value={alertData.location}
                 // onChange={}
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
@@ -198,7 +205,7 @@ export default function ReportForm({currentUser}) {
         <Button
         variant='danger'
         id='clearFormBtn'
-        // onClick={}
+        onClick={clearForm}
         type='button'
         // disabled={}
         // ARIA ATTRIBUTES
