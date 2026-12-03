@@ -67,3 +67,10 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 - GET : users/me
 - PATCH : /users/editProfile (current user, identified by the JWT; only the fields sent are changed)
 - PATCH : /users/editPassword/
+
+### 2.3. ALERT ROUTES
+
+- GET : alert/fetchAlerts - fetch all alerts
+- GET : alert/getAlder/:id fetch a single alert
+- POST : alert/report - 
+
