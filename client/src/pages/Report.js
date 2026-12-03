@@ -21,7 +21,6 @@ export default function Report(
     category: '',
     severity: '',
     location: '',
-    address: '',
     reportedBy:'',
     anonymous: false,
     date: '',
