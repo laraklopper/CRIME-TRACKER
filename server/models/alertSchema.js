@@ -50,6 +50,7 @@ const alertSchema = new mongoose.Schema({
         trim: true,
         maxlength: 200
     },
+    // Field for alert date
     alertDate: {
       type: Date,
       required: true,
