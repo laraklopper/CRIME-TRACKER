@@ -3,7 +3,7 @@ import '../css/componentCSS/ReportForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Asterisk } from 'lucide-react';
+import { Asterisk, RotateCcwIcon } from 'lucide-react';
 export default function ReportForm({currentUser}) {
   return (
     <form id='addReportForm'>
@@ -84,50 +84,72 @@ export default function ReportForm({currentUser}) {
             {/* GROUP 3 */}
             <fieldset id='reportGroup3'>
                   <Stack gap={3} id='reportFormStack3'>
-      <div className="p-2">
+      <div className="p-2" id='reportedByBlock'>
         <label className='reportLabel'>REPORTED BY:</label>
+
         <div className='formInputDiv'>
             <input
             className='input'
             readOnly
             name='username'
+            value={currentUser.username}
+            required
             />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='anonCheckBoxBlock'>
+      {/* OPTIONAL */}
       <label className='reportLabel'>ANONYMOUS:</label>
         <input
             type='checkbox'
         />
       </div>
-      <div className="p-2">
+      <div className="p-2" id='reportedDateBlock'>
         <label className='reportLabel'>DATE:</label>
         <div className='formInputDiv'>
+        {/* INSERT DATE REPORTED */}
             <input
                 className='input'
                 required
                 readOnly
                 type='date'
                 // name='date'
+                // value={}
+                // onChange={}
+                // ARIA ATTRIBUTES
             />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
     </Stack>
             </fieldset>
             <fieldset id='reportGroup4'>
                 <legend>OPTIONAL MEDIA DATA</legend>
-                 <Stack gap={3} id='reportStack4'>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
+                 <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+       <div className="p-2">
+        <label className='reportLabel'>MEDIA:</label>
+        <input
+        type='file'/>
+      </div>
+      <div className="p-2 ms-auto"></div>
+      <div className="p-2"></div>
     </Stack>
+   
             </fieldset>
         </div>
-        <div>
-            <Stack direction="horizontal" gap={3}>
-      <div className="p-2"></div>
+        <div id='reportGroup5'>
+            <Stack direction="horizontal" gap={3} id='reportFormStack6'>
+      {/* REQUIRED INFO */}
+                <div className="p-2" id='requiredInfo'>
+                    <p className='infoMsg' aria-live='polite' aria-hidden='true'>
+                        <small><Asterisk color="#C22419" fontWeight={700} size={12} aria-hidden='true' focusable='false' /> Indicates required information</small>
+                    </p></div>
       <div className="p-2 ms-auto">
-        <Button>
+        <Button
+        variant='warning'
+        id='addAlertBtn'
+        >
             ADD ALERT
         </Button>
       </div>
@@ -141,7 +163,7 @@ export default function ReportForm({currentUser}) {
         // disabled={}
         // ARIA ATTRIBUTES
         >
-            CLEAR FORM
+          <RotateCcwIcon fontWeight={700} aria-hidden='true' focusable='false'/>  CLEAR FORM
         </Button>
       </div>
     </Stack>
