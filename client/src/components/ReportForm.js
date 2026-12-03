@@ -142,7 +142,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <legend><MapPin/>LOCATION</legend>
           <Stack direction="horizontal" gap={3} id='reportFormStack3'>
       <div className="p-2" id='reportLocationBlock'>
-        <label className='reportLabel'>LOCATION:</label>
+        <label className='reportLabel' htmlFor=''>LOCATION:</label>
         <div className='formInputDiv'>
             <input
             className='input'
@@ -152,6 +152,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 name='location'
                 value={alertData.location}
                 onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
