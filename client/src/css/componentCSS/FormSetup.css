@@ -7,10 +7,18 @@
 }
 #formHeading{
     letter-spacing: 2px;
+    font-size: 20;
     font-weight: 700;
     margin: 0px;
     padding: 0px;
     font-family: "Fira Mono", monospace;
+}
+.formHeadingSpan{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 10px;
 }
 .inputDiv{
     display: flex;

@@ -3,7 +3,7 @@ import '../css/componentCSS/ReportForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Asterisk, RotateCcwIcon } from 'lucide-react';
+import { Asterisk, Cctv, MapPin, RotateCcwIcon } from 'lucide-react';
 export default function ReportForm({currentUser}) {
 
     const clearForm = () => {
@@ -18,19 +18,23 @@ export default function ReportForm({currentUser}) {
 
         <Stack gap={3} id='reportFormHeadStak'>
       
-      <div className="p-2" id='formHeadingBlock'><h3 id='formHeading'>REPORT ALERT</h3></div>
-      <div className="p-2">
-        <p>REPORT ANY ALERTS</p>
+      <div className="p-2" id='formHeadingBlock'>
+      <span className='formHeadingSpan'>
+      <Cctv size={28} aria-hidden='true' focusable='false'/>
+        <h3 id='formHeading'>REPORT ALERT</h3>
+      </span>
       </div>
-      
+      <div className="p-2" id='reportFormText'>
+        <span className='formTextSpan'>
+            <p className='formDataText'>REPORT ANY ALERTS</p>
+            <p className='formDataText'>REPORTS HAVE TO BE VERIFIED</p>
+        </span>
+      </div>
     </Stack>
-
-        <div >
-            
-        </div>
         <div id='reportFormInput'>
             {/* GROUP 1: Title + DESCRIPTION + CATEGORY + SEVERITY */}
             <fieldset id='reportGroup1'>
+            <legend>REPORT/ALERT DETAILS</legend>
             {/* STACK 1 */}
                 <Stack gap={3} id='reportFormStack1'>
       <div className="p-2" id='reportTitleBlock'>
@@ -93,14 +97,30 @@ export default function ReportForm({currentUser}) {
             </fieldset>
             {/* GROUP 2: LOCATION (fiels?) */}
             <fieldset id='reportGroup2'>
-                <Stack gap={3} id='reportFormStack2'>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
+            <legend><MapPin/>LOCATION</legend>
+          <Stack direction="horizontal" gap={3} id='reportFormStack3'>
+      <div className="p-2" id='reportLocationBlock'>
+        <label className='reportLabel'>LOCATION:</label>
+        <div className='formInputDiv'>
+            <input
+            className='input'
+            id='reportLocationInput'
+                required
+                // placeholder=''
+                // name=''
+                // value={}
+                // onChange={}
+            />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
+      </div>
+      <div className="p-2 ms-auto"></div>
+      <div className="p-2"></div>
     </Stack>
             </fieldset>
             {/* GROUP 3 */}
             <fieldset id='reportGroup3'>
+            <legend>USER DATA</legend>
                   <Stack gap={3} id='reportFormStack3'>
       <div className="p-2" id='reportedByBlock'>
         <label className='reportLabel'>REPORTED BY:</label>
@@ -145,15 +165,16 @@ export default function ReportForm({currentUser}) {
             <fieldset id='reportGroup4'>
                 <legend>OPTIONAL MEDIA DATA</legend>
                  <Stack direction="horizontal" gap={3} id='reportFormStack4'>
-       <div className="p-2">
+       <div className="p-2" id='mediaInputBlock'>
         <label className='reportLabel'>MEDIA:</label>
         <input
-        type='file'/>
+            type='file'
+            className='input'
+        />
       </div>
       <div className="p-2 ms-auto"></div>
       <div className="p-2"></div>
     </Stack>
-   
             </fieldset>
         </div>
         <div id='reportGroup5'>
@@ -167,6 +188,7 @@ export default function ReportForm({currentUser}) {
         <Button
         variant='warning'
         id='addAlertBtn'
+        type='submit'
         >
             ADD ALERT
         </Button>
@@ -185,7 +207,7 @@ export default function ReportForm({currentUser}) {
         </Button>
       </div>
     </Stack>
-    <div><h5>REPORTS HAVE TO BE VERIFIED</h5></div>
+    <div></div>
         </div>
     </form>
   )
