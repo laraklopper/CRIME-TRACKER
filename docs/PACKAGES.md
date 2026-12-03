@@ -42,7 +42,17 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 | helmet | `npm install helmet` | Sets secure HTTP response headers | 
 | jsonwebtoken | `npm install jsonwebtoken` | JSON Web Token creation and verification | 
 | mongoose | `npm install mongoose` | MongoDB object modelling (ODM) |
+| dotenv | `npm install dotenv` | Loads environment variables (DB URI, JWT secret, API keys) from a `.env` file |
+| bcryptjs | `npm install bcryptjs` | Hashes and checks passwords |
 
+*not added yet*
+
+- morgan
+- multer
+- sharp
+- socket.io
+- firebase-admin
+- bullmq
 
 ### 2.2 CLIENT-SIDE(FRONT-END)`
 
