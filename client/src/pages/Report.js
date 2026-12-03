@@ -19,8 +19,10 @@ export default function Report(
   const [alertData, setAlertData] = useState({ALERT_BODY})
   const [loadingAlert, setLoadingAlert] = useState(false)//loading state
 
-  
+//=========REQUESTS/CALLBACKS====================  
   const addAlert = useCallback(async () => {
+    setLoadingAlert(true)
+    setError?.(null)
     try {
       const token = localStorage.getItem('token')
       const response = await fetch('http://localhost:3001/alert/report',{
@@ -36,16 +38,19 @@ export default function Report(
       })  
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error("");
-        
-      } else {
-        
-      }
-      alert('New alert successfully added')
+        // throw new Error("");
+      } 
+      alert('New alert successfully added for admin verification')
+
     } catch (error) {
       setError()
+      console.error();
+      alert('Error Adding alert')
+      
+    }finally{
+      setLoadingAlert(false)
     }
-  },[])
+  },[alertData, setLoadingAlert, setError])
   return (
     <div id='pageContainer'>
       <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
