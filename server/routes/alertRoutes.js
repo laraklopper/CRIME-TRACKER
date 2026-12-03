@@ -20,7 +20,8 @@ const Alert = require('../models/alertSchema')
 const Category = require('../models/categorySchema')
 const User = require('../models/userSchema')
 const { checkJwtToken, generalRateLimiter } = require('./middleware')
-const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, DEFAULT_CATEGORIES, isLngLat } = require('../util/schemaUtil')
+const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, isLngLat } = require('../util/schemaUtil')
+const { seedList: categorySeedList } = require('../seedData/categories')
 const router = express.Router()
 
 // Folder where processed alert photos are saved (served by app.js at /uploads)
@@ -59,11 +60,11 @@ const readString = (value) => (typeof value === 'string' ? value.trim() : '');
 ────────────────────────────────────────────────────────────────────────────────*/
 /* GET /alerts/categories
 Returns the active categories for the ReportForm.js select.
-If no categories exist yet, the DEFAULT_CATEGORIES are created first*/
+If no categories exist yet, the seedList from seedData/categories.js is created first*/
 router.get('/categories', checkJwtToken, async (req, res) => {
     try {
         if (await Category.countDocuments() === 0) {
-            await Category.create(DEFAULT_CATEGORIES);// create() runs the slug hook for each category
+            await Category.create(categorySeedList);// create() runs the slug hook for each category
             console.info('[INFO: alertRoutes.js, GET /categories] Default categories created');
         }
         const categories = await Category.find({ isActive: true })

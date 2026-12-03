@@ -5,17 +5,6 @@ const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
 const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
 const MAX_MEDIA = 5; // photos per alert
 const MAX_MEDIA_BYTES = 5 * 1024 * 1024; // 5MB per photo
-// Categories created the first time GET /alerts/categories finds the collection empty
-const DEFAULT_CATEGORIES = [
-  { name: 'Burglary', defaultSeverity: 'high', sortOrder: 1 },
-  { name: 'Theft', defaultSeverity: 'medium', sortOrder: 2 },
-  { name: 'Armed robbery', defaultSeverity: 'critical', sortOrder: 3 },
-  { name: 'Vehicle crime', defaultSeverity: 'medium', sortOrder: 4 },
-  { name: 'Assault', defaultSeverity: 'high', sortOrder: 5 },
-  { name: 'Vandalism', defaultSeverity: 'low', sortOrder: 6 },
-  { name: 'Suspicious activity', defaultSeverity: 'low', sortOrder: 7 },
-  { name: 'Other', defaultSeverity: 'medium', sortOrder: 99 },
-];
 const isLngLat = ([lng, lat] = []) =>
   lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90; // valid world coordinates
 
@@ -105,7 +94,6 @@ module.exports = {
   ALERT_LIVE_DAYS,
   MAX_MEDIA,
   MAX_MEDIA_BYTES,
-  DEFAULT_CATEGORIES,
   isLngLat,
   pointSchema,
   polygonSchema,
