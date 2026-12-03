@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const { PROVINCES } = require('./userUtil');
 const SEVERITIES = ['low', 'medium', 'high', 'critical']; // ordered low → high
 const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
 const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
