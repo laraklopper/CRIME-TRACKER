@@ -1,0 +1,34 @@
+#adminAlertHeadRow,
+#adminAlertBodyRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#adminAlertHeadCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#adminAlertBodyCol1,
+#adminAlertBodyCol2{
+    margin: 0px;
+    padding: 0px;
+}
+#adminAlertHeadStack{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    border-bottom: solid #404040 2px;
+}
+#adminAlertBodyStack1,
+#adminAlertBodyStack2{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    
+}
+.adminAlertHeadSpan{
+    display: flex;
+    align-items: baseline;
+}

@@ -1,0 +1,47 @@
+#verificationRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#verificationCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+.alertsTableWrapper{
+    width: 100%;
+}
+#adminAlertsList{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 10px;
+}
+#alertVerifyTable{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: solid #000;
+}
+#alertVerifyTable thead {
+    width: 100%;
+}
+.mainTableHead{
+    margin: 0px;
+    padding: 5px 0px;
+    text-align: center;
+    font-family: "Fira Sans", sans-serif;
+    letter-spacing: 2px;
+    border: solid #000;
+
+}
+#adminAlertPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
