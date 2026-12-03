@@ -44,6 +44,12 @@ const alertSchema = new mongoose.Schema({
         type: pointSchema, 
         required: true 
     }, // where it happened
+    //Optional readable description of the location (street, suburb, landmark)
+    address: {
+        type: String,
+        trim: true,
+        maxlength: 200
+    },
     alertDate: {
       type: Date,
       required: true,
