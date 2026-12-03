@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ALERT_STATUSES, addressSchema, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } from '../util/schemaUtil';
+import { ALERT_STATUSES, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } from '../util/schemaUtil';
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const mediaSchema = new mongoose.Schema(
@@ -44,9 +44,6 @@ const alertSchema = new mongoose.Schema({
         type: pointSchema, 
         required: true 
     }, // where it happened
-    address: {
-     type: addressSchema
-    },
     alertDate: {
       type: Date,
       required: true,
