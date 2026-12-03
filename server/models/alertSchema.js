@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import { ALERT_STATUSES, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } from '../util/schemaUtil';
+const mongoose = require('mongoose');
+const { SEVERITIES, ALERT_STATUSES, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } = require('../util/schemaUtil');
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const mediaSchema = new mongoose.Schema(
@@ -44,6 +44,12 @@ const alertSchema = new mongoose.Schema({
         type: pointSchema, 
         required: true 
     }, // where it happened
+    //Optional readable description of the location (street, suburb, landmark)
+    address: {
+        type: String,
+        trim: true,
+        maxlength: 200
+    },
     alertDate: {
       type: Date,
       required: true,
@@ -78,11 +84,10 @@ const alertSchema = new mongoose.Schema({
     },
     //=========NESTED alertVerification OBJECT================
     alertVerification: { 
-        //Field for admin user who verified the alert
+        //Field for admin user who verified the alert (empty until an admin verifies it)
         verifiedBy: {
-            type: mongoose.SchemaType.ObjectId, 
+            type: mongoose.SchemaTypes.ObjectId,
             ref: 'User',
-            required: true, 
         },
         //Field for verification date
         date:{
@@ -150,4 +155,4 @@ alertSchema.methods.toPublicJSON = function (viewer) {
   return obj;
 };
 
-export default mongoose.model('Alert', alertSchema);
+module.exports = mongoose.model('Alert', alertSchema);

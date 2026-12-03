@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/Reports.css'
 import Row from 'react-bootstrap/Row';
@@ -6,7 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
-import { ALERT_BODY } from '../util/alertUtil';
+import { newAlertBody, validateAlertData, buildAlertFormData } from '../util/alertUtil';
 
 export default function Report(
   {
@@ -16,60 +16,125 @@ export default function Report(
     setError
   }
 ) {
-  const [alertData, setAlertData] = useState({ALERT_BODY})
+  const [alertData, setAlertData] = useState(newAlertBody)// Form data with today's date filled in
   const [loadingAlert, setLoadingAlert] = useState(false)//loading state
+  const [categories, setCategories] = useState([])// Categories for the CATEGORY select
 
-//=========REQUESTS/CALLBACKS====================  
-  const addAlert = useCallback(async () => {
-    setLoadingAlert(true)
-    setError?.(null)
-    try {
+//=========REQUESTS/CALLBACKS====================
+  /*Fetch the active categories from GET /alerts/categories
+  so the user can pick one in the CATEGORY select*/
+  useEffect(() => {
+    const controller = new AbortController()
+    const fetchCategories = async () => {
       const token = localStorage.getItem('token')
-      const response = await fetch('http://localhost:3001/alert/report',{
-        method: 'POST',
+      if (!token) return
+      try {
+        const response = await fetch('http://localhost:3001/alerts/categories', {
+          method: 'GET',
+          mode: 'cors',
+          headers: { 'Authorization': `Bearer ${token}` },
+          signal: controller.signal
+        })
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const errorMessage = data.message || 'Failed to load categories.'
+          setError?.(errorMessage)
+          console.error('[ERROR: Report.js, fetchCategories]', errorMessage)
+          return
+        }
+        setCategories(data.categories || [])
+      } catch (error) {
+        if (error.name === 'AbortError') return// Component unmounted
+        setError?.('Unable to reach the server. Please try again.')
+        console.error('[ERROR: Report.js, fetchCategories]', error?.message)
+      }
+    }
+    fetchCategories()
+    return () => controller.abort()
+  }, [setError])
+
+  // Reset the form to a blank report with today's date
+  const resetAlertForm = useCallback(() => {
+    setAlertData(newAlertBody())
+  }, [])
+
+  /*Send the report to POST /alerts/report as multipart/form-data (so photos can be included).
+  The server takes reportedBy from the JWT. Returns true if the alert was added*/
+  const addAlert = useCallback(async () => {
+    setError?.(null)// Clear old errors
+
+    // Conditional rendering to stop if any field is invalid
+    const validationError = validateAlertData(alertData)
+    if (validationError) {
+      setError?.(validationError)
+      alert(validationError)
+      return false
+    }
+
+    const token = localStorage.getItem('token')
+    //Conditional rendering to check if token exists
+    if (!token) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return false
+    }
+
+    setLoadingAlert(true)// Display loading state while saving
+    try {
+      const response = await fetch('http://localhost:3001/alerts/report', {
+        method: 'POST',//HTTP request method
         mode: 'cors',
         headers: {
-          'Content-Type':'application/json',
-          'Authorization': `Bearer ${token}`
+          // No Content-Type: the browser sets multipart/form-data with the boundary
+          'Authorization': `Bearer ${token}`// Attach JWT token for authorization
         },
-        body: JSON.stringify({
-          alertData
-        })
-      })  
-      const data = await response.json().catch(() => ({}));
+        body: buildAlertFormData(alertData)
+      })
+      const data = await response.json().catch(() => ({}));// Safely parse JSON
+      /* Conditional rendering to check if the response
+         is not successful (status code is not in the range 200-299)*/
       if (!response.ok) {
-        // throw new Error("");
-      } 
-      alert('New alert successfully added for admin verification')
+        const errorMessage = data.message || 'Failed to add alert.'
+        setError?.(errorMessage)
+        console.error('[ERROR: Report.js, addAlert]', errorMessage)
+        alert(errorMessage)
+        return false
+      }
 
+      console.log('[SUCCESS: Report.js] Alert added', data.alert?._id)
+      alert(data.message || 'New alert successfully added for admin verification.')
+      resetAlertForm()// Clear the form for the next report
+      return true
     } catch (error) {
-      setError()
-      console.error();
-      alert('Error Adding alert')
-      
-    }finally{
-      setLoadingAlert(false)
+      const msg = 'Unable to reach the server. Please try again.'
+      setError?.(msg)
+      console.error('[ERROR: Report.js, addAlert]', error?.message)
+      alert(msg)
+      return false
+    } finally {
+      setLoadingAlert(false)// Always re-enable the form, whatever the outcome
     }
-  },[alertData, setLoadingAlert, setError])
+  },[alertData, setError, resetAlertForm])
+
   return (
     <div id='pageContainer'>
       <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
       <section id='reportSection1'>
          <Row id='addReportRow'>
-      
         <Col id='addReportCol'>
           <div id='addReportPanal'>
             <ReportForm
               currentUser={currentUser}
               alertData={alertData}
-              setAdlertData={setAlertData}
+              setAlertData={setAlertData}
+              resetAlertForm={resetAlertForm}
+              categories={categories}
               loadingAlert={loadingAlert}
               addAlert={addAlert}
             />
           </div>
         </Col>
-       
-        
       </Row>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

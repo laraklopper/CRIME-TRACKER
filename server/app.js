@@ -1,6 +1,7 @@
 require('dotenv').config()
 
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -21,6 +22,11 @@ app.use(express.json())
 app.use(express.urlencoded({extended: true}))
 app.use(cors())
 app.use(helmet())
+// Serve uploaded alert photos. helmet blocks cross-origin images by default,
+// so allow the React client (different port) to display them
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
+    setHeaders: (res) => res.set('Cross-Origin-Resource-Policy', 'cross-origin'),
+}))
 
 //=============ROUTES================
 app.use('/auth', authRoutes)

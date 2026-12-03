@@ -1,23 +1,189 @@
 /*alertRoutes.js
+mounted at /alerts by app.js
+- GET : alerts/categories - fetch all active alert categories (used by ReportForm.js)
 - GET : alert/fetchAlerts - fetch all alerts
 - GET : alert/getAlert/:id - fetch a single alert
 - GET : alert/fetchVerified - fetch all verified alerts
-- GET : alert/fetchVerified/:id - fetch a Single vefied alert 
-- POST : alert/report - add a new alert/report an alert
+- GET : alert/fetchVerified/:id - fetch a Single vefied alert
+- POST : alerts/report - add a new alert/report an alert
 - PATCH : alert/verify - admin verification to verify and alert
-- DELETE : alert/delete:id - delete an alert 
+- DELETE : alert/delete:id - delete an alert
 */
 const express = require('express');
+const path = require('path');
+const fs = require('fs/promises');
+const crypto = require('crypto');
+const mongoose = require('mongoose');
+const multer = require('multer');
+const sharp = require('sharp');
 const Alert = require('../models/alertSchema')
+const Category = require('../models/categorySchema')
+const User = require('../models/userSchema')
+const { checkJwtToken, generalRateLimiter } = require('./middleware')
+const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, DEFAULT_CATEGORIES, isLngLat } = require('../util/schemaUtil')
 const router = express.Router()
 
+// Folder where processed alert photos are saved (served by app.js at /uploads)
+const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'alerts');
+const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
-router.post('/report',  async (req, res) => {
+/*Multer keeps the uploaded files in memory so sharp can strip
+EXIF data (e.g. GPS location of the reporter's phone) before anything is saved to disk*/
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: MAX_MEDIA_BYTES, files: MAX_MEDIA },
+    fileFilter: (req, file, cb) => {
+        if (ALLOWED_IMAGE_TYPES.includes(file.mimetype)) return cb(null, true);
+        cb(new multer.MulterError('LIMIT_UNEXPECTED_FILE', file.fieldname));
+    },
+});
+
+// Wrap multer so its errors are returned as JSON 400 responses
+const uploadMedia = (req, res, next) => {
+    upload.array('media', MAX_MEDIA)(req, res, (error) => {
+        if (!error) return next();
+        let message = 'Invalid media upload.';
+        if (error.code === 'LIMIT_FILE_SIZE') message = `Each photo must be smaller than ${MAX_MEDIA_BYTES / (1024 * 1024)}MB.`;
+        else if (error.code === 'LIMIT_FILE_COUNT') message = `A maximum of ${MAX_MEDIA} photos can be uploaded.`;
+        else if (error.code === 'LIMIT_UNEXPECTED_FILE') message = 'Only JPEG, PNG or WEBP images can be uploaded.';
+        console.error('[ERROR: alertRoutes.js, uploadMedia]', error.message);
+        return res.status(400).json({ success: false, message });
+    });
+};
+
+// Helper to read a trimmed string from the request body (blocks objects such as { $gt: '' })
+const readString = (value) => (typeof value === 'string' ? value.trim() : '');
+
+/*──────────────────────────── GET ROUTES ─────────────────────────────────────
+   GET: READ — Used to fetch information from the database
+────────────────────────────────────────────────────────────────────────────────*/
+/* GET /alerts/categories
+Returns the active categories for the ReportForm.js select.
+If no categories exist yet, the DEFAULT_CATEGORIES are created first*/
+router.get('/categories', checkJwtToken, async (req, res) => {
     try {
-        
+        if (await Category.countDocuments() === 0) {
+            await Category.create(DEFAULT_CATEGORIES);// create() runs the slug hook for each category
+            console.info('[INFO: alertRoutes.js, GET /categories] Default categories created');
+        }
+        const categories = await Category.find({ isActive: true })
+            .select('name slug icon defaultSeverity')
+            .sort({ sortOrder: 1, name: 1 });
+        return res.status(200).json({ success: true, categories });
     } catch (error) {
-        
+        console.error('[ERROR: alertRoutes.js, GET /categories]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching categories.' });
     }
 })
 
-module.exports = router()
+/*──────────────────────────── POST ROUTES ────────────────────────────────────
+   POST: CREATE — Used to add new information to the database
+────────────────────────────────────────────────────────────────────────────────*/
+/* POST /alerts/report  (multipart/form-data)
+Fields: title, description, category (Category _id), severity, latitude, longitude,
+        address (optional), date (YYYY-MM-DD), anonymous ('true'/'false'), media (0-5 image files)
+- checkJwtToken: user must be logged in. reportedBy is taken from the JWT, never from the body.
+- New alerts are saved with alertVerification.status 'pending' until an admin verifies them.*/
+router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (req, res) => {
+    const savedFiles = [];// Paths written to disk, removed again if the save fails
+    try {
+        const body = req.body || {};
+        const title = readString(body.title);
+        const description = readString(body.description);
+        const category = readString(body.category);
+        const severity = readString(body.severity);
+        const address = readString(body.address);
+        const latitude = Number(body.latitude);
+        const longitude = Number(body.longitude);
+        const alertDate = new Date(readString(body.date));
+        const isAnonymous = body.anonymous === 'true' || body.anonymous === true;
+
+        //=====VALIDATION=====
+        let validationError = null;
+        if (!title) validationError = 'Title is required.';
+        else if (!description) validationError = 'Description is required.';
+        else if (!mongoose.isValidObjectId(category)) validationError = 'Please select a valid category.';
+        else if (!SEVERITIES.includes(severity)) validationError = 'Please select a valid severity.';
+        else if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || !isLngLat([longitude, latitude]))
+            validationError = 'A valid latitude and longitude is required.';
+        else if (Number.isNaN(alertDate.getTime())) validationError = 'A valid date is required.';
+        else if (alertDate > new Date()) validationError = 'The date cannot be in the future.';
+
+        if (validationError) {
+            console.error('[ERROR: alertRoutes.js, POST /report]', validationError);
+            return res.status(400).json({ success: false, message: validationError });
+        }
+
+        // Check that the category exists and is active
+        const categoryExists = await Category.exists({ _id: category, isActive: true });
+        if (!categoryExists) {
+            return res.status(400).json({ success: false, message: 'Please select a valid category.' });
+        }
+
+        // Check that the reporting user still exists and is not banned
+        const user = await User.findById(req.user.userId);
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        if (user.isCurrentlyBanned) {
+            return res.status(403).json({ success: false, message: 'Banned users cannot report alerts.' });
+        }
+
+        /*Process photos in memory: rotate from EXIF, resize, convert to JPEG.
+        sharp drops all metadata (including GPS) unless told to keep it*/
+        const processed = await Promise.all((req.files || []).map(async (file) => ({
+            name: `${crypto.randomUUID()}.jpg`,
+            buffer: await sharp(file.buffer)
+                .rotate()
+                .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true })
+                .jpeg({ quality: 80 })
+                .toBuffer(),
+        })));
+
+        const alert = new Alert({
+            title,
+            description,
+            category,
+            severity,
+            location: { type: 'Point', coordinates: [longitude, latitude] },// GeoJSON is [lng, lat]
+            address: address || undefined,
+            alertDate,
+            reportedBy: user._id,
+            isAnonymous,
+            media: processed.map((p) => ({ url: `/uploads/alerts/${p.name}`, type: 'image' })),
+            alertVerification: { status: 'pending' },
+        });
+
+        await alert.validate();// Validate before writing any files to disk
+
+        if (processed.length) {
+            await fs.mkdir(UPLOAD_DIR, { recursive: true });
+            for (const p of processed) {
+                const filePath = path.join(UPLOAD_DIR, p.name);
+                await fs.writeFile(filePath, p.buffer);
+                savedFiles.push(filePath);
+            }
+        }
+
+        await alert.save();
+        console.log(`[SUCCESS: alertRoutes.js, POST /report] Alert ${alert._id} reported by ${user.username}`);
+        return res.status(201).json({
+            success: true,
+            message: 'New alert successfully added for admin verification.',
+            alert: alert.toPublicJSON(req.user),
+        });
+    } catch (error) {
+        // Remove any photos written before the error
+        await Promise.all(savedFiles.map((f) => fs.unlink(f).catch(() => {})));
+
+        if (error instanceof mongoose.Error.ValidationError) {
+            const message = Object.values(error.errors).map((e) => e.message).join(' ');
+            console.error('[ERROR: alertRoutes.js, POST /report] Validation:', message);
+            return res.status(400).json({ success: false, message });
+        }
+        console.error('[ERROR: alertRoutes.js, POST /report]', error.message);
+        return res.status(500).json({ success: false, message: 'Error adding alert.' });
+    }
+})
+
+module.exports = router

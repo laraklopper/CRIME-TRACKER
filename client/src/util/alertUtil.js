@@ -1,13 +1,64 @@
 export const ALERT_BODY = {
-     title: '',
+    title: '',
     description: '',
-    category: '',
+    category: '',// Category _id (from GET /alerts/categories)
     severity: '',
-    location: '',
-    reportedBy:'',
+    location: '',// Optional readable location (street, suburb, landmark)
+    latitude: '',
+    longitude: '',
     anonymous: false,
-    date: '',
-    media: '',
+    date: '',// YYYY-MM-DD, date the incident happened
+    media: [],// File objects from the media input
     // isVerified: false
 }
 export const SEVERITIES = ['low', 'medium', 'high', 'critical']; // ordered low → high
+export const MAX_MEDIA = 5;// Must match MAX_MEDIA in server/util/schemaUtil.js
+export const MAX_MEDIA_MB = 5;// Max size per photo, must match MAX_MEDIA_BYTES on the server
+export const ACCEPTED_MEDIA = 'image/jpeg,image/png,image/webp';
+
+// Today's date as YYYY-MM-DD in local time (used as the default and max date)
+export const todayISO = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+}
+
+// Fresh form data with today's date filled in
+export const newAlertBody = () => ({ ...ALERT_BODY, media: [], date: todayISO() });
+
+// Returns an error message if the alert form data is invalid, otherwise null
+export const validateAlertData = (data) => {
+    if (!data.title.trim()) return 'Title is required.';
+    if (data.title.trim().length > 120) return 'Title cannot exceed 120 characters.';
+    if (!data.description.trim()) return 'Description is required.';
+    if (data.description.trim().length > 2000) return 'Description cannot exceed 2000 characters.';
+    if (!data.category) return 'Please select a category.';
+    if (!SEVERITIES.includes(data.severity)) return 'Please select a severity.';
+    const lat = Number(data.latitude);
+    const lng = Number(data.longitude);
+    if (data.latitude === '' || data.longitude === '' || !Number.isFinite(lat) || !Number.isFinite(lng)
+        || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        return 'A valid latitude and longitude is required. Use "USE MY LOCATION" or enter them manually.';
+    }
+    if (!data.date) return 'Date is required.';
+    if (data.date > todayISO()) return 'The date cannot be in the future.';
+    if (data.media.length > MAX_MEDIA) return `A maximum of ${MAX_MEDIA} photos can be uploaded.`;
+    if (data.media.some((file) => file.size > MAX_MEDIA_MB * 1024 * 1024)) return `Each photo must be smaller than ${MAX_MEDIA_MB}MB.`;
+    return null;
+}
+
+// Build the multipart/form-data body for POST /alerts/report
+export const buildAlertFormData = (data) => {
+    const formData = new FormData();
+    formData.append('title', data.title.trim());
+    formData.append('description', data.description.trim());
+    formData.append('category', data.category);
+    formData.append('severity', data.severity);
+    formData.append('address', data.location.trim());
+    formData.append('latitude', String(data.latitude));
+    formData.append('longitude', String(data.longitude));
+    formData.append('date', data.date);
+    formData.append('anonymous', String(data.anonymous));
+    data.media.forEach((file) => formData.append('media', file));
+    return formData;
+}

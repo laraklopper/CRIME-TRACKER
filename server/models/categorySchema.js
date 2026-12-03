@@ -42,4 +42,4 @@ categorySchema.pre('validate', function () {
   if (!this.slug && this.name) this.slug = toSlug(this.name);
 });
  
-export default mongoose.model('Category', categorySchema);
+module.exports = mongoose.model('Category', categorySchema);

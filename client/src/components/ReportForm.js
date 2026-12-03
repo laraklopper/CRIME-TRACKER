@@ -1,21 +1,38 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import '../css/componentCSS/ReportForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Asterisk, Cctv, MapPin, RotateCcwIcon } from 'lucide-react';
-import { ALERT_BODY, SEVERITIES } from '../util/alertUtil';
+import { Asterisk, Cctv, LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
+import { SEVERITIES, MAX_MEDIA, MAX_MEDIA_MB, ACCEPTED_MEDIA, todayISO } from '../util/alertUtil';
+
+// Red asterisk shown next to required inputs
+const RequiredMark = () => (
+    <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+)
 
 //ReportForm function component
 export default function ReportForm(//Export default ReportForm.js function component
-    {//PROPS PASSED FROM PARENT COMPONENT(Report.js)   
+    {//PROPS PASSED FROM PARENT COMPONENT(Report.js)
         alertData,
-        setAdlertData,
+        setAlertData,
+        resetAlertForm,
+        categories = [],
         currentUser,
         addAlert,
         loadingAlert
     }
     ) {
+        const [locating, setLocating] = useState(false)// true while the browser looks up the location
+        const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
+        const mediaInputRef = useRef(null)
+
+        // The file input can't be controlled, so clear it when the form's media list is emptied
+        useEffect(() => {
+            if (alertData.media.length === 0 && mediaInputRef.current) {
+                mediaInputRef.current.value = ''
+            }
+        }, [alertData.media])
 
         //=======EVENT LISTENERS======
         // Function to handleForm submission
@@ -28,23 +45,84 @@ export default function ReportForm(//Export default ReportForm.js function compo
         const handleInputChange = (event) => {
             const { name, type, checked } = event.target;
             const value = type === 'checkbox' ? checked : event.target.value;
-            setAdlertData((prev) => ({
+            setAlertData((prev) => ({
                 ...prev,
                 [name]:value
             }))
         }
+
+        // Function to handle category changes. Fills in the category's default severity if none is selected yet
+        const handleCategoryChange = (event) => {
+            const categoryId = event.target.value
+            const selected = categories.find((c) => c._id === categoryId)
+            setAlertData((prev) => ({
+                ...prev,
+                category: categoryId,
+                severity: prev.severity || selected?.defaultSeverity || ''
+            }))
+        }
+
+        // Function to handle the selected photos
+        const handleMediaChange = (event) => {
+            const files = Array.from(event.target.files || [])
+            if (files.length > MAX_MEDIA) {
+                alert(`A maximum of ${MAX_MEDIA} photos can be uploaded.`)
+                event.target.value = ''
+                setAlertData((prev) => ({ ...prev, media: [] }))
+                return
+            }
+            const tooLarge = files.find((file) => file.size > MAX_MEDIA_MB * 1024 * 1024)
+            if (tooLarge) {
+                alert(`${tooLarge.name} is larger than ${MAX_MEDIA_MB}MB.`)
+                event.target.value = ''
+                setAlertData((prev) => ({ ...prev, media: [] }))
+                return
+            }
+            setAlertData((prev) => ({ ...prev, media: files }))
+        }
+
+        // Function to fill in the latitude and longitude from the browser's location
+        const fillMyLocation = () => {
+            if (!navigator.geolocation) {
+                setLocationMsg('Location is not supported by this browser. Enter the coordinates manually.')
+                return
+            }
+            setLocating(true)
+            setLocationMsg('Finding your location...')
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    setAlertData((prev) => ({
+                        ...prev,
+                        latitude: position.coords.latitude.toFixed(6),
+                        longitude: position.coords.longitude.toFixed(6)
+                    }))
+                    setLocationMsg('Location added.')
+                    setLocating(false)
+                },
+                (error) => {
+                    console.error('[ERROR: ReportForm.js, fillMyLocation]', error.message)
+                    setLocationMsg(error.code === error.PERMISSION_DENIED
+                        ? 'Location permission denied. Enter the coordinates manually.'
+                        : 'Unable to find your location. Enter the coordinates manually.')
+                    setLocating(false)
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            )
+        }
+
         // Function to clearForm
         const clearForm = () => {
         const confirmClear = window.confirm(// Ask the user to confirm before clearing all input fields
             "Are you sure you want to clear the form?"
         );
         if (!confirmClear) return;
-        setAdlertData(ALERT_BODY)
+        resetAlertForm()
+        setLocationMsg('')
     }
 
     //==============JSX RENDERING=============
   return (
-    <form id='addReportForm' method='POST' onSubmit={handleSubmit} aria-busy={loadingAlert}>
+    <form id='addReportForm' method='POST' onSubmit={handleSubmit} aria-busy={loadingAlert} encType='multipart/form-data'>
     {/* -----------Screen Reader Heading---------------- */}
             <p className='visually-hidden'>report alert form</p>
             {/* --------HEADING----------- */}
@@ -65,12 +143,12 @@ export default function ReportForm(//Export default ReportForm.js function compo
     {/* ========FORM INPUT============== */}
         <div id='reportFormInput'>
             {/* GROUP 1: Title + DESCRIPTION + CATEGORY + SEVERITY */}
-            <fieldset id='reportGroup1'>
+            <fieldset id='reportGroup1' disabled={loadingAlert}>
             <legend>REPORT/ALERT DETAILS</legend>
             {/* STACK 1 */}
                 <Stack gap={3} id='reportFormStack1'>
       <div className="p-2" id='reportTitleBlock'>
-            <label className='reportLabel'>TITLE:</label>
+            <label className='reportLabel' htmlFor='alertTitleInput'>TITLE:</label>
         <div className='formInputDiv'>
             <input
                 className='input'
@@ -78,27 +156,34 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 placeholder='TITLE'
                 id='alertTitleInput'
                 name='title'
+                maxLength={120}
                 value={alertData.title}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
-                // aria-label=''
                 aria-required='true'
             />
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='reportCategoryBlock'>
-      {/* Input or select? */}
-        <label className='reportLabel'>CATEGORY:</label>
+        <label className='reportLabel' htmlFor='alertCategoryInput'>CATEGORY:</label>
         <div className='formInputDiv'>
-          <input
+          <select
             className='input'
-            placeholder='CATEGORY'
-            name=''
+            id='alertCategoryInput'
+            name='category'
             required
-            onChange={handleInputChange}
-          />
-        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            value={alertData.category}
+            onChange={handleCategoryChange}
+            // ARIA ATTRIBUTES:
+            aria-required='true'
+          >
+            <option value=''>{categories.length ? 'SELECT' : 'LOADING...'}</option>
+            {categories.map((category) => (
+                <option key={category._id} value={category._id}>{category.name}</option>
+            ))}
+          </select>
+        <RequiredMark/>
         </div>
       </div>
       <div className="p-2"></div>
@@ -106,80 +191,146 @@ export default function ReportForm(//Export default ReportForm.js function compo
              {/* STACK 2 */}
              <Stack gap={3} id='reportFormStack2'>
       <div className="p-2" id='reportDescripBlock'>
-        <label className='reportLabel'>DESCRIPTION:</label>
+        <label className='reportLabel' htmlFor='alertDescriptionInput'>DESCRIPTION:</label>
         <div className='formInputDiv'>
             <textarea
-            required
-                // name=''
-                // value={}
+                required
+                id='alertDescriptionInput'
+                name='description'
+                placeholder='WHAT HAPPENED?'
+                maxLength={2000}
+                value={alertData.description}
+                onChange={handleInputChange}
                 className='inputText'
+                // ARIA ATTRIBUTES:
+                aria-required='true'
             />
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='reportSeverityBlock'>
-      <label className='reportLabel'>SEVERITY:</label>
+      <label className='reportLabel' htmlFor='alertSeverityInput'>SEVERITY:</label>
         <div className='formInputDiv'>
-            <select 
+            <select
             className='input'
+            id='alertSeverityInput'
             required
-            // name=''
-            // value={}
+            name='severity'
+            value={alertData.severity}
             onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+            aria-required='true'
             >
                 <option value={''}>SELECT</option>
                 {SEVERITIES.map ((sever) => (
-                    <option key={sever} value={sever}>{sever}</option>
+                    <option key={sever} value={sever}>{sever.toUpperCase()}</option>
                 ))}
             </select>
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            <RequiredMark/>
         </div>
       </div>
     </Stack>
             </fieldset>
             {/* GROUP 2: LOCATION*/}
-            <fieldset id='reportGroup2'>
-            <legend><MapPin/>LOCATION</legend>
+            <fieldset id='reportGroup2' disabled={loadingAlert}>
+            <legend><MapPin aria-hidden='true' focusable='false'/>LOCATION</legend>
           <Stack direction="horizontal" gap={3} id='reportFormStack3'>
       <div className="p-2" id='reportLocationBlock'>
-        <label className='reportLabel' htmlFor=''>LOCATION:</label>
+        <label className='reportLabel' htmlFor='reportLocationInput'>LOCATION:</label>
         <div className='formInputDiv'>
             <input
             className='input'
             id='reportLocationInput'
-                required
-                placeholder=''
+                placeholder='STREET, SUBURB OR LANDMARK'
                 name='location'
+                maxLength={200}
                 value={alertData.location}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
+                aria-required='false'
             />
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2 ms-auto"></div>
       <div className="p-2">
-      {/*  logitude and latitude */}
-        <p className='inputMsg'>ADD THE GEOGRAPHIC LOCATION</p>
+        <Button
+            variant='secondary'
+            id='useLocationBtn'
+            type='button'
+            onClick={fillMyLocation}
+            disabled={locating || loadingAlert}
+            // ARIA ATTRIBUTES:
+            aria-label='Use my current location for latitude and longitude'
+        >
+            <LocateFixed size={16} aria-hidden='true' focusable='false'/> {locating ? 'LOCATING...' : 'USE MY LOCATION'}
+        </Button>
+      </div>
+    </Stack>
+          <Stack direction="horizontal" gap={3} id='reportFormStackCoords'>
+      <div className="p-2" id='reportLatitudeBlock'>
+        <label className='reportLabel' htmlFor='reportLatitudeInput'>LATITUDE:</label>
+        <div className='formInputDiv'>
+            <input
+                className='input'
+                id='reportLatitudeInput'
+                type='number'
+                step='any'
+                min={-90}
+                max={90}
+                required
+                placeholder='-26.204100'
+                name='latitude'
+                value={alertData.latitude}
+                onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                aria-required='true'
+            />
+            <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2" id='reportLongitudeBlock'>
+        <label className='reportLabel' htmlFor='reportLongitudeInput'>LONGITUDE:</label>
+        <div className='formInputDiv'>
+            <input
+                className='input'
+                id='reportLongitudeInput'
+                type='number'
+                step='any'
+                min={-180}
+                max={180}
+                required
+                placeholder='28.047300'
+                name='longitude'
+                value={alertData.longitude}
+                onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                aria-required='true'
+            />
+            <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2 ms-auto">
+        <p className='inputMsg' aria-live='polite'>{locationMsg || 'ADD THE GEOGRAPHIC LOCATION'}</p>
       </div>
     </Stack>
             </fieldset>
             {/* GROUP 3: REPORTED BY USERNAME + ANONYMOUS CHECKBOX + DATE */}
-            <fieldset id='reportGroup3'>
+            <fieldset id='reportGroup3' disabled={loadingAlert}>
             <legend>USER DATA</legend>
             {/* STACK 3 */}
-            <Stack direction="horizontal" gap={3} id='reportFormStack3'>
+            <Stack direction="horizontal" gap={3} id='reportFormStackUser'>
       <div className="p-2" id='reportedByBlock'>
-        <label className='reportLabel'>REPORTED BY:</label>
+        <label className='reportLabel' htmlFor='reportedByInput'>REPORTED BY:</label>
         <div className='formInputDiv'>
             <input
             className='input'
+            id='reportedByInput'
             readOnly
             name='username'
-            value={currentUser.username}
-            required
+            value={currentUser?.username || ''}
+            // ARIA ATTRIBUTES:
+            aria-readonly='true'
             />
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2" id='anonCheckBoxBlock'>
@@ -189,34 +340,36 @@ export default function ReportForm(//Export default ReportForm.js function compo
             type='checkbox'
             id='anonymousCheckbox'
             name='anonymous'
-            checked={addAlert.anonymous}
+            checked={alertData.anonymous}
             onChange={handleInputChange}
             // ARIA ATTRIBUTES:
-            // aria-label=''
+            aria-describedby='anonymousMsg'
             aria-required='false'
         />
       </div>
       <div className="p-2 ms-auto">
-        <p>REPORT CAN BE MADE ANONYMOUS</p>
+        <p id='anonymousMsg'>REPORT CAN BE MADE ANONYMOUS</p>
       </div>
     </Stack>
     {/* STACK 4 */}
 <Stack direction="horizontal" gap={3} id='reportFormStack4'>
        <div className="p-2" id='reportedDateBlock'>
-        <label className='reportLabel'>DATE:</label>
+        <label className='reportLabel' htmlFor='reportDateInput'>DATE:</label>
         <div className='formInputDiv'>
-        {/* INSERT DATE REPORTED */}
+        {/* DATE THE INCIDENT HAPPENED (defaults to today, cannot be in the future) */}
             <input
                 className='input'
+                id='reportDateInput'
                 required
-                readOnly
                 type='date'
                 name='date'
-                // value={}
-                // onChange={}
+                max={todayISO()}
+                value={alertData.date}
+                onChange={handleInputChange}
                 // ARIA ATTRIBUTES
+                aria-required='true'
             />
-            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2 ms-auto"/>
@@ -224,24 +377,32 @@ export default function ReportForm(//Export default ReportForm.js function compo
     </Stack>
             </fieldset>
             {/* GROUP 4 : OPTIONAL MEDIA DATA*/}
-            <fieldset id='reportGroup4'>
+            <fieldset id='reportGroup4' disabled={loadingAlert}>
                 <legend>OPTIONAL MEDIA DATA</legend>
                 {/* STACK 5 */}
                  <Stack direction="horizontal" gap={3} id='reportFormStack5'>
        <div className="p-2" id='mediaInputBlock'>
-        <label className='reportLabel' htmlFor=''>MEDIA:</label>
+        <label className='reportLabel' htmlFor='reportMediaInput'>MEDIA:</label>
         <input
             type='file'
-            // id=''
+            id='reportMediaInput'
             className='input'
-            // name=''
-            // value={}
-            // onChange={}
+            name='media'
+            accept={ACCEPTED_MEDIA}
+            multiple
+            ref={mediaInputRef}
+            onChange={handleMediaChange}
+            // ARIA ATTRIBUTES:
+            aria-describedby='mediaMsg'
         />
       </div>
       <div className="p-2 ms-auto"></div>
       <div className="p-2">
-        <p className='inputMsg'>{/* Message regarding how many files may be uploaded */}</p>
+        <p className='inputMsg' id='mediaMsg' aria-live='polite'>
+            {alertData.media.length
+                ? `${alertData.media.length} OF ${MAX_MEDIA} PHOTOS SELECTED`
+                : `UP TO ${MAX_MEDIA} PHOTOS (JPEG, PNG, WEBP), MAX ${MAX_MEDIA_MB}MB EACH`}
+        </p>
       </div>
     </Stack>
             </fieldset>
@@ -250,7 +411,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <Stack direction="horizontal" gap={3} id='reportFormStack6'>
       {/* REQUIRED INFO */}
                 <div className="p-2" id='requiredInfo'>
-                    <p className='infoMsg' aria-live='polite' aria-hidden='true'>
+                    <p className='infoMsg'>
                         <small><Asterisk color="#C22419" fontWeight={700} size={12} aria-hidden='true' focusable='false' /> Indicates required information</small>
                     </p></div>
       <div className="p-2 ms-auto">
@@ -261,7 +422,6 @@ export default function ReportForm(//Export default ReportForm.js function compo
         disabled={loadingAlert}
         // ARIA ATTRIBUTES:
         aria-label={loadingAlert ? 'Saving...' : 'ADD ALERT'}
-        role='button'
         aria-disabled={loadingAlert}
         >
         {loadingAlert ? 'Saving...' : 'ADD ALERT'}
@@ -283,7 +443,6 @@ export default function ReportForm(//Export default ReportForm.js function compo
         </Button>
       </div>
     </Stack>
-    <div></div>
         </div>
     </form>
   )
