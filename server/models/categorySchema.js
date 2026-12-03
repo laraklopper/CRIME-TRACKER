@@ -26,11 +26,13 @@ const categorySchema = new mongoose.Schema({
      defaultSeverity:{
         type: String,
         enum: SEVERITIES,
-        default: 'medium'
+        default: 'medium',
+        required: true
      },
      isActive: {
         type:Boolean,
         default: true,
+        required: true,
      },
      sortOrder: {
         type: Number,
