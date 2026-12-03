@@ -1,6 +1,6 @@
 export const residentStatus = ['RENTER', 'RENTAL RESIDENT', 'OWNER', 'RESIDENT']
 export const PROVINCES = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape']
-
+export const SEVERITIES = ['low', 'medium', 'high', 'critical']; // ordered low → high
 // Empty registration form state - shape matches server/models/userSchema.js
 export const initialUserData = () => ({
   username: '',

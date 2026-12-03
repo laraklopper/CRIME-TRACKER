@@ -25,13 +25,12 @@ export default function ReportForm({currentUser}) {
                 // name=''
                 // value={}
                 // onChange={}
-
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-
         </div>
       </div>
       <div className="p-2" id='reportCategoryBlock'>
+      {/* Input or select? */}
         <label className='reportLabel'>CATEGORY:</label>
         <div className='formInputDiv'>
             <select
@@ -74,7 +73,7 @@ export default function ReportForm({currentUser}) {
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 2: LOCATION */}
+            {/* GROUP 2: LOCATION (fiels?) */}
             <fieldset id='reportGroup2'>
                 <Stack gap={3} id='reportFormStack2'>
       <div className="p-2">First item</div>
@@ -137,6 +136,10 @@ export default function ReportForm({currentUser}) {
         <Button
         variant='danger'
         id='clearFormBtn'
+        // onClick={}
+        type='button'
+        // disabled={}
+        // ARIA ATTRIBUTES
         >
             CLEAR FORM
         </Button>
