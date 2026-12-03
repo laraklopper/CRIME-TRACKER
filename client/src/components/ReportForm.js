@@ -4,27 +4,51 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, Cctv, MapPin, RotateCcwIcon } from 'lucide-react';
-export default function ReportForm(
-    {   
+import { ALERT_BODY, SEVERITIES } from '../util/alertUtil';
+
+//ReportForm function component
+export default function ReportForm(//Export default ReportForm.js function component
+    {//PROPS PASSED FROM PARENT COMPONENT(Report.js)   
         alertData,
-        setAdletData,
-        currentUser
+        setAdlertData,
+        currentUser,
+        addAlert,
+        loadingAlert
     }
     ) {
 
-    const clearForm = () => {
+        //=======EVENT LISTENERS======
+        // Function to handleForm submission
+        const handleSubmit = (event) =>{
+            event.preventDefault()
+            addAlert()
+        }
+
+        //Function to handleForm input changes
+        const handleInputChange = (event) => {
+            const { name, type, checked } = event.target;
+            const value = type === 'checkbox' ? checked : event.target.value;
+            setAdlertData((prev) => ({
+                ...prev,
+                [name]:value
+            }))
+        }
+        // Function to clearForm
+        const clearForm = () => {
         const confirmClear = window.confirm(// Ask the user to confirm before clearing all input fields
             "Are you sure you want to clear the form?"
         );
         if (!confirmClear) return;
-        setAdletData('')
+        setAdlertData(ALERT_BODY)
     }
-  return (
-    <form id='addReportForm'>
-            <p className='visually-hidden'>report alert form</p>
 
+    //==============JSX RENDERING=============
+  return (
+    <form id='addReportForm' method='POST' onSubmit={handleSubmit} aria-busy={loadingAlert}>
+    {/* -----------Screen Reader Heading---------------- */}
+            <p className='visually-hidden'>report alert form</p>
+            {/* --------HEADING----------- */}
         <Stack gap={3} id='reportFormHeadStak'>
-      
       <div className="p-2" id='formHeadingBlock'>
       <span className='formHeadingSpan'>
       <Cctv size={28} aria-hidden='true' focusable='false'/>
@@ -38,6 +62,7 @@ export default function ReportForm(
         </span>
       </div>
     </Stack>
+    {/* ========FORM INPUT============== */}
         <div id='reportFormInput'>
             {/* GROUP 1: Title + DESCRIPTION + CATEGORY + SEVERITY */}
             <fieldset id='reportGroup1'>
@@ -50,10 +75,14 @@ export default function ReportForm(
             <input
                 className='input'
                 required
+                placeholder='TITLE'
                 id='alertTitleInput'
-                // name=''
-                // value={}
-                // onChange={}
+                name='title'
+                value={alertData.title}
+                onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='true'
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -62,18 +91,20 @@ export default function ReportForm(
       {/* Input or select? */}
         <label className='reportLabel'>CATEGORY:</label>
         <div className='formInputDiv'>
-            <select
-        className='input'>
-            <option value={''}>SELECT</option>
-        </select>
+          <input
+            className='input'
+            placeholder='CATEGORY'
+            name=''
+            required
+            onChange={handleInputChange}
+          />
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
-        
       </div>
       <div className="p-2"></div>
                  </Stack>
              {/* STACK 2 */}
-             <Stack gap={3}>
+             <Stack gap={3} id='reportFormStack2'>
       <div className="p-2" id='reportDescripBlock'>
         <label className='reportLabel'>DESCRIPTION:</label>
         <div className='formInputDiv'>
@@ -94,15 +125,19 @@ export default function ReportForm(
             required
             // name=''
             // value={}
+            onChange={handleInputChange}
             >
-                <option>SELECT</option>
+                <option value={''}>SELECT</option>
+                {SEVERITIES.map ((sever) => (
+                    <option key={sever} value={sever}>{sever}</option>
+                ))}
             </select>
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 2: LOCATION (fiels?) */}
+            {/* GROUP 2: LOCATION*/}
             <fieldset id='reportGroup2'>
             <legend><MapPin/>LOCATION</legend>
           <Stack direction="horizontal" gap={3} id='reportFormStack3'>
@@ -113,25 +148,28 @@ export default function ReportForm(
             className='input'
             id='reportLocationInput'
                 required
-                // placeholder=''
-                // name=''
+                placeholder=''
+                name='location'
                 value={alertData.location}
-                // onChange={}
+                onChange={handleInputChange}
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2 ms-auto"></div>
-      <div className="p-2"></div>
+      <div className="p-2">
+      {/*  logitude and latitude */}
+        <p className='inputMsg'>ADD THE GEOGRAPHIC LOCATION</p>
+      </div>
     </Stack>
             </fieldset>
-            {/* GROUP 3 */}
+            {/* GROUP 3: REPORTED BY USERNAME + ANONYMOUS CHECKBOX + DATE */}
             <fieldset id='reportGroup3'>
             <legend>USER DATA</legend>
-                  <Stack gap={3} id='reportFormStack3'>
+            {/* STACK 3 */}
+            <Stack direction="horizontal" gap={3} id='reportFormStack3'>
       <div className="p-2" id='reportedByBlock'>
         <label className='reportLabel'>REPORTED BY:</label>
-
         <div className='formInputDiv'>
             <input
             className='input'
@@ -144,13 +182,26 @@ export default function ReportForm(
         </div>
       </div>
       <div className="p-2" id='anonCheckBoxBlock'>
-      {/* OPTIONAL */}
-      <label className='reportLabel'>ANONYMOUS:</label>
+        {/* OPTIONAL */}
+      <label className='reportLabel' htmlFor='anonymousCheckbox'>ANONYMOUS:</label>
         <input
             type='checkbox'
+            id='anonymousCheckbox'
+            name='anonymous'
+            checked={addAlert.anonymous}
+            onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='false'
         />
       </div>
-      <div className="p-2" id='reportedDateBlock'>
+      <div className="p-2 ms-auto">
+        <p>REPORT CAN BE MADE ANONYMOUS</p>
+      </div>
+    </Stack>
+    {/* STACK 4 */}
+<Stack direction="horizontal" gap={3} id='reportFormStack4'>
+       <div className="p-2" id='reportedDateBlock'>
         <label className='reportLabel'>DATE:</label>
         <div className='formInputDiv'>
         {/* INSERT DATE REPORTED */}
@@ -159,7 +210,7 @@ export default function ReportForm(
                 required
                 readOnly
                 type='date'
-                // name='date'
+                name='date'
                 // value={}
                 // onChange={}
                 // ARIA ATTRIBUTES
@@ -167,20 +218,30 @@ export default function ReportForm(
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2"/>
     </Stack>
             </fieldset>
+            {/* GROUP 4 : OPTIONAL MEDIA DATA*/}
             <fieldset id='reportGroup4'>
                 <legend>OPTIONAL MEDIA DATA</legend>
-                 <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+                {/* STACK 5 */}
+                 <Stack direction="horizontal" gap={3} id='reportFormStack5'>
        <div className="p-2" id='mediaInputBlock'>
-        <label className='reportLabel'>MEDIA:</label>
+        <label className='reportLabel' htmlFor=''>MEDIA:</label>
         <input
             type='file'
+            // id=''
             className='input'
+            // name=''
+            // value={}
+            // onChange={}
         />
       </div>
       <div className="p-2 ms-auto"></div>
-      <div className="p-2"></div>
+      <div className="p-2">
+        <p className='inputMsg'>{/* Message regarding how many files may be uploaded */}</p>
+      </div>
     </Stack>
             </fieldset>
         </div>
@@ -196,8 +257,13 @@ export default function ReportForm(
         variant='warning'
         id='addAlertBtn'
         type='submit'
+        disabled={loadingAlert}
+        // ARIA ATTRIBUTES:
+        aria-label={loadingAlert ? 'Saving...' : 'ADD ALERT'}
+        role='button'
+        aria-disabled={loadingAlert}
         >
-            ADD ALERT
+        {loadingAlert ? 'Saving...' : 'ADD ALERT'}
         </Button>
       </div>
       <div className="vr" />
@@ -207,8 +273,10 @@ export default function ReportForm(
         id='clearFormBtn'
         onClick={clearForm}
         type='button'
-        // disabled={}
-        // ARIA ATTRIBUTES
+        disabled={loadingAlert}
+        // ARIA ATTRIBUTES:
+        aria-label='Clear form button'
+        aria-disabled={loadingAlert}
         >
           <RotateCcwIcon fontWeight={700} aria-hidden='true' focusable='false'/>  CLEAR FORM
         </Button>

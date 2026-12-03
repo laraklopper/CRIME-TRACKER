@@ -18,10 +18,8 @@
     gap: 10px;
     background-color: #BFBFBF;
 }
-#mediaInputBlock{
-    display: flex;
-    align-items: center;
-}
+
+/* GROUP 1: Title + DESCRIPTION + CATEGORY + SEVERITY  */
 #reportGroup1{
    display: flex;
     width: 100%;
@@ -43,19 +41,23 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
-#reportTitleBlock{
+/* STACK 1 + 2*: https://react-bootstrap.netlify.app/docs/layout/stack */
+#reportFormStack1,
+#reportFormStack2{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+}
+#reportTitleBlock,
+#reportCategoryBlock,
+#reportDescripBlock,
+#reportSeverityBlock{
     display: flex;
     align-items: baseline;
     margin: 0px;
     padding: 0px;
 }
-#reportDescripBlock,
-#reportSeverityBlock{
-       display: flex;
-    align-items: baseline;
-    margin: 0px;
-    padding: 0px;
-}
+/* GROUP 2: LOCATION */
 #reportGroup2{
    display: flex;
    flex-direction: column;
@@ -78,12 +80,20 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 3: https://react-bootstrap.netlify.app/docs/layout/stack */
+#reportFormStack3{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #reportLocationBlock{
     display: flex;
     align-items: center;
     margin: 0px;
     padding: 0px;
 }
+/* GROUP 3 */
 #reportGroup3{
    display: flex;
    flex-direction: column;
@@ -106,6 +116,7 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 1: https://react-bootstrap.netlify.app/docs/layout/stack */
 #reportedByBlock,
 #reportedDateBlock{
     display: flex;
@@ -117,6 +128,7 @@
     display: flex;
     align-items: baseline;
 }
+/* GROUP 4: Media */
 #reportGroup4{
    display: flex;
    flex-direction: column;
@@ -139,12 +151,20 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
-#reportCategoryBlock{
+/* STACK 5: https://react-bootstrap.netlify.app/docs/layout/stack  */
+#reportFormStack5{
     display: flex;
+    align-items: center;
     margin: 0px;
     padding: 0px;
-    align-items: baseline;
 }
+#mediaInputBlock{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    gap: 5px;
+}
+/* ====END OF INPUT======= */
 #reportGroup5{
     display: flex;
     justify-content: center;
@@ -152,6 +172,7 @@
     margin: 0px;
     padding: 0px;
 }
+/* STACK 6: https://react-bootstrap.netlify.app/docs/layout/stack  */
 #reportFormStack6{
     display: flex;
     align-items: center;
@@ -159,6 +180,7 @@
     margin: 0px;
     padding: 0px;
 }
+/* TEXT */
 #reportFormText{
     display: flex;
     justify-content: center;
@@ -194,6 +216,7 @@
 font-weight: 700;
 text-decoration: underline;
 }
+/* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
 #addAlertBtn{
     display: flex;
     align-items: center;
@@ -206,4 +229,8 @@ text-decoration: underline;
     color: #000;
     border: solid 2px #323A42;
     letter-spacing: 2px;
+}
+#addAlertBtn:hover{
+    color: #E8F0F6;
+    background-color: #323A42;
 }

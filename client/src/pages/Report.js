@@ -6,6 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
+import { ALERT_BODY } from '../util/alertUtil';
 
 export default function Report(
   {
@@ -15,32 +16,10 @@ export default function Report(
     setError
   }
 ) {
-  const [alertData, setAlertData] = useState({
-    title: '',
-    description: '',
-    category: '',
-    severity: '',
-    location: '',
-    reportedBy:'',
-    anonymous: false,
-    date: '',
-    media: '',
-    // isVerified: false
-  })
+  const [alertData, setAlertData] = useState({ALERT_BODY})
   const [loadingAlert, setLoadingAlert] = useState(false)//loading state
 
-  const alertBody = {
-    title: alertData.title,
-    description: alertData.description,
-    category: alertData.category,
-    severity: alertData.severity,
-    location: alertData.location,
-    address: alertData.address,
-    reportedBy: alertData.reportedBy,
-    anonymous: alertData.anonymous,
-    date: alertData.date,
-    media: alertData.media
-  }
+  
   const addAlert = useCallback(async () => {
     try {
       const token = localStorage.getItem('token')
@@ -52,7 +31,7 @@ export default function Report(
           'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
-          alertBody
+          alertData
         })
       })  
       const data = await response.json().catch(() => ({}));
@@ -62,7 +41,7 @@ export default function Report(
       } else {
         
       }
-      
+      alert('New alert successfully added')
     } catch (error) {
       setError()
     }
@@ -77,6 +56,10 @@ export default function Report(
           <div id='addReportPanal'>
             <ReportForm
               currentUser={currentUser}
+              alertData={alertData}
+              setAdlertData={setAlertData}
+              loadingAlert={loadingAlert}
+              addAlert={addAlert}
             />
           </div>
         </Col>

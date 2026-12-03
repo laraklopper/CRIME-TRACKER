@@ -62,12 +62,15 @@
     border-radius: 5px;
     height: 40px;
     text-align: center;
+    margin: 0px;
+    padding: 0px;
 }
 .inputMsg{
     margin: 0px;
     padding: 0px;
       font-family: "EB Garamond", serif;
       letter-spacing: 1px;
+      font-weight: 600;
 
 }
 .input:focus-visible{
