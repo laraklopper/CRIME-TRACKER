@@ -63,14 +63,25 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 |`DELETE`| || Route to delete Current(loggedIn) users account/profile| |
 ### 2.2. USER ROUTES
 
-- GET : users/fetchUsers
-- GET : users/me
-- PATCH : /users/editProfile (current user, identified by the JWT; only the fields sent are changed)
-- PATCH : /users/editPassword/
+The router is mounted at **`/users`** by [`app.js`](../server/app.js). 
+
+| METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
+|--------|----------|------|---|
+| `GET` | `users/fetchUsers` | Fetch all users| JWT |
+| `GET` | `users/me` | fetch current user profile| JWT|
+| `PATCH` |`/users/editProfile `| current user, identified by the JWT; only the fields sent are changed| JWT |
+| `PATCH` | `/users/editPassword/` | Route to edit loggedIn user password |JWT |
 
 ### 2.3. ALERT ROUTES
 
-- GET : alert/fetchAlerts - fetch all alerts
-- GET : alert/getAlder/:id fetch a single alert
-- POST : alert/report - 
+The router is mounted at **`/alert`** by [`app.js`](../server/app.js). 
 
+| METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
+|--------|----------|------|---|
+| `GET` | `alert/fetchAlerts` | Fetch all alerts| JWT |
+| `GET` | `alert/getAlert/:id` | Fetch a single alert|JWT |
+| `GET` | `alert/fetchVerified` | Fetch all verified alerts |JWT |
+| `GET` | `alert/fetchVerified/:id` | Fetch a Single vefied alert | JWT |
+| `POST` | `alert/report` | Add a new alert/report an alert |JWT |
+| `PATCH` | `alert/verify` | Admin verification to verify and alert |JWT |
+| `DELETE` | `alert/delete:id` | Delete an alert |JWT |
