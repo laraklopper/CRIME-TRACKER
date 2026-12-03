@@ -54,13 +54,10 @@ export default function Header(
                             )}
                             {currentUser.admin && (
                                 <div className="p-2" id='navBlock2'>
-                                    <li>
+                                    <li className='linkItem'>
                                         <NavLink to={'/manageAlerts'} className='refLink'>MANAGE ALERTS</NavLink>
                                     </li>
-                                    <li>
-                                        <NavLink to={'/verify'} className='refLink'>VERIFY REPORTS</NavLink>
-                                    </li>
-                                    <li>
+                                    <li className='linkItem'>
                                         <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
                                     </li>
                                 </div>

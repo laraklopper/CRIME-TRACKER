@@ -26,7 +26,6 @@ import Report from './pages/Report';
 import Profile from './pages/Profile';
 // IMPORT ADMIN PAGES:
 import ManageAlerts from './pages/ManageAlerts';
-import VerifyReports from './pages/VerifyReports';
 import Users from './pages/Users';
 //IMPORT ICONS FROM LUCIDE-REACT:
 import { Bug } from 'lucide-react';
@@ -173,11 +172,6 @@ export default function App() {//export default App.js function component
               <Route path='/manageAlerts' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
                   <ManageAlerts currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
-                </ProtectedAdminRoute>
-              }/>
-              <Route path='/verify' element={
-                <ProtectedAdminRoute currentUser={currentUser}>
-                  <VerifyReports currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={
