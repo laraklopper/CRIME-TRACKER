@@ -1,3 +1,4 @@
+.nestedDetailLabel,
 .detailLabel{
     padding: 0px;
     margin: 0px;
@@ -5,7 +6,8 @@
     font-family: "Fira Sans", sans-serif;
     font-weight: 700;
 }
-
+.dataHeadSpan,
+.dataSpan,
 .detailSpan{
     display: flex;
     align-items: baseline;
@@ -20,10 +22,34 @@
 #pagination{
     display: flex;
     justify-content: center;
-    
     margin: 0px;
     padding: 0px;
     width: 100%;
+}
+#userHeadRow,
+#userBodyRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#userBodyCol1,
+#userBodyCol2{
+    margin: 0px;
+    padding: 0px;
+}
+#userHeadStack{
+    width: 100%;
+    border-bottom: #404040 solid 2px;
+}
+#userBodyStack1,
+#userBodyStack2{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#userFootStack{
+    width: 100%;
+    border-top: #404040 solid 2px;
 }
 #paginationStack{
     width: 100%;
@@ -39,6 +65,7 @@
     display: flex;
     justify-content: center;
 }
+#toggleBanUserFormBtn,
 #closePanalBtn,
 #verifyAlertBtn{
     display: flex;
@@ -54,6 +81,7 @@
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+#toggleBanUserFormBtn:hover,
 #closePanalBtn:hover,
 #verifyAlertBtn:hover{
      color: #E8F0F6;

@@ -3,6 +3,7 @@ import '../css/componentCSS/Tables.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
+import UserPanal from './UserPanal';
 export default function UsersList() {
   return (
     <div id='usersList'>
@@ -51,6 +52,9 @@ export default function UsersList() {
                         </div>
                     </Col>
                   </Row>
+                  <div>
+                        <UserPanal/>
+                  </div>
     </div>
   )
 }
