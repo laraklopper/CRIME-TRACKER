@@ -25,11 +25,45 @@ padding: 0px 0px 0px 0px;
 ### 1.3. CONTAINER
 
 **APP CONTAINER**
+bootstrap `fluid` container
+<Container fluid /> for width: 100% across all viewport and device sizes.
+```css
+
+#appContainer{
+  display: grid;
+  width: 100%;
+  margin: 0px;
+  padding: 10px;
+}
+```
 **PAGE CONTAINER**
+`<div>` tag
+```css
+#pageContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    gap: 10px;
+}
+```
+
+
 ## 2. HEADER/FOOTER
 
 ### 2.1. HEADER
 ```css
+#header{
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #06677A;
+    width: 100%;
+    margin: 10px 0px 0px 0px;
+    padding: 0px;
+}
 ```
 
 ### 2.2. FOOTER

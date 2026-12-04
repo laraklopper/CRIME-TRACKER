@@ -5,12 +5,14 @@
     background-color: #7d9157;
 } 
 #loginPanal{
-    width: 500px;
-    margin: 0px;
-    padding: 0px;
     display: flex;
     justify-content: center;
+    width: 500px;
+    margin: 0px;
+    padding: 10px 5px;
 }
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #loginRow{
     width: 100%;
     margin: 0px;
@@ -18,6 +20,8 @@
     display: flex;
 }
 #loginCol2{
+    display: flex;
+    justify-content: center;
     margin: 0px;
     padding: 10px 0px;
 }
@@ -27,28 +31,39 @@
     display: flex;
     justify-content: center;
 }
-
+/* REGISTRATION PAGE
+Register.js*/
+/* SECTION 1 */
 #regisSection{
     margin: 0px;
     padding: 0px;
     width: 100%;
     background-color: #7d9157;
 }
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #regisRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
     display: flex;
 }
-#regisCol{
+#regisCol1,
+#regisCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#regisCol2{
     margin: 0px;
     padding: 0px;
     display: flex;
 }
 #regisPanal{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
     display: flex;
+    padding: 10px 5px;
+    width: 100%;
+    margin: 10px 0px;
+    background-color: #4D5359;
+   
 
 }
