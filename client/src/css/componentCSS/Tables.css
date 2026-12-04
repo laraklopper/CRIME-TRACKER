@@ -11,7 +11,10 @@
     justify-content: center;
 }
 .alertsTableWrapper{
+    display: flex;
     width: 100%;
+    margin: 0px;
+    padding: 0px;
 }
 #adminAlertsList{
     width: 100%;
@@ -27,8 +30,53 @@
     width: 100%;
     margin: 0px;
     padding: 0px;
+    border: solid #383838 2px;
+     background-color: #9ca3ab;
+}
+.mainTableHead{
+    margin: 0px;
+    padding: 5px 0px;
+    text-align: center;
+    font-family: "Fira Sans", sans-serif;
+    letter-spacing: 2px;
     border: solid #000;
 }
+#alertVerifyTable thead tr:nth-child(even){background: #212529; 
+color: #fff;
+border: solid #383838;
+};
+#alertVerifyTable thead tr:nth-child(odd){ background: #fff; 
+color: #212529;
+font-weight: 700;
+text-align: center;
+border: solid #383838 2px;};
+#categoryTable thead tr:nth-child(odd){ 
+    border: solid #383838;
+    background: #fff; 
+font-weight: 700;
+};
+#categoryTable thead tr:nth-child(even){
+    background: #212529;
+    text-align: center;
+    border: solid #383838;
+};
+#alertVerifyTable tbody tr:nth-child(odd),
+#categoryTable tbody tr:nth-child(odd) { 
+    background: #A7BCD1; 
+    color: #000; 
+    border: solid #383838;
+    font-weight: 700;
+    text-align: center;
+}
+#alertVerifyTable tbody tr:nth-child(even),
+#categoryTable tbody  tr:nth-child(even) { 
+    background: #8797A8; 
+    color: #000; 
+    border: solid #383838;
+    font-weight: 700;
+    text-align: center;
+}
+
 /* CategoryManager.js: space above the categories table and centred switches */
 #categoryManager{
     margin-top: 20px;
@@ -39,27 +87,19 @@
     gap: 5px;
     margin: 0px;
 }
-#alertVerifyTable thead {
+/* #alertVerifyTable thead {
     width: 100%;
-}
-.mainTableHead{
-    margin: 0px;
-    padding: 5px 0px;
-    text-align: center;
-    font-family: "Fira Sans", sans-serif;
-    letter-spacing: 2px;
-    border: solid #000;
+} */
 
-}
 thead, tr, th{
     border: solid;
     text-align: center;
 }
 tbody, td, tfoot, th, thead, tr{
     border: solid;
-    text-align: center;
+    
 }
-
+/* PAGINATION */
 #paginationBlock2{
     display: flex;
     align-items: center;

@@ -90,7 +90,51 @@ LAYOUT
     display: flex;
     align-items: baseline;
 }
+#manageAlertSec2{
+    display: flex;
+    background-color: #6b839b;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleCategoryRow,
+#categoriesRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#categoriesCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#toggleCategoryCol1,
+#toggleCategoryCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#toggleCategoryCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#categoryManageDiv{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+}
+#toggleListDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 /* BUTTONS */
+#toggleCategoryBtn,
 #deleteAlertBtn{
     display: flex;
     align-items: center;
@@ -105,7 +149,18 @@ LAYOUT
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+#toggleCategoryBtn{
+    width: 250px;
+    text-transform: uppercase;
+}
+#toggleCategoryBtn:hover,
 #deleteAlertBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
+}
+#toggleCategoryBtn:active,
+#toggleCategoryBtn[aria-pressed="true"]{
+color: #E8F0F6;
+    background-color: #323A42;
+    text-decoration: underline;
 }

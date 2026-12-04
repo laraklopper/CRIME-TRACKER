@@ -1,5 +1,8 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Alert.css'
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
@@ -15,6 +18,9 @@ export default function ManageAlerts(
     setError
   }
 ) {
+  const [categoryDisplay, setCategoryDisplay] = useState(false)
+
+  const toggleCategories = () => setCategoryDisplay((prev) => !prev)
   // Unverified (pending) alerts from GET /alerts/fetchPending (admin only)
   const list = useAlertList('/alerts/fetchPending', setError)
   const { reload } = list
@@ -69,8 +75,39 @@ export default function ManageAlerts(
           onVerify={verifyAlert}
           onDelete={deleteAlert}
           />
-          {/* Activate categories added through IF OTHER on ReportForm.js */}
-          <CategoryManager setError={setError}/>
+         
+        </div>
+      </section>
+      <section id='manageAlertSec2'>
+        <div id='categoryManageDiv'>
+           <Row id='toggleCategoryRow'>
+        <Col id='toggleCategoryCol1'/>
+        <Col xs={5} id='toggleCategoryCol2'>
+          <div id='toggleListDiv'>
+            <Button
+            variant='light'
+            id='toggleCategoryBtn'
+            type='button'
+            onClick={toggleCategories}
+            // ARIA ATTRIBUTES:
+            aria-label={categoryDisplay ? 'Hide Categories' : 'Manage Categories'}
+            aria-pressed={categoryDisplay}
+            >
+              {categoryDisplay ? 'Hide Categories' : 'Manage Categories'}
+            </Button>
+          </div>
+        </Col>
+        <Col id='toggleCategoryCol3'/>
+      </Row>
+         {/* Activate categories added through IF OTHER on ReportForm.js */}
+          {categoryDisplay && (
+            <Row id='categoriesRow'>
+              <Col id='categoriesCol'>
+<CategoryManager setError={setError}/>
+              </Col>
+            </Row>
+            
+          )}      
         </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
