@@ -12,7 +12,7 @@ export default function UsersList() {
                             <table id='usersTable'>
                                 <thead>
                                     <tr>
-                                        <th className='mainTableHead' colSpan={8}>ACTIVE USERS</th>
+                                        <th className='mainTableHead' colSpan={9}>ACTIVE USERS</th>
                                     </tr>
                                     <tr>
                                         <th>#</th>
@@ -21,6 +21,7 @@ export default function UsersList() {
                                         <th>IS ADMIN</th>
                                         <th>REPUTATION</th>
                                         <th>VERIFIED ALERTS</th>
+                                        <th>REJECTED ALERTS</th>
                                         <th>BANNED</th>
                                         <th>{/*view user button  */}</th>
                                     </tr>
@@ -33,6 +34,7 @@ export default function UsersList() {
                                         <td>yes/no</td>
                                         <td>reputation number</td>
                                         <td>verified reports</td>
+                                        <td>rejected reports</td>
                                         <td>yes/no</td>
                                         <td><div className='btnDiv'>
                                         <Button
@@ -45,11 +47,8 @@ export default function UsersList() {
                                         </div></td>
                                     </tr>
                                 </tbody>
-
                             </table>
-
                         </div>
-        
                     </Col>
                   </Row>
     </div>
