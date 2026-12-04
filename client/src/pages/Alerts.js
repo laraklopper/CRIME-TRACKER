@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import '../css/pagesCSS/Alert.css'
 import '../css/pagesCSS/PageSetup.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
 import useAlertList from '../hooks/useAlertList'
+import { alertRequest } from '../util/alertUtil'
 
 export default function Alerts(
    {
@@ -14,8 +15,40 @@ export default function Alerts(
     setError
   }
 ) {
-  // Verified alerts from GET /alerts/fetchVerified (read-only for all users)
+  // Verified alerts from GET /alerts/fetchVerified (read-only for non-admin users)
   const list = useAlertList('/alerts/fetchVerified', setError)
+  const { reload } = list
+  const userIsAdmin = Boolean(currentUser?.admin)
+
+  // DELETE /alerts/delete/:id after a confirm (admin only). Returns true if the alert was deleted
+  const deleteAlert = useCallback(async (id) => {
+    if (!window.confirm('Are you sure you want to delete this alert? This cannot be undone.')) return false
+    try {
+      const data = await alertRequest(`/alerts/delete/${id}`, { method: 'DELETE' })
+      alert(data.message || 'Alert deleted.')
+      reload()
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, deleteAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
+
+  // PATCH /alerts/confirm/:id (any logged in user, once per alert). Returns true if confirmed
+  const confirmAlert = useCallback(async (id) => {
+    try {
+      await alertRequest(`/alerts/confirm/${id}`, { method: 'PATCH' })
+      reload()// Refresh confirmationCount and confirmedByMe
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, confirmAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
 
   return (
     <div id='pageContainer'>
@@ -32,6 +65,9 @@ export default function Alerts(
         pageSize={list.pageSize}
         onPageChange={list.setPage}
         onPageSizeChange={list.changePageSize}
+        userIsAdmin={userIsAdmin}
+        onDelete={userIsAdmin ? deleteAlert : undefined}
+        onConfirm={confirmAlert}
         />
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

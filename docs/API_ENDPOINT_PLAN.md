@@ -83,6 +83,9 @@ The router is mounted at **`/alerts`** by [`app.js`](../server/app.js).
 | `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
 | `POST` | `/alerts/report` | Add a new alert/report an alert |JWT |
 | `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
+| `PATCH` | `/alerts/confirm/:id` | Confirm a verified alert (once per user, not your own alert). Returns `{ success, message, confirmationCount }` | JWT |
 | `DELETE` | `/alerts/delete/:id` | Delete an alert and its photos |JWT + admin |
 
 List responses: `{ success, alerts, page, totalPages, total }`.
+
+Each alert includes `confirmationCount`, `confirmedByMe` (the viewer already confirmed it) and `isOwnAlert` (the viewer reported it). The list of users who confirmed is never sent to the client.

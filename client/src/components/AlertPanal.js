@@ -10,21 +10,34 @@ import { API_URL } from '../util/alertUtil';
 
 /*Detail panal for a single alert. Used by AlertVerification.js on both pages:
 - mode 'admin'  (ManageAlerts.js): shows the real reporter and the VERIFY / DELETE buttons
-- mode 'public' (Alerts.js): read-only. Anonymous alerts show "Anonymous"
-  (the server also removes reportedBy from anonymous alerts for non-admin users)*/
+- mode 'public' (Alerts.js): verified alerts. Anonymous alerts show "Anonymous"
+  (the server also removes reportedBy from anonymous alerts for non-admin users).
+  Users can CONFIRM a verified alert, and admin users (userIsAdmin) can DELETE it*/
 export default function AlertPanal({
     alert,
     mode = 'public',
-    busy = false,// true while a verify/delete request is running
+    userIsAdmin = false,// true if the logged in user is an admin (allows DELETE on verified alerts)
+    busy = false,// true while a verify/delete/confirm request is running
     onClose,
     onVerify,
-    onDelete
+    onDelete,
+    onConfirm// (id) => void. PATCH /alerts/confirm/:id. The CONFIRM checkbox is disabled if not passed
 }) {
     if (!alert) return null// Nothing selected: hide the panal
 
     const isAdmin = mode === 'admin'
+    const isVerified = alert.alertVerification?.status === 'verified'
+    const isPending = alert.alertVerification?.status === 'pending'
+    // Admins can delete on ManageAlerts.js (pending) and on Alerts.js (verified)
+    const canDelete = Boolean(onDelete) && (isAdmin || (isVerified && userIsAdmin))
+    const canVerify = Boolean(onVerify) && isAdmin && isPending
+    // The server removes reportedBy from anonymous alerts for non-admin users, so fall back to Anonymous
+    const showAnonymous = !alert.reportedBy?.username && alert.isAnonymous
     const reporter = alert.reportedBy?.username || (alert.isAnonymous ? 'Anonymous' : 'Unknown')
     const [longitude, latitude] = alert.location?.coordinates || []
+    const confirmCount = alert.confirmationCount || 0
+    const confirmed = alert.confirmedByMe === true// Set by the server for the logged in user
+    const canConfirm = Boolean(onConfirm) && !confirmed && !alert.isOwnAlert// Reporters cannot confirm their own alert
 
   return (
       <div id='alertPanal'>
@@ -34,10 +47,10 @@ export default function AlertPanal({
                 <div className="p-2">
                     <span className='alertHeadSpan'>
                         <h5>REPORTED BY:</h5>
-                        <h5>{reporter}</h5>
-                        {/* IF THE REPORT IS ANONYMOUS AND THE VERIFIED
-                        REPORT IS VIEWED BY A NON ADMIN USER SHOW ANONYMOUS*/}
-                        {/* <h5><i>ANONYMOUS</i></h5> */}
+                        {/* Anonymous alerts viewed by non-admin users show ANONYMOUS */}
+                        {showAnonymous
+                            ? <h5><i>ANONYMOUS</i></h5>
+                            : <h5>{reporter}</h5>}
                     </span>
                 </div>
                 <div className="p-2 ms-auto">
@@ -120,18 +133,31 @@ export default function AlertPanal({
             <p className='detailValue'>{alert.address || '-'}</p>
         </span>
       </div>
-      {/* only display if the alert is verified */}
+      {/* Only verified alerts can be confirmed by users */}
+      {isVerified && (
       <div className="p-2">
         <span className='detailSpan'>
-            <label className='detailLabel'>CONFIRM:</label>
+            <label className='detailLabel' htmlFor={`confirmAlert-${alert._id}`}>CONFIRM:</label>
             <input
                 type='checkbox'
-                // name=''
-                // value={}
-                // ARIA ATTRIBUTES
+                id={`confirmAlert-${alert._id}`}
+                name='confirmAlert'
+                value={alert._id}
+                checked={confirmed}
+                disabled={!canConfirm || busy}// One confirmation per user
+                onChange={(e) => { if (e.target.checked && canConfirm) onConfirm(alert._id) }}
+                // ARIA ATTRIBUTES:
+                aria-label={alert.isOwnAlert
+                    ? `You reported the alert ${alert.title} and cannot confirm it`
+                    : `Confirm you also witnessed the alert ${alert.title}`}
+                aria-describedby={`confirmCount-${alert._id}`}
             />
+            <p className='detailValue' id={`confirmCount-${alert._id}`}>
+                {confirmCount} {confirmCount === 1 ? 'CONFIRMATION' : 'CONFIRMATIONS'}
+            </p>
         </span>
       </div>
+      )}
       {alert.media?.length > 0 && (
       <div className="p-2">
         <p className='detailLabel'>PHOTOS:</p>
@@ -151,58 +177,40 @@ export default function AlertPanal({
     </Stack>
         </Col>
       </Row>
+      {/* VERIFY: admins, pending alerts (ManageAlerts.js)
+          DELETE: admins, pending alerts (ManageAlerts.js) and verified alerts (Alerts.js) */}
+      {(canVerify || canDelete) && (
       <Row id='alertFootRow'>
         <Col id='alertFootCol'>
             <Stack direction="horizontal" gap={3} id='alertFootStack'>
-                <div className="p-2"></div>
-                <div className="p-2 ms-auto">Second item</div>
-                {/* display if verified and user is admin */}
-                {isAdmin && (
-                    <div className="p-2">
-                        <Button
-                        variant='danger'
-                        id='deleteAlertBtn'
-                        >
-                        <Trash/> DELETE
-                        </Button>
-                    </div>
-                )}
-                
-            </Stack>
-
-        </Col>
-      </Row>
-      {/* VERIFY / DELETE are only shown to admins on ManageAlerts.js */}
-      {isAdmin && (
-      <Row id='adminAlertFootRow'>
-        <Col id='adminAlertFootCol'>
-            <Stack direction="horizontal" gap={3} id='adminAlertFootStack'>
       <div className="p-2 me-auto"/>
-      {alert.alertVerification?.status === 'pending' && (
+      {canVerify && (
       <div className="p-2">
         <Button
         variant='success'
         id='verifyAlertBtn'
         type='button'
         disabled={busy}
-        onClick={() => onVerify?.(alert._id)}
+        onClick={() => onVerify(alert._id)}
         >
            <ListCheck aria-hidden='true' focusable='false'/> VERIFY
         </Button>
       </div>
       )}
-      <div className="vr" />
+      {canVerify && canDelete && <div className="vr" />}
+      {canDelete && (
       <div className="p-2">
         <Button
         variant='danger'
         id='deleteAlertBtn'
         type='button'
         disabled={busy}
-        onClick={() => onDelete?.(alert._id)}
+        onClick={() => onDelete(alert._id)}
         >
             <Trash aria-hidden='true' focusable='false'/> DELETE
         </Button>
       </div>
+      )}
     </Stack>
         </Col>
       </Row>

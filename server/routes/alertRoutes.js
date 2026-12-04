@@ -7,6 +7,7 @@ mounted at /alerts by app.js
 - GET : alerts/fetchVerified?page&limit - fetch verified alerts (used by Alerts.js)
 - POST : alerts/report - add a new alert/report an alert
 - PATCH : alerts/verify/:id - admin verification to verify an alert
+- PATCH : alerts/confirm/:id - a user confirms a verified alert (once per user, not their own)
 - DELETE : alerts/delete/:id - delete an alert (admin only)
 */
 const express = require('express');
@@ -350,6 +351,62 @@ router.patch('/verify/:id', generalRateLimiter, checkJwtToken, requireAdmin, che
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, PATCH /verify]', error.message);
         return res.status(500).json({ success: false, message: 'Error verifying alert.' });
+    }
+})
+
+/* PATCH /alerts/confirm/:id
+A logged in user confirms a verified alert (e.g. they also witnessed it).
+- Each user can confirm an alert once (userId is added to confirmedBy and confirmationCount goes up by 1)
+- Reporters cannot confirm their own alert, and pending alerts cannot be confirmed
+- The check and update run as one query, so double clicks cannot count twice*/
+router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select('ban');
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        if (user.isCurrentlyBanned) {
+            return res.status(403).json({ success: false, message: 'Banned users cannot confirm alerts.' });
+        }
+
+        const alert = await Alert.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                'alertVerification.status': 'verified',
+                reportedBy: { $ne: user._id },
+                confirmedBy: { $ne: user._id },
+            },
+            {
+                $addToSet: { confirmedBy: user._id },
+                $inc: { confirmationCount: 1 },
+            },
+            { new: true }
+        ).select('confirmationCount');
+
+        if (!alert) {
+            // Work out why nothing was updated
+            const existing = await Alert.findById(req.params.id).select('alertVerification.status reportedBy confirmedBy');
+            if (!existing) {
+                return res.status(404).json({ success: false, message: 'Alert not found.' });
+            }
+            if (existing.alertVerification?.status !== 'verified') {
+                return res.status(409).json({ success: false, message: 'Only verified alerts can be confirmed.' });
+            }
+            if (String(existing.reportedBy) === String(user._id)) {
+                return res.status(403).json({ success: false, message: 'You cannot confirm your own alert.' });
+            }
+            return res.status(409).json({ success: false, message: 'You have already confirmed this alert.' });
+        }
+
+        console.log(`[SUCCESS: alertRoutes.js, PATCH /confirm] Alert ${alert._id} confirmed by ${req.user.username}`);
+        return res.status(200).json({
+            success: true,
+            message: 'Alert confirmed.',
+            confirmationCount: alert.confirmationCount,
+        });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, PATCH /confirm]', error.message);
+        return res.status(500).json({ success: false, message: 'Error confirming alert.' });
     }
 })
 

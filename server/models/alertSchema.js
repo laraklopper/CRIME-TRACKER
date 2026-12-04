@@ -78,10 +78,16 @@ const alertSchema = new mongoose.Schema({
         message: `max ${MAX_MEDIA} photos` },
     },
     //Field for how many users confirmed the alert/report
-    confirmationCount: { 
-        type: Number, 
-        default: 0, 
-        min: 0 
+    confirmationCount: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+    //Field for the users who confirmed the alert (one confirmation per user).
+    //Never sent to the client: toPublicJSON replaces it with confirmedByMe
+    confirmedBy: {
+        type: [{ type: mongoose.SchemaTypes.ObjectId, ref: 'User' }],
+        default: [],
     },
     //=========NESTED alertVerification OBJECT================
     alertVerification: { 
@@ -160,6 +166,10 @@ alertSchema.methods.toPublicJSON = function (viewer) {
   obj.reportedBy = slimUser(obj.reportedBy);
   if (obj.alertVerification) obj.alertVerification.verifiedBy = slimUser(obj.alertVerification.verifiedBy);
   if (this.isAnonymous && !canSeeReporter) delete obj.reportedBy;
+  // Only tell the viewer if they confirmed / reported it, never who else confirmed it
+  obj.confirmedByMe = Boolean(viewerId) && (this.confirmedBy || []).some((id) => String(id) === viewerId);
+  obj.isOwnAlert = Boolean(viewerId) && viewerId === reporterId;
+  delete obj.confirmedBy;
   delete obj.__v;
   return obj;
 };

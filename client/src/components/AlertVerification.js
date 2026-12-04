@@ -12,7 +12,7 @@ import { dateDisplay } from '../util/dateUtil';
 
 /*Paginated alerts table + detail panal. The page fetches the alerts and passes them in:
 - ManageAlerts.js: mode 'admin', unverified alerts, onVerify/onDelete
-- Alerts.js: mode 'public', verified alerts (read-only)*/
+- Alerts.js: mode 'public', verified alerts (admins also get onDelete)*/
 export default function AlertVerification({
     alerts = [],
     mode = 'public',// 'admin' | 'public'
@@ -24,8 +24,10 @@ export default function AlertVerification({
     pageSize = PAGE_SIZES[0],
     onPageChange,// (newPage) => void
     onPageSizeChange,// (newSize) => void
+    userIsAdmin = false,// true if the logged in user is an admin (DELETE on verified alerts)
     onVerify,// async (id) => boolean, admin only
-    onDelete// async (id) => boolean, admin only
+    onDelete,// async (id) => boolean, admin only
+    onConfirm// async (id) => boolean, users confirming a verified alert
 }) {
     const [selectedId, setSelectedId] = useState(null)// Id of the row the panal is open for
     const [busy, setBusy] = useState(false)// true while verify/delete is running
@@ -38,13 +40,13 @@ export default function AlertVerification({
         if (selectedId && !alerts.some((alrt) => alrt._id === selectedId)) setSelectedId(null)
     }, [alerts, selectedId])
 
-    // Run verify/delete, then close the panal if it worked
-    const runAction = async (action, id) => {
+    // Run verify/delete/confirm, then close the panal if it worked (confirm keeps it open)
+    const runAction = async (action, id, closeOnSuccess = true) => {
         if (!action) return
         setBusy(true)
         try {
             const ok = await action(id)
-            if (ok) setSelectedId(null)
+            if (ok && closeOnSuccess) setSelectedId(null)
         } finally {
             setBusy(false)
         }
@@ -165,10 +167,13 @@ export default function AlertVerification({
       <AlertPanal
       alert={selectedAlert}
       mode={mode}
+      userIsAdmin={userIsAdmin}
       busy={busy}
       onClose={() => setSelectedId(null)}
-      onVerify={(id) => runAction(onVerify, id)}
-      onDelete={(id) => runAction(onDelete, id)}
+      // Only pass handlers the page provided, so the panal hides buttons it cannot use
+      onVerify={onVerify && ((id) => runAction(onVerify, id))}
+      onDelete={onDelete && ((id) => runAction(onDelete, id))}
+      onConfirm={onConfirm && ((id) => runAction(onConfirm, id, false))}
       />
     </div>
   )
