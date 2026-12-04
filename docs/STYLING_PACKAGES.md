@@ -1,3 +1,7 @@
+## STYLING PACKAGES
+
+## 1. OVERVIEW
+
 ## 2. BOOTSTRAP
 
 ### 2.1. INSTALLATION
@@ -113,51 +117,38 @@ root {
 ```
 
 ---
-## 3. COLOURS
+
+## 3. GOOGLE FONTS
+
+Embed code in the <head> of the `[/client/public/index.html](../client/public/index.html)` file. 
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Fira+Mono:wght@400;500;700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+```
+### 3.1. Fira Sans: CSS classes
+
+### 3.2. EB Garamond: CSS class for a variable style
 
 ```css
-#524F19
-#F5EC4C
-#CCC53F
-#A39E33
-#767224
+/*/ <weight>: Use a value from 400 to 800
+ <uniquifier>: Use a unique and descriptive class name*/
+.eb-garamond-<uniquifier> {
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+```
+## 4. LUCIDE-REACT
 
-```
-```
-#941B13
-#8C1A12
-#C22419
-#470D09
-#70150F
-```
-```
-#B39800
-#E0BF00
-#AB9100
-#665700
-#8F7900
-```
-```
-#FFFFFF
-#000000;
-#808080
-```
-```
-#066072
-#044350
-#9E9E9E
-#506B1B
-#8EBD2F
-#8dbdca
-#338F27;
-#5F7F20
-#739926
-#BFBFBF
-#591616
-#c0c0c0
-#404040
-#787878
-#383838
-```
 
----
+
+## 5. REFERENCES
+
+- https://react-bootstrap.netlify.app/
+- https://fonts.google.com/
+- https://lucide.dev/guide/react/
+- https://color.adobe.com/create/color-wheel
+- https://www.w3schools.com/colors/colors_groups.asp
