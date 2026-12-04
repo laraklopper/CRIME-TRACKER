@@ -27,7 +27,8 @@ export default function AlertVerification({
     userIsAdmin = false,// true if the logged in user is an admin (DELETE on verified alerts)
     onVerify,// async (id) => boolean, admin only
     onDelete,// async (id) => boolean, admin only
-    onConfirm// async (id) => boolean, users confirming a verified alert
+    onConfirm,// async (id) => boolean, users confirming a verified alert
+    onUnconfirm// async (id) => boolean, users removing their confirmation
 }) {
     const [selectedId, setSelectedId] = useState(null)// Id of the row the panal is open for
     const [busy, setBusy] = useState(false)// true while verify/delete is running
@@ -174,6 +175,7 @@ export default function AlertVerification({
       onVerify={onVerify && ((id) => runAction(onVerify, id))}
       onDelete={onDelete && ((id) => runAction(onDelete, id))}
       onConfirm={onConfirm && ((id) => runAction(onConfirm, id, false))}
+      onUnconfirm={onUnconfirm && ((id) => runAction(onUnconfirm, id, false))}
       />
     </div>
   )

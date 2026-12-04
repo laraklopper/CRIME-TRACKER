@@ -21,7 +21,8 @@ export default function AlertPanal({
     onClose,
     onVerify,
     onDelete,
-    onConfirm// (id) => void. PATCH /alerts/confirm/:id. The CONFIRM checkbox is disabled if not passed
+    onConfirm,// (id) => void. PATCH /alerts/confirm/:id. The CONFIRM checkbox is disabled if not passed
+    onUnconfirm// (id) => void. PATCH /alerts/unconfirm/:id. Unticking is blocked if not passed
 }) {
     if (!alert) return null// Nothing selected: hide the panal
 
@@ -38,6 +39,12 @@ export default function AlertPanal({
     const confirmCount = alert.confirmationCount || 0
     const confirmed = alert.confirmedByMe === true// Set by the server for the logged in user
     const canConfirm = Boolean(onConfirm) && !confirmed && !alert.isOwnAlert// Reporters cannot confirm their own alert
+    const canUnconfirm = Boolean(onUnconfirm) && confirmed
+    // Tick: confirm. Untick: remove the user's confirmation
+    const toggleConfirm = (e) => {
+        if (e.target.checked && canConfirm) onConfirm(alert._id)
+        else if (!e.target.checked && canUnconfirm) onUnconfirm(alert._id)
+    }
 
   return (
       <div id='alertPanal'>
@@ -144,12 +151,14 @@ export default function AlertPanal({
                 name='confirmAlert'
                 value={alert._id}
                 checked={confirmed}
-                disabled={!canConfirm || busy}// One confirmation per user
-                onChange={(e) => { if (e.target.checked && canConfirm) onConfirm(alert._id) }}
+                disabled={!(canConfirm || canUnconfirm) || busy}// One confirmation per user
+                onChange={toggleConfirm}
                 // ARIA ATTRIBUTES:
                 aria-label={alert.isOwnAlert
                     ? `You reported the alert ${alert.title} and cannot confirm it`
-                    : `Confirm you also witnessed the alert ${alert.title}`}
+                    : confirmed
+                        ? `Remove your confirmation of the alert ${alert.title}`
+                        : `Confirm you also witnessed the alert ${alert.title}`}
                 aria-describedby={`confirmCount-${alert._id}`}
             />
             <p className='detailValue' id={`confirmCount-${alert._id}`}>

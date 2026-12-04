@@ -50,6 +50,20 @@ export default function Alerts(
     }
   }, [reload, setError])
 
+  // PATCH /alerts/unconfirm/:id (removes the user's own confirmation). Returns true if removed
+  const unconfirmAlert = useCallback(async (id) => {
+    try {
+      await alertRequest(`/alerts/unconfirm/${id}`, { method: 'PATCH' })
+      reload()// Refresh confirmationCount and confirmedByMe
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, unconfirmAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
+
   return (
     <div id='pageContainer'>
       <Header heading={'ALERTS'} currentUser={currentUser} loggedIn={loggedIn}/>
@@ -68,6 +82,7 @@ export default function Alerts(
         userIsAdmin={userIsAdmin}
         onDelete={userIsAdmin ? deleteAlert : undefined}
         onConfirm={confirmAlert}
+        onUnconfirm={unconfirmAlert}
         />
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

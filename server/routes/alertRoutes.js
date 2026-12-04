@@ -8,6 +8,7 @@ mounted at /alerts by app.js
 - POST : alerts/report - add a new alert/report an alert
 - PATCH : alerts/verify/:id - admin verification to verify an alert
 - PATCH : alerts/confirm/:id - a user confirms a verified alert (once per user, not their own)
+- PATCH : alerts/unconfirm/:id - a user removes their own confirmation from an alert
 - DELETE : alerts/delete/:id - delete an alert (admin only)
 */
 const express = require('express');
@@ -407,6 +408,45 @@ router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, as
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, PATCH /confirm]', error.message);
         return res.status(500).json({ success: false, message: 'Error confirming alert.' });
+    }
+})
+
+/* PATCH /alerts/unconfirm/:id
+A logged in user removes their own confirmation from an alert.
+- userId is removed from confirmedBy and confirmationCount goes down by 1
+- Only matches if the user has confirmed the alert, so the count cannot drop twice or below 0*/
+router.patch('/unconfirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, async (req, res) => {
+    try {
+        const userId = req.user.userId;
+        if (!mongoose.isValidObjectId(userId)) {
+            return res.status(401).json({ success: false, message: 'Invalid user.' });
+        }
+
+        const alert = await Alert.findOneAndUpdate(
+            { _id: req.params.id, confirmedBy: userId, confirmationCount: { $gt: 0 } },
+            {
+                $pull: { confirmedBy: userId },
+                $inc: { confirmationCount: -1 },
+            },
+            { new: true }
+        ).select('confirmationCount');
+
+        if (!alert) {
+            const exists = await Alert.exists({ _id: req.params.id });
+            return exists
+                ? res.status(409).json({ success: false, message: 'You have not confirmed this alert.' })
+                : res.status(404).json({ success: false, message: 'Alert not found.' });
+        }
+
+        console.log(`[SUCCESS: alertRoutes.js, PATCH /unconfirm] Confirmation removed from alert ${alert._id} by ${req.user.username}`);
+        return res.status(200).json({
+            success: true,
+            message: 'Confirmation removed.',
+            confirmationCount: alert.confirmationCount,
+        });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, PATCH /unconfirm]', error.message);
+        return res.status(500).json({ success: false, message: 'Error removing confirmation.' });
     }
 })
 
