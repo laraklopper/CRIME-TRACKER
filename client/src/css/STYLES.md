@@ -1,4 +1,116 @@
+# HTML STYLES
 
+General styling formats, not all formats apply for all HTML react.js tags.
+
+## 1. BODY/HTML/ROOT/CONTAINER
+
+### 1.1. html, body
+```css
+html, body{
+    overflow: visible;
+ margin: 0px 0px 0px 0px;
+padding: 0px 0px 0px 0px;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-color: #829f45;
+  border-color: #829f45;
+}
+```
+### 1.2. Root
+
+```css
+```
+### 1.3. CONTAINER
+
+**APP CONTAINER**
+**PAGE CONTAINER**
+## 2. HEADER/FOOTER
+
+### 2.1. HEADER
+```css
+```
+
+### 2.2. FOOTER
+
+## 3. SECTION
+
+```css
+```
+
+## 4. NAVIGATION BAR
+```css
+```
+
+### 4.1. LAYOUT
+
+```css
+```
+
+### 4.2. NAVIGATION LINKS
+
+Links for different pages use the react-router-dom `<NavLink>` component
+```css
+```
+
+## 5. FORMS
+
+```css
+```
+### 5.1. FORM LAYOUT
+
+### 5.2. INPUT
+
+### 5.3. TEXT
+
+### 5.4. FORM BUTTONS
+
+**SUBMIT FORM BUTTON**
+
+The general bootstrap variant for submit form button is light
+
+```css
+#submitBtn{
+  width: 180px;
+    height: 40px;
+    color: #000;
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+    display: flex;
+    letter-spacing: 2px;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    color: #000;
+    align-items: center;
+    border: solid 2px #323A42;
+}
+#submitBtn:hover{
+    color: #E8F0F6;
+    background-color :#323A42;
+}
+```
+
+## 6. LISTS
+```css
+```
+
+## 7. LIST PANALS/DETAILS
+```css
+```
+
+## 8. BUTTONS
+
+Background color for buttons is based on bootstrap variant
+
+```css
+```
+
+## 9. ERRORS
+
+
+## 10. ARIA
 ### 1.4. BOOTSTRAP COLOURS
 ```css
 <!-- colours -->
