@@ -111,6 +111,25 @@ Background color for buttons is based on bootstrap variant
 
 
 ## 10. ARIA
+
+```css
+/* ========================= 
+Accessibility helpers 
+ ARIA : Accessible Rich Internet Applications
+ https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
+/* ========================= */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+```
 ### 1.4. BOOTSTRAP COLOURS
 ```css
 <!-- colours -->
