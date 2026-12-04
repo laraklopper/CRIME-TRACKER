@@ -39,13 +39,25 @@
     display: flex;
     align-items: baseline;
 }
-#closePanalBtn{
+#closePanalBtn,
+#verifyAlertBtn,
+#deleteItemBtn{
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 5px;
-    margin: 0px;
-    padding: 0px;
+    justify-content: center;
     width: 130px;
     height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    gap: 5px;
+    border: solid 2px #323A42;
+    letter-spacing: 2px;
+}
+#closePanalBtn:hover,
+#verifyAlertBtn:hover,
+#deleteItemBtn:hover{
+     color: #E8F0F6;
+    background-color: #323A42;
 }

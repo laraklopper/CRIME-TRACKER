@@ -5,7 +5,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { X } from 'lucide-react';
+import { Trash, X } from 'lucide-react';
 
 export default function AlertVerification() {
   return (
@@ -100,10 +100,30 @@ export default function AlertVerification() {
       <Row id='adminAlertFootRow'>
         <Col id='adminAlertFootCol'>
             <Stack direction="horizontal" gap={3} id='adminAlertFootStack'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">
+
+      </div>
+      <div className="p-2 ms-auto">
+        <Button
+        variant='success'
+        id='verifyAlertBtn'
+        type='button'
+        // onClick={}
+        >
+            VERIFY
+        </Button>
+      </div>
       <div className="vr" />
-      <div className="p-2">Third item</div>
+      <div className="p-2">
+        <Button
+        variant='danger'
+        id='deleteItemBtn'
+        // onClick={}
+        type='button'
+        >
+            <Trash/> DELETE
+        </Button>
+      </div>
     </Stack>
         </Col>
       </Row>
