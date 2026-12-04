@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+﻿import React, { useEffect, useRef, useState } from 'react'
 import '../css/componentCSS/ReportForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
@@ -147,6 +147,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <legend>REPORT/ALERT DETAILS</legend>
             {/* STACK 1 */}
                 <Stack gap={3} id='reportFormStack1'>
+                {/* TITLE: value={alertData.title} */}
       <div className="p-2" id='reportTitleBlock'>
             <label className='reportLabel' htmlFor='alertTitleInput'>TITLE:</label>
         <div className='formInputDiv'>
@@ -160,14 +161,17 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 value={alertData.title}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
+                aria-label='Alert Title Input'
                 aria-required='true'
             />
             <RequiredMark/>
         </div>
       </div>
+      {/* CATEGORY: 
+      select: value={alertData.category} */}
       <div className="p-2" id='reportCategoryBlock'>
-        <label className='reportLabel' htmlFor='alertCategoryInput'>CATEGORY:</label>
         <div className='formInputDiv'>
+        <label className='reportLabel' htmlFor='alertCategoryInput'>CATEGORY:</label>
           <select
             className='input'
             id='alertCategoryInput'
@@ -185,11 +189,26 @@ export default function ReportForm(//Export default ReportForm.js function compo
           </select>
         <RequiredMark/>
         </div>
+        {/* Conditional rendering: display  id='otherCategoryDiv' if 
+        the user selects other and add the item to categories */}
+        <div id='otherCategoryDiv'>
+        {/* IF OTHER:  */}
+            <label className='reportLabel' htmlFor='ifOtherInput'>IF OTHER:</label>
+            <div className='formInputDiv'>
+            <input
+                className='input'
+                id='ifOtherInput'
+                placeholder='specify if other'
+                // name=''
+                // value={}
+            />
+            </div>
+        </div>
       </div>
-      <div className="p-2"></div>
                  </Stack>
              {/* STACK 2 */}
              <Stack gap={3} id='reportFormStack2'>
+             {/* DESCRIPTION: value={alertData.description} */}
       <div className="p-2" id='reportDescripBlock'>
         <label className='reportLabel' htmlFor='alertDescriptionInput'>DESCRIPTION:</label>
         <div className='formInputDiv'>
@@ -208,6 +227,9 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <RequiredMark/>
         </div>
       </div>
+      {/* SEVERITY: 
+      select: value={alertData.severity}
+      option: value=(sever) */}
       <div className="p-2" id='reportSeverityBlock'>
       <label className='reportLabel' htmlFor='alertSeverityInput'>SEVERITY:</label>
         <div className='formInputDiv'>
@@ -235,6 +257,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <fieldset id='reportGroup2' disabled={loadingAlert}>
             <legend><MapPin aria-hidden='true' focusable='false'/>LOCATION</legend>
           <Stack direction="horizontal" gap={3} id='reportFormStack3'>
+          {/* LOCATION value={alertData.location} */}
       <div className="p-2" id='reportLocationBlock'>
         <label className='reportLabel' htmlFor='reportLocationInput'>LOCATION:</label>
         <div className='formInputDiv'>
@@ -268,6 +291,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
     </Stack>
           <Stack direction="horizontal" gap={3} id='reportFormStackCoords'>
       <div className="p-2" id='reportLatitudeBlock'>
+      {/* LATITUDE */}
         <label className='reportLabel' htmlFor='reportLatitudeInput'>LATITUDE:</label>
         <div className='formInputDiv'>
             <input
@@ -289,6 +313,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
         </div>
       </div>
       <div className="p-2" id='reportLongitudeBlock'>
+      {/* LONGITUDE:  value={alertData.longitude}*/}
         <label className='reportLabel' htmlFor='reportLongitudeInput'>LONGITUDE:</label>
         <div className='formInputDiv'>
             <input
@@ -319,6 +344,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <legend>USER DATA</legend>
             {/* STACK 3 */}
             <Stack direction="horizontal" gap={3} id='reportFormStackUser'>
+            {/* REPORTED BY value={currentUser?.username || ''} */}
       <div className="p-2" id='reportedByBlock'>
         <label className='reportLabel' htmlFor='reportedByInput'>REPORTED BY:</label>
         <div className='formInputDiv'>
@@ -333,6 +359,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
             />
         </div>
       </div>
+      {/* ANONYMOUS checked={alertData.anonymous}*/}
       <div className="p-2" id='anonCheckBoxBlock'>
         {/* OPTIONAL */}
       <label className='reportLabel' htmlFor='anonymousCheckbox'>ANONYMOUS:</label>
@@ -356,7 +383,8 @@ export default function ReportForm(//Export default ReportForm.js function compo
        <div className="p-2" id='reportedDateBlock'>
         <label className='reportLabel' htmlFor='reportDateInput'>DATE:</label>
         <div className='formInputDiv'>
-        {/* DATE THE INCIDENT HAPPENED (defaults to today, cannot be in the future) */}
+        {/* DATE THE INCIDENT HAPPENED (defaults to today, cannot be in the future) 
+        value={alertData.date}*/}
             <input
                 className='input'
                 id='reportDateInput'
@@ -381,6 +409,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 <legend>OPTIONAL MEDIA DATA</legend>
                 {/* STACK 5 */}
                  <Stack direction="horizontal" gap={3} id='reportFormStack5'>
+                 {/* MEDIA: */}
        <div className="p-2" id='mediaInputBlock'>
         <label className='reportLabel' htmlFor='reportMediaInput'>MEDIA:</label>
         <input
@@ -407,6 +436,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
     </Stack>
             </fieldset>
         </div>
+        {/* ==========END OF INPUT============= */}
         <div id='reportGroup5'>
             <Stack direction="horizontal" gap={3} id='reportFormStack6'>
       {/* REQUIRED INFO */}

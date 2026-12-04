@@ -42,6 +42,14 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+#otherCategoryDiv{
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+    
+}
 /* STACK 1 + 2*: https://react-bootstrap.netlify.app/docs/layout/stack */
 #reportFormStack1,
 #reportFormStack2{
@@ -50,13 +58,19 @@
     padding: 0px;
 }
 #reportTitleBlock,
-#reportCategoryBlock,
 #reportDescripBlock,
 #reportSeverityBlock{
     display: flex;
     align-items: baseline;
     margin: 0px;
     padding: 0px;
+}
+#reportCategoryBlock{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
 }
 /* GROUP 2: LOCATION */
 #reportGroup2{
@@ -187,6 +201,14 @@
     align-items: baseline;
     margin: 0px;
     gap: 5px;
+}
+#alertDescriptionInput{
+    margin: 0px;
+    padding: 5px;
+}
+#ifOtherInput,
+#reportLocationInput{
+    width: 300px;
 }
 /* ====END OF INPUT======= */
 #reportGroup5{
