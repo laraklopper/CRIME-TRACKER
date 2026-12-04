@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import '../css/pagesCSS/Admin.css'
+import '../css/pagesCSS/Alert.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
