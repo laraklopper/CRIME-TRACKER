@@ -12,7 +12,7 @@ export default function UsersList() {
                             <table id='usersTable'>
                                 <thead>
                                     <tr>
-                                        <th colSpan={8}>ACTIVE USERS</th>
+                                        <th className='mainTableHead' colSpan={8}>ACTIVE USERS</th>
                                     </tr>
                                     <tr>
                                         <th>#</th>

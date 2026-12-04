@@ -1,9 +1,11 @@
+#userListRow,
 #verificationRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
     display: flex;
 }
+#usersListCol,
 #verificationCol{
     width: 100%;
     margin: 0px;
@@ -11,6 +13,7 @@
     display: flex;
     justify-content: center;
 }
+#usersTableWrapper,
 .alertsTableWrapper{
     display: flex;
     width: 100%;
@@ -27,6 +30,7 @@
     gap: 10px;
 }
 #alertVerifyTable,
+#usersTable,
 #categoryTable{
     width: 100%;
     margin: 0px;
