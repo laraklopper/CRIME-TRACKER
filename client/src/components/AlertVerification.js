@@ -1,13 +1,55 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import '../css/componentCSS/Tables.css'
 import '../css/componentCSS/Details.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Trash, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import AlertPanal from './AlertPanal';
+import { PAGE_SIZES } from '../util/alertUtil';
+import { dateDisplay } from '../util/dateUtil';
 
-export default function AlertVerification() {
+/*Paginated alerts table + detail panal. The page fetches the alerts and passes them in:
+- ManageAlerts.js: mode 'admin', unverified alerts, onVerify/onDelete
+- Alerts.js: mode 'public', verified alerts (read-only)*/
+export default function AlertVerification({
+    alerts = [],
+    mode = 'public',// 'admin' | 'public'
+    title = 'ALERTS',
+    loading = false,
+    page = 1,
+    totalPages = 1,
+    total = 0,
+    pageSize = PAGE_SIZES[0],
+    onPageChange,// (newPage) => void
+    onPageSizeChange,// (newSize) => void
+    onVerify,// async (id) => boolean, admin only
+    onDelete// async (id) => boolean, admin only
+}) {
+    const [selectedId, setSelectedId] = useState(null)// Id of the row the panal is open for
+    const [busy, setBusy] = useState(false)// true while verify/delete is running
+    const selectedAlert = alerts.find((alrt) => alrt._id === selectedId) || null
+    const isAdmin = mode === 'admin'
+    const colCount = isAdmin ? 7 : 6
+
+    // Close the panal if the selected alert is no longer in the list (verified, deleted or page changed)
+    useEffect(() => {
+        if (selectedId && !alerts.some((alrt) => alrt._id === selectedId)) setSelectedId(null)
+    }, [alerts, selectedId])
+
+    // Run verify/delete, then close the panal if it worked
+    const runAction = async (action, id) => {
+        if (!action) return
+        setBusy(true)
+        try {
+            const ok = await action(id)
+            if (ok) setSelectedId(null)
+        } finally {
+            setBusy(false)
+        }
+    }
+
   return (
     <div id='adminAlertsList'>
       <div className='alertsTableWrapper'>
@@ -16,117 +58,114 @@ export default function AlertVerification() {
             <table id='alertVerifyTable'>
                 <thead>
                     <tr>
-                        <th className='mainTableHead' colSpan={7} style={{textAlign: 'center'}}>UNVERIFIED ALERTS LIST</th>
+                        <th className='mainTableHead' colSpan={colCount} style={{textAlign: 'center'}}>{title}</th>
                     </tr>
                     <tr>
                         <th>#</th>
                         <th>TITLE</th>
                         <th>CATEGORY</th>
                         <th>SEVERITY</th>
-                        <th>REPORTED BY</th>
+                        {isAdmin && <th>REPORTED BY</th>}
                         <th>DATE REPORTED</th>
                         <th>{/*VIEW BUTTON*/}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>index</td>
-                        <td>title</td>
-                        <td>Category</td>
-                        <td>severity</td>
-                        <td>reported</td>
-                        <td>date reported</td>
+                    {loading ? (
+                        <tr><td colSpan={colCount} style={{textAlign: 'center'}}>LOADING...</td></tr>
+                    ) : alerts.length === 0 ? (
+                        <tr><td colSpan={colCount} style={{textAlign: 'center'}}>NO ALERTS FOUND</td></tr>
+                    ) : alerts.map((alrt, index) => (
+                    <tr key={alrt._id} className={alrt._id === selectedId ? 'selectedRow' : undefined}>
+                        <td>{(page - 1) * pageSize + index + 1}</td>
+                        <td>{alrt.title}</td>
+                        <td>{alrt.category?.name || '-'}</td>
+                        <td>{alrt.severity?.toUpperCase()}</td>
+                        {isAdmin && <td>{alrt.reportedBy?.username || '-'}</td>}
+                        <td>{dateDisplay(alrt.createdAt)}</td>
                         <td>
                             <div>
-                                <Button 
+                                <Button
                                 variant='light'
-                                id='viewReportBtn'>
+                                className='viewReportBtn'
+                                type='button'
+                                onClick={() => setSelectedId(alrt._id)}
+                                aria-label={`View alert ${alrt.title}`}
+                                >
                                     VIEW
                                 </Button>
                             </div>
                         </td>
                     </tr>
+                    ))}
                 </tbody>
+                <tfoot>
+                    <tr>
+                        <td colSpan={colCount}>
+                            <div id='pagination'>
+                                <Stack gap={3} id='paginationStack'>
+      <div className="p-2" id='paginationBlock1'>
+        <form onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor='pageSiz'>PER PAGE</label>
+            <select
+            className='select'
+            id='pageSiz'
+            value={pageSize}
+            onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
+            >
+                {PAGE_SIZES.map((size) => (
+                    <option key={size} value={size}>{size}</option>
+                ))}
+            </select>
+        </form>
+      </div>
+      <div className="p-2" id='paginationBlock2'>
+      <Button
+      variant='light'
+      id='pagBtn1'
+      size='sm'
+      type='button'
+      disabled={loading || page <= 1}
+      onClick={() => onPageChange?.(page - 1)}
+     // ARIA ATTRIBUTES:
+        aria-label='Previous page'
+      >
+        <ChevronLeft aria-hidden='true' focusable='false'/>
+      </Button>
+        <span id='pagPageSpan'>
+            <h6 id='pagSizeText'>PAGE {page} OF {totalPages} ({total} TOTAL)</h6>
+        </span>
+        <Button
+        variant='light'
+        id='pagBtn2'
+        size='sm'
+        type='button'
+        disabled={loading || page >= totalPages}
+        onClick={() => onPageChange?.(page + 1)}
+         // ARIA ATTRIBUTES:
+        aria-label='Next page'
+        >
+            <ChevronRight aria-hidden='true' focusable='false'/>
+        </Button>
+      </div>
+    </Stack>
+                            </div>
+                        </td>
+                    </tr>
+                </tfoot>
             </table>
-        
         </Col>
          </Row>
       </div>
       {/* PANAL */}
-      <div id='adminAlertPanal'>
-        <Row id='adminAlertHeadRow'>
-            <Col id='adminAlertHeadCol'>
-            <Stack direction="horizontal" gap={3} id='adminAlertHeadStack'>
-                <div className="p-2">
-                    <span className='adminAlertHeadSpan'>
-                        <h5>REPORDTED BY:</h5>
-                        <h5>username</h5>
-                    </span>
-                </div>
-                <div className="p-2 ms-auto">
-                    <span className='adminAlertHeadSpan'>
-                        <h5>DATE:</h5>
-                        <h5>date reported</h5>
-                    </span>
-                </div>
-                <div className="vr" />
-                <div className="p-2">
-                    <Button
-                    variant='warning'
-                    id='closePanalBtn'
-                    >
-                        <X/> CLOSE
-                    </Button>
-                </div>
-             </Stack>
-            </Col>
-        </Row>
-         <Row id='adminAlertBodyRow'>
-        <Col xs={6} id='adminAlertBodyCol1'>
-             <Stack gap={3} id='adminAlertBodyStack1'>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
-    </Stack>
-        </Col>
-        <Col xs={6} id='adminAlertBodyCol2'>
-                 <Stack gap={3} id='adminAlertBodyStack2'>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
-    </Stack>
-        </Col>
-      </Row>
-      <Row id='adminAlertFootRow'>
-        <Col id='adminAlertFootCol'>
-            <Stack direction="horizontal" gap={3} id='adminAlertFootStack'>
-      <div className="p-2"/>
-      <div className="p-2 ms-auto">
-        <Button
-        variant='success'
-        id='verifyAlertBtn'
-        type='button'
-        // onClick={}
-        >
-            VERIFY
-        </Button>
-      </div>
-      <div className="vr" />
-      <div className="p-2">
-        <Button
-        variant='danger'
-        id='deleteItemBtn'
-        // onClick={}
-        type='button'
-        >
-            <Trash/> DELETE
-        </Button>
-      </div>
-    </Stack>
-        </Col>
-      </Row>
-      </div>
-
+      <AlertPanal
+      alert={selectedAlert}
+      mode={mode}
+      busy={busy}
+      onClose={() => setSelectedId(null)}
+      onVerify={(id) => runAction(onVerify, id)}
+      onDelete={(id) => runAction(onDelete, id)}
+      />
     </div>
   )
 }

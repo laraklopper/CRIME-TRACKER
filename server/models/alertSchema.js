@@ -145,12 +145,20 @@ alertSchema.query.live = function () {
 };
 
 // ---------- Methods ----------
-// Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is staff or the reporter
+/*Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is staff or the reporter.
+viewer is usually req.user from checkJwtToken ({ userId, username, isAdmin })*/
 alertSchema.methods.toPublicJSON = function (viewer) {
   const obj = this.toJSON();
   const reporterId = String(this.reportedBy?._id ?? this.reportedBy);
+  const viewerId = String(viewer?.userId ?? viewer?._id ?? '');
   const canSeeReporter =
-    viewer && (['moderator', 'partner', 'admin'].includes(viewer.role) || String(viewer._id) === reporterId);
+    viewer && (viewer.isAdmin === true || ['moderator', 'partner', 'admin'].includes(viewer.role) || viewerId === reporterId);
+  // Populated users only expose _id and username (no user virtuals or private details)
+  const slimUser = (user) => (user && typeof user === 'object' && user.username !== undefined
+    ? { _id: user._id, username: user.username }
+    : user);
+  obj.reportedBy = slimUser(obj.reportedBy);
+  if (obj.alertVerification) obj.alertVerification.verifiedBy = slimUser(obj.alertVerification.verifiedBy);
   if (this.isAnonymous && !canSeeReporter) delete obj.reportedBy;
   delete obj.__v;
   return obj;

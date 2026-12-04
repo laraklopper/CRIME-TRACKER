@@ -15,6 +15,30 @@ export const SEVERITIES = ['low', 'medium', 'high', 'critical']; // ordered low 
 export const MAX_MEDIA = 5;// Must match MAX_MEDIA in server/util/schemaUtil.js
 export const MAX_MEDIA_MB = 5;// Max size per photo, must match MAX_MEDIA_BYTES on the server
 export const ACCEPTED_MEDIA = 'image/jpeg,image/png,image/webp';
+export const API_URL = 'http://localhost:3001';
+export const PAGE_SIZES = [10, 20, 50];// Options for the "per page" select (server caps at 50)
+
+/*Send an authorised request to the alerts API, e.g. alertRequest('/alerts/fetchVerified?page=1&limit=10').
+Returns the parsed JSON body. Throws an Error with the server message if the request fails*/
+export const alertRequest = async (path, { method = 'GET', signal } = {}) => {
+    const token = localStorage.getItem('token');
+    if (!token) throw new Error('User is not authenticated. Please log in again.');
+    let response;
+    try {
+        response = await fetch(`${API_URL}${path}`, {
+            method,
+            mode: 'cors',
+            headers: { 'Authorization': `Bearer ${token}` },
+            signal
+        });
+    } catch (error) {
+        if (error.name === 'AbortError') throw error;
+        throw new Error('Unable to reach the server. Please try again.');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || `Request failed (${response.status}).`);
+    return data;
+}
 
 // Today's date as YYYY-MM-DD in local time (used as the default and max date)
 export const todayISO = () => {

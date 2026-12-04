@@ -1,13 +1,11 @@
 /*alertRoutes.js
 mounted at /alerts by app.js
 - GET : alerts/categories - fetch all active alert categories (used by ReportForm.js)
-- GET : alert/fetchAlerts - fetch all alerts
-- GET : alert/getAlert/:id - fetch a single alert
-- GET : alert/fetchVerified - fetch all verified alerts
-- GET : alert/fetchVerified/:id - fetch a Single vefied alert
+- GET : alerts/fetchPending?page&limit - fetch unverified alerts (admin only, used by ManageAlerts.js)
+- GET : alerts/fetchVerified?page&limit - fetch verified alerts (used by Alerts.js)
 - POST : alerts/report - add a new alert/report an alert
-- PATCH : alert/verify - admin verification to verify and alert
-- DELETE : alert/delete:id - delete an alert
+- PATCH : alerts/verify/:id - admin verification to verify an alert
+- DELETE : alerts/delete/:id - delete an alert (admin only)
 */
 const express = require('express');
 const path = require('path');
@@ -55,6 +53,62 @@ const uploadMedia = (req, res, next) => {
 // Helper to read a trimmed string from the request body (blocks objects such as { $gt: '' })
 const readString = (value) => (typeof value === 'string' ? value.trim() : '');
 
+const MAX_PAGE_SIZE = 50;// Must match the largest PAGE_SIZES option in client/src/components/AlertVerification.js
+const DEFAULT_PAGE_SIZE = 10;
+
+// Helper to read ?page and ?limit from the query string (page >= 1, 1 <= limit <= MAX_PAGE_SIZE)
+const readPaging = (query) => {
+    const page = Math.max(1, parseInt(query.page, 10) || 1);
+    const limit = Math.min(MAX_PAGE_SIZE, Math.max(1, parseInt(query.limit, 10) || DEFAULT_PAGE_SIZE));
+    return { page, limit };
+};
+
+/*Helper to fetch one page of alerts with the given filter.
+Returns { alerts, page, totalPages, total } with each alert passed through toPublicJSON(viewer)*/
+const fetchAlertPage = async (filter, { page, limit }, viewer) => {
+    const total = await Alert.countDocuments(filter);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const currentPage = Math.min(page, totalPages);// Stay on the last page if the requested page no longer exists
+    const alerts = await Alert.find(filter)
+        .sort({ createdAt: -1 })// Newest first
+        .skip((currentPage - 1) * limit)
+        .limit(limit)
+        .populate('category', 'name slug icon')
+        .populate('reportedBy', 'username')
+        .populate('alertVerification.verifiedBy', 'username');
+    return {
+        alerts: alerts.map((alert) => alert.toPublicJSON(viewer)),
+        page: currentPage,
+        totalPages,
+        total,
+    };
+};
+
+/*Middleware to only allow admin users. Runs after checkJwtToken.
+The admin flag is checked in the database so a removed admin (old token) is blocked*/
+const requireAdmin = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user?.userId).select('admin ban');
+        if (!user || user.admin !== true || user.isCurrentlyBanned) {
+            console.warn(`[WARN: alertRoutes.js, requireAdmin] Non-admin access blocked for user ${req.user?.userId}`);
+            return res.status(403).json({ success: false, message: 'Admin access required.' });
+        }
+        req.user.isAdmin = true;
+        next();
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, requireAdmin]', error.message);
+        return res.status(500).json({ success: false, message: 'Error checking admin access.' });
+    }
+};
+
+// Middleware to return 400 if :id is not a valid ObjectId
+const checkAlertId = (req, res, next) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({ success: false, message: 'Invalid alert id.' });
+    }
+    next();
+};
+
 /*──────────────────────────── GET ROUTES ─────────────────────────────────────
    GET: READ — Used to fetch information from the database
 ────────────────────────────────────────────────────────────────────────────────*/
@@ -74,6 +128,32 @@ router.get('/categories', checkJwtToken, async (req, res) => {
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, GET /categories]', error.message);
         return res.status(500).json({ success: false, message: 'Error fetching categories.' });
+    }
+})
+
+/* GET /alerts/fetchPending?page=1&limit=10  (admin only)
+Returns the unverified (pending) alerts for ManageAlerts.js.
+Admins can see the reporter even on anonymous alerts*/
+router.get('/fetchPending', checkJwtToken, requireAdmin, async (req, res) => {
+    try {
+        const result = await fetchAlertPage({ 'alertVerification.status': 'pending' }, readPaging(req.query), req.user);
+        return res.status(200).json({ success: true, ...result });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, GET /fetchPending]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching unverified alerts.' });
+    }
+})
+
+/* GET /alerts/fetchVerified?page=1&limit=10
+Returns the verified alerts for Alerts.js.
+Anonymous alerts have reportedBy removed by toPublicJSON (unless the viewer is admin or the reporter)*/
+router.get('/fetchVerified', checkJwtToken, async (req, res) => {
+    try {
+        const result = await fetchAlertPage({ 'alertVerification.status': 'verified' }, readPaging(req.query), req.user);
+        return res.status(200).json({ success: true, ...result });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, GET /fetchVerified]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching verified alerts.' });
     }
 })
 
@@ -184,6 +264,61 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         }
         console.error('[ERROR: alertRoutes.js, POST /report]', error.message);
         return res.status(500).json({ success: false, message: 'Error adding alert.' });
+    }
+})
+
+/*──────────────────────────── PATCH ROUTES ───────────────────────────────────
+   PATCH: UPDATE — Used to partially update information in the database
+────────────────────────────────────────────────────────────────────────────────*/
+/* PATCH /alerts/verify/:id  (admin only)
+Marks a pending alert as verified and records which admin verified it and when*/
+router.patch('/verify/:id', generalRateLimiter, checkJwtToken, requireAdmin, checkAlertId, async (req, res) => {
+    try {
+        const alert = await Alert.findOneAndUpdate(
+            { _id: req.params.id, 'alertVerification.status': 'pending' },// Only pending alerts can be verified
+            {
+                $set: {
+                    'alertVerification.status': 'verified',
+                    'alertVerification.verifiedBy': req.user.userId,
+                    'alertVerification.date': new Date(),
+                },
+            },
+            { new: true }
+        );
+        if (!alert) {
+            const exists = await Alert.exists({ _id: req.params.id });
+            return exists
+                ? res.status(409).json({ success: false, message: 'This alert has already been verified.' })
+                : res.status(404).json({ success: false, message: 'Alert not found.' });
+        }
+        console.log(`[SUCCESS: alertRoutes.js, PATCH /verify] Alert ${alert._id} verified by ${req.user.username}`);
+        return res.status(200).json({ success: true, message: 'Alert verified.', alert: alert.toPublicJSON(req.user) });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, PATCH /verify]', error.message);
+        return res.status(500).json({ success: false, message: 'Error verifying alert.' });
+    }
+})
+
+/*──────────────────────────── DELETE ROUTES ──────────────────────────────────
+   DELETE: DELETE — Deletes a specific resource
+────────────────────────────────────────────────────────────────────────────────*/
+/* DELETE /alerts/delete/:id  (admin only)
+Deletes the alert and removes its photos from uploads/alerts*/
+router.delete('/delete/:id', generalRateLimiter, checkJwtToken, requireAdmin, checkAlertId, async (req, res) => {
+    try {
+        const alert = await Alert.findByIdAndDelete(req.params.id);
+        if (!alert) {
+            return res.status(404).json({ success: false, message: 'Alert not found.' });
+        }
+        // Remove the photo files (path.basename stops a stored url from pointing outside UPLOAD_DIR)
+        await Promise.all((alert.media || []).map((m) =>
+            fs.unlink(path.join(UPLOAD_DIR, path.basename(m.url))).catch(() => {})
+        ));
+        console.log(`[SUCCESS: alertRoutes.js, DELETE /delete] Alert ${alert._id} deleted by ${req.user.username}`);
+        return res.status(200).json({ success: true, message: 'Alert deleted.' });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, DELETE /delete]', error.message);
+        return res.status(500).json({ success: false, message: 'Error deleting alert.' });
     }
 })
 

@@ -156,7 +156,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/alerts' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Alerts currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
+                  <Alerts currentUser={currentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/report' element={
@@ -171,7 +171,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/manageAlerts' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <ManageAlerts currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
+                  <ManageAlerts currentUser={currentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={

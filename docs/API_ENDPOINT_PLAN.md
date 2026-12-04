@@ -74,14 +74,15 @@ The router is mounted at **`/users`** by [`app.js`](../server/app.js).
 
 ### 2.3. ALERT ROUTES
 
-The router is mounted at **`/alert`** by [`app.js`](../server/app.js). 
+The router is mounted at **`/alerts`** by [`app.js`](../server/app.js). 
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
 |--------|----------|------|---|
-| `GET` | `alert/fetchAlerts` | Fetch all alerts| JWT |
-| `GET` | `alert/getAlert/:id` | Fetch a single alert|JWT |
-| `GET` | `alert/fetchVerified` | Fetch all verified alerts |JWT |
-| `GET` | `alert/fetchVerified/:id` | Fetch a Single vefied alert | JWT |
-| `POST` | `alert/report` | Add a new alert/report an alert |JWT |
-| `PATCH` | `alert/verify` | Admin verification to verify and alert |JWT |
-| `DELETE` | `alert/delete:id` | Delete an alert |JWT |
+| `GET` | `/alerts/categories` | Fetch active alert categories | JWT |
+| `GET` | `/alerts/fetchPending?page&limit` | Fetch unverified (pending) alerts, paginated (limit max 50). Used by `ManageAlerts.js` | JWT + admin |
+| `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
+| `POST` | `/alerts/report` | Add a new alert/report an alert |JWT |
+| `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
+| `DELETE` | `/alerts/delete/:id` | Delete an alert and its photos |JWT + admin |
+
+List responses: `{ success, alerts, page, totalPages, total }`.
