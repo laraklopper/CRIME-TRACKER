@@ -126,7 +126,7 @@ export default function App() {//export default App.js function component
   },[navigate])
   return (
     <>
-      <Container id='appContainer' role='main'>
+      <Container id='appContainer' role='main' fluid>
       <Row id='globalErrorRow'>
         <Col id='errorCol1'/>
         <Col xs={5} id='errorCol2'>
