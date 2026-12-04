@@ -48,11 +48,7 @@ tbody, td, tfoot, th, thead, tr{
     border: solid;
     text-align: center;
 }
-#adminAlertPanal{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
+
 #paginationBlock2{
     display: flex;
     align-items: center;

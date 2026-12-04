@@ -1,7 +1,111 @@
-#alertsSec1{
+/* Alert.css
+Alert.js
+ManageAlert.js
+*/
+/* SECTION 1 */
+#alertsSec1,
+#manageAlertSec1{
     display: flex;
     flex-direction: column;
     padding: 0px;
     width: 100%;
     margin: 0px;
+    background-color: #A7BCD1;
+}
+/* --------------
+LAYOUT
+-----------*/
+#alertVerificationDiv{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+   
+    padding: 5px;
+}
+/* LIST */
+#alertsList{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 5px;
+     background-color: #aba2a2;
+    gap: 10px;
+    width: 100%;
+}
+/* PANAL */
+#alertPanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    background-color: #9E9E9E;;
+}
+/* BOOTSTRAP */
+/* GRID */
+#alertHeadRow,
+#alertBodyRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertHeadCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertBodyCol1,
+#alertBodyCol2{
+    margin: 0px;
+    padding: 0px;
+}
+/* STACK */
+#alertHeadStack{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    border-bottom: solid #404040 2px;
+}
+#alertBodyStack1,
+#alertBodyStack2{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    
+}
+#adminAlertFootStack,
+#alertFootStack{
+    display: flex;
+    align-items: center;
+     margin: 0px;
+    padding: 0px;
+    border-top: solid #404040 2px;
+}
+/* TEXT */
+.alertHeadSpan{
+    display: flex;
+    align-items: baseline;
+}
+/* BUTTONS */
+#deleteAlertBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    gap: 5px;
+    border: solid 2px #323A42;
+    letter-spacing: 2px;
+}
+#deleteAlertBtn:hover{
+     color: #E8F0F6;
+    background-color: #323A42;
 }

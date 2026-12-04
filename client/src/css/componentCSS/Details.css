@@ -5,47 +5,7 @@
     font-family: "Fira Sans", sans-serif;
     font-weight: 700;
 }
-#alertHeadRow,
-#alertBodyRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertHeadCol{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertBodyCol1,
-#alertBodyCol2{
-    margin: 0px;
-    padding: 0px;
-}
-#alertHeadStack{
-    display: flex;
-    align-items: center;
-    margin: 0px;
-    padding: 0px;
-    border-bottom: solid #404040 2px;
-}
-#alertBodyStack1,
-#alertBodyStack2{
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    
-}
-#alertFootStack{
-    display: flex;
-    align-items: center;
-     margin: 0px;
-    padding: 0px;
-    border-top: solid #404040 2px;
-}
-.alertHeadSpan{
-    display: flex;
-    align-items: baseline;
-}
+
 .detailSpan{
     display: flex;
     align-items: baseline;
@@ -80,8 +40,7 @@
     justify-content: center;
 }
 #closePanalBtn,
-#verifyAlertBtn,
-#deleteItemBtn{
+#verifyAlertBtn{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -96,8 +55,7 @@
     letter-spacing: 2px;
 }
 #closePanalBtn:hover,
-#verifyAlertBtn:hover,
-#deleteItemBtn:hover{
+#verifyAlertBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
 }

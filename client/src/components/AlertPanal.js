@@ -32,9 +32,12 @@ export default function AlertPanal({
             <Col id='adminAlertHeadCol'>
             <Stack direction="horizontal" gap={3} id='alertHeadStack'>
                 <div className="p-2">
-                    <span className='adminAlertHeadSpan'>
+                    <span className='alertHeadSpan'>
                         <h5>REPORTED BY:</h5>
                         <h5>{reporter}</h5>
+                        {/* IF THE REPORT IS ANONYMOUS AND THE VERIFIED
+                        REPORT IS VIEWED BY A NON ADMIN USER SHOW ANONYMOUS*/}
+                        {/* <h5><i>ANONYMOUS</i></h5> */}
                     </span>
                 </div>
                 <div className="p-2 ms-auto">
@@ -117,6 +120,18 @@ export default function AlertPanal({
             <p className='detailValue'>{alert.address || '-'}</p>
         </span>
       </div>
+      {/* only display if the alert is verified */}
+      <div className="p-2">
+        <span className='detailSpan'>
+            <label className='detailLabel'>CONFIRM:</label>
+            <input
+                type='checkbox'
+                // name=''
+                // value={}
+                // ARIA ATTRIBUTES
+            />
+        </span>
+      </div>
       {alert.media?.length > 0 && (
       <div className="p-2">
         <p className='detailLabel'>PHOTOS:</p>
@@ -134,6 +149,27 @@ export default function AlertPanal({
       </div>
       )}
     </Stack>
+        </Col>
+      </Row>
+      <Row id='alertFootRow'>
+        <Col id='alertFootCol'>
+            <Stack direction="horizontal" gap={3} id='alertFootStack'>
+                <div className="p-2"></div>
+                <div className="p-2 ms-auto">Second item</div>
+                {/* display if verified and user is admin */}
+                {isAdmin && (
+                    <div className="p-2">
+                        <Button
+                        variant='danger'
+                        id='deleteAlertBtn'
+                        >
+                        <Trash/> DELETE
+                        </Button>
+                    </div>
+                )}
+                
+            </Stack>
+
         </Col>
       </Row>
       {/* VERIFY / DELETE are only shown to admins on ManageAlerts.js */}
@@ -159,7 +195,7 @@ export default function AlertPanal({
       <div className="p-2">
         <Button
         variant='danger'
-        id='deleteItemBtn'
+        id='deleteAlertBtn'
         type='button'
         disabled={busy}
         onClick={() => onDelete?.(alert._id)}

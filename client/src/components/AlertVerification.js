@@ -58,7 +58,7 @@ export default function AlertVerification({
             <table id='alertVerifyTable'>
                 <thead>
                     <tr>
-                        <th className='mainTableHead' colSpan={colCount} style={{textAlign: 'center'}}>{title}</th>
+                        <th className='mainTableHead' colSpan={colCount}>{title}</th>
                     </tr>
                     <tr>
                         <th>#</th>
