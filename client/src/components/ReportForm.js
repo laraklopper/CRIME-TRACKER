@@ -4,7 +4,7 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, Cctv, LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
-import { SEVERITIES, MAX_MEDIA, MAX_MEDIA_MB, ACCEPTED_MEDIA, todayISO } from '../util/alertUtil';
+import { SEVERITIES, MAX_MEDIA, MAX_MEDIA_MB, ACCEPTED_MEDIA, MAX_CATEGORY_NAME, todayISO, isOtherCategory } from '../util/alertUtil';
 
 // Red asterisk shown next to required inputs
 const RequiredMark = () => (
@@ -26,6 +26,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
         const [locating, setLocating] = useState(false)// true while the browser looks up the location
         const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
         const mediaInputRef = useRef(null)
+        const showOtherCategory = isOtherCategory(categories, alertData.category)// true when 'Other' is selected
 
         // The file input can't be controlled, so clear it when the form's media list is emptied
         useEffect(() => {
@@ -51,13 +52,15 @@ export default function ReportForm(//Export default ReportForm.js function compo
             }))
         }
 
-        // Function to handle category changes. Fills in the category's default severity if none is selected yet
+        /*Function to handle category changes. Fills in the category's default severity if none is selected yet
+        and clears IF OTHER when a category other than 'Other' is picked*/
         const handleCategoryChange = (event) => {
             const categoryId = event.target.value
             const selected = categories.find((c) => c._id === categoryId)
             setAlertData((prev) => ({
                 ...prev,
                 category: categoryId,
+                otherCategory: isOtherCategory(categories, categoryId) ? prev.otherCategory : '',
                 severity: prev.severity || selected?.defaultSeverity || ''
             }))
         }
@@ -189,8 +192,10 @@ export default function ReportForm(//Export default ReportForm.js function compo
           </select>
         <RequiredMark/>
         </div>
-        {/* Conditional rendering: display  id='otherCategoryDiv' if 
-        the user selects other and add the item to categories */}
+        {/* Conditional rendering: only display id='otherCategoryDiv' when the user selects 'Other'.
+        The server adds the typed name to the categories (POST /alerts/report, otherCategory)
+        value={alertData.otherCategory} */}
+        {showOtherCategory && (
         <div id='otherCategoryDiv'>
         {/* IF OTHER:  */}
             <label className='reportLabel' htmlFor='ifOtherInput'>IF OTHER:</label>
@@ -198,12 +203,19 @@ export default function ReportForm(//Export default ReportForm.js function compo
             <input
                 className='input'
                 id='ifOtherInput'
-                placeholder='specify if other'
-                // name=''
-                // value={}
+                required
+                placeholder='SPECIFY IF OTHER'
+                name='otherCategory'
+                maxLength={MAX_CATEGORY_NAME}
+                value={alertData.otherCategory}
+                onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                aria-required='true'
             />
+            <RequiredMark/>
             </div>
         </div>
+        )}
       </div>
                  </Stack>
              {/* STACK 2 */}

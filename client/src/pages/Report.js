@@ -6,7 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
-import { newAlertBody, validateAlertData, buildAlertFormData } from '../util/alertUtil';
+import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory } from '../util/alertUtil';
 
 export default function Report(
   {
@@ -59,12 +59,13 @@ export default function Report(
   }, [])
 
   /*Send the report to POST /alerts/report as multipart/form-data (so photos can be included).
-  The server takes reportedBy from the JWT. Returns true if the alert was added*/
+  The server takes reportedBy from the JWT. If 'Other' is selected, otherCategory is sent and
+  the server adds it to the categories. Returns true if the alert was added*/
   const addAlert = useCallback(async () => {
     setError?.(null)// Clear old errors
 
     // Conditional rendering to stop if any field is invalid
-    const validationError = validateAlertData(alertData)
+    const validationError = validateAlertData(alertData, { isOther: isOtherCategory(categories, alertData.category) })
     if (validationError) {
       setError?.(validationError)
       alert(validationError)
@@ -115,7 +116,7 @@ export default function Report(
     } finally {
       setLoadingAlert(false)// Always re-enable the form, whatever the outcome
     }
-  },[alertData, setError, resetAlertForm])
+  },[alertData, categories, setError, resetAlertForm])
 
   return (
     <div id='pageContainer'>

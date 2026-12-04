@@ -2,6 +2,7 @@ export const ALERT_BODY = {
     title: '',
     description: '',
     category: '',// Category _id (from GET /alerts/categories)
+    otherCategory: '',// Name typed in IF OTHER (only sent when the 'Other' category is selected)
     severity: '',
     location: '',// Optional readable location (street, suburb, landmark)
     latitude: '',
@@ -17,6 +18,12 @@ export const MAX_MEDIA_MB = 5;// Max size per photo, must match MAX_MEDIA_BYTES 
 export const ACCEPTED_MEDIA = 'image/jpeg,image/png,image/webp';
 export const API_URL = 'http://localhost:3001';
 export const PAGE_SIZES = [10, 20, 50];// Options for the "per page" select (server caps at 50)
+export const OTHER_CATEGORY_SLUG = 'other';// Slug of the 'Other' category (server/seedData/categories.js)
+export const MAX_CATEGORY_NAME = 60;// Must match name maxlength in server/models/categorySchema.js
+
+// True if the category with this _id is the 'Other' category
+export const isOtherCategory = (categories, categoryId) =>
+    categories.find((c) => c._id === categoryId)?.slug === OTHER_CATEGORY_SLUG;
 
 /*Send an authorised request to the alerts API, e.g. alertRequest('/alerts/fetchVerified?page=1&limit=10').
 Returns the parsed JSON body. Throws an Error with the server message if the request fails*/
@@ -50,13 +57,16 @@ export const todayISO = () => {
 // Fresh form data with today's date filled in
 export const newAlertBody = () => ({ ...ALERT_BODY, media: [], date: todayISO() });
 
-// Returns an error message if the alert form data is invalid, otherwise null
-export const validateAlertData = (data) => {
+/*Returns an error message if the alert form data is invalid, otherwise null.
+isOther: true when the selected category is 'Other' (IF OTHER is then required)*/
+export const validateAlertData = (data, { isOther = false } = {}) => {
     if (!data.title.trim()) return 'Title is required.';
     if (data.title.trim().length > 120) return 'Title cannot exceed 120 characters.';
     if (!data.description.trim()) return 'Description is required.';
     if (data.description.trim().length > 2000) return 'Description cannot exceed 2000 characters.';
     if (!data.category) return 'Please select a category.';
+    if (isOther && !data.otherCategory.trim()) return 'Please specify the category in IF OTHER.';
+    if (isOther && data.otherCategory.trim().length > MAX_CATEGORY_NAME) return `IF OTHER cannot exceed ${MAX_CATEGORY_NAME} characters.`;
     if (!SEVERITIES.includes(data.severity)) return 'Please select a severity.';
     const lat = Number(data.latitude);
     const lng = Number(data.longitude);
@@ -77,6 +87,7 @@ export const buildAlertFormData = (data) => {
     formData.append('title', data.title.trim());
     formData.append('description', data.description.trim());
     formData.append('category', data.category);
+    if (data.otherCategory.trim()) formData.append('otherCategory', data.otherCategory.trim());// Cleared by ReportForm.js unless 'Other' is selected
     formData.append('severity', data.severity);
     formData.append('address', data.location.trim());
     formData.append('latitude', String(data.latitude));

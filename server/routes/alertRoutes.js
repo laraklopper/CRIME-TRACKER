@@ -53,6 +53,9 @@ const uploadMedia = (req, res, next) => {
 // Helper to read a trimmed string from the request body (blocks objects such as { $gt: '' })
 const readString = (value) => (typeof value === 'string' ? value.trim() : '');
 
+const OTHER_CATEGORY_SLUG = 'other';// Slug of the 'Other' category in seedData/categories.js
+const MAX_CATEGORY_NAME = 60;// Must match name maxlength in models/categorySchema.js
+
 const MAX_PAGE_SIZE = 50;// Must match the largest PAGE_SIZES option in client/src/components/AlertVerification.js
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -161,9 +164,11 @@ router.get('/fetchVerified', checkJwtToken, async (req, res) => {
    POST: CREATE — Used to add new information to the database
 ────────────────────────────────────────────────────────────────────────────────*/
 /* POST /alerts/report  (multipart/form-data)
-Fields: title, description, category (Category _id), severity, latitude, longitude,
-        address (optional), date (YYYY-MM-DD), anonymous ('true'/'false'), media (0-5 image files)
+Fields: title, description, category (Category _id), otherCategory (required when category is 'Other'), severity,
+        latitude, longitude, address (optional), date (YYYY-MM-DD), anonymous ('true'/'false'), media (0-5 image files)
 - checkJwtToken: user must be logged in. reportedBy is taken from the JWT, never from the body.
+- otherCategory: matched to an existing category by slug, or added as a new inactive category
+  (hidden from the CATEGORY select until an admin sets isActive) and linked to the alert.
 - New alerts are saved with alertVerification.status 'pending' until an admin verifies them.*/
 router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (req, res) => {
     const savedFiles = [];// Paths written to disk, removed again if the save fails
@@ -172,6 +177,7 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         const title = readString(body.title);
         const description = readString(body.description);
         const category = readString(body.category);
+        const otherCategory = readString(body.otherCategory).replace(/\s+/g, ' ');// Collapse repeated spaces
         const severity = readString(body.severity);
         const address = readString(body.address);
         const latitude = Number(body.latitude);
@@ -196,9 +202,19 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         }
 
         // Check that the category exists and is active
-        const categoryExists = await Category.exists({ _id: category, isActive: true });
-        if (!categoryExists) {
+        const selectedCategory = await Category.findOne({ _id: category, isActive: true }).select('slug');
+        if (!selectedCategory) {
             return res.status(400).json({ success: false, message: 'Please select a valid category.' });
+        }
+
+        // 'Other' needs the IF OTHER name (same limits as name in categorySchema.js)
+        const isOther = selectedCategory.slug === OTHER_CATEGORY_SLUG;
+        const otherSlug = isOther ? Category.toSlug(otherCategory) : '';
+        if (isOther && !otherSlug) {
+            return res.status(400).json({ success: false, message: 'Please specify the category in IF OTHER.' });
+        }
+        if (isOther && otherCategory.length > MAX_CATEGORY_NAME) {
+            return res.status(400).json({ success: false, message: `IF OTHER cannot exceed ${MAX_CATEGORY_NAME} characters.` });
         }
 
         // Check that the reporting user still exists and is not banned
@@ -221,10 +237,23 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
                 .toBuffer(),
         })));
 
+        /*Add the IF OTHER name to the categories, or reuse the category with the same slug
+        (e.g. 'assault' links to the existing 'Assault'). New categories start inactive so
+        free text from reports does not appear in everyone's select before an admin reviews it*/
+        let alertCategory = selectedCategory._id;
+        if (isOther) {
+            const customCategory = await Category.findOneAndUpdate(
+                { slug: otherSlug },
+                { $setOnInsert: { name: otherCategory, slug: otherSlug, defaultSeverity: severity, isActive: false, sortOrder: 98 } },
+                { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
+            ).select('_id');
+            alertCategory = customCategory._id;
+        }
+
         const alert = new Alert({
             title,
             description,
-            category,
+            category: alertCategory,
             severity,
             location: { type: 'Point', coordinates: [longitude, latitude] },// GeoJSON is [lng, lat]
             address: address || undefined,

@@ -43,5 +43,7 @@ const categorySchema = new mongoose.Schema({
 categorySchema.pre('validate', function () {
   if (!this.slug && this.name) this.slug = toSlug(this.name);
 });
+
+categorySchema.statics.toSlug = toSlug; // Category.toSlug('Armed robbery') → 'armed-robbery' (used by alertRoutes.js)
  
 module.exports = mongoose.model('Category', categorySchema);
