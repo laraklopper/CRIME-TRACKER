@@ -100,9 +100,7 @@ export default function AlertVerification() {
       <Row id='adminAlertFootRow'>
         <Col id='adminAlertFootCol'>
             <Stack direction="horizontal" gap={3} id='adminAlertFootStack'>
-      <div className="p-2">
-
-      </div>
+      <div className="p-2"/>
       <div className="p-2 ms-auto">
         <Button
         variant='success'
