@@ -129,6 +129,153 @@ Embed code in the <head> of the `[/client/public/index.html](../client/public/in
 ```
 ### 3.1. Fira Sans: CSS classes
 
+```css
+.fira-sans-thin {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.fira-sans-extralight {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.fira-sans-light {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.fira-sans-regular {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.fira-sans-medium {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.fira-sans-semibold {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.fira-sans-bold {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.fira-sans-extrabold {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.fira-sans-black {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.fira-sans-thin-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 100;
+  font-style: italic;
+}
+
+.fira-sans-extralight-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 200;
+  font-style: italic;
+}
+
+.fira-sans-light-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.fira-sans-regular-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.fira-sans-medium-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.fira-sans-semibold-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.fira-sans-bold-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.fira-sans-extrabold-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.fira-sans-black-italic {
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+
+```
+### 3.2. Fira Mono: CSS classes
+
+```css
+.fira-mono-regular {
+  font-family: "Fira Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.fira-mono-medium {
+  font-family: "Fira Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.fira-mono-bold {
+  font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  font-style: normal;
+}
+
+```
+
+### 3.3. Roboto Condensed: CSS class for a variable style
+
+```css
+/*
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+*/
+.roboto-condensed-<uniquifier> {
+  font-family: "Roboto Condensed", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+```
 ### 3.2. EB Garamond: CSS class for a variable style
 
 ```css
@@ -143,12 +290,41 @@ Embed code in the <head> of the `[/client/public/index.html](../client/public/in
 ```
 ## 4. LUCIDE-REACT
 
+Lucide provides a React component library for using icons in your applications. Each icon is available as a standalone component that renders an optimized inline SVG.
 
+### 4.1. Installation
+
+```bash
+npm install lucide-react
+```
+## 4.2. Usage
+
+```js
+//IMPORT REQUIRED MODULES AND PACKAGES
+import React, { useCallback, useState } from 'react'
+// IMPORT ICONS FROM LUCIDE-REACT
+import { UserKey } from 'lucide-react'
+return{
+    <div>
+    <UserKey aria-hidden='true' focusable='false'/>
+    </div>
+}
+
+```
+### 4.3. Accesibility
+Icons are used purely for decoration or visual reinforcement. Exposing decorative icons to assistive technologies can create unnecessary noise for screen reader users.
+All lucide-react icons include the following Aria Attributes:
+
+|ATTRIBUTE| PURPOSE|
+|---|----|
+| aria-hidden='true' ||
+| focusable='false' ||
 
 ## 5. REFERENCES
 
 - https://react-bootstrap.netlify.app/
 - https://fonts.google.com/
 - https://lucide.dev/guide/react/
-- https://color.adobe.com/create/color-wheel
-- https://www.w3schools.com/colors/colors_groups.asp
+- https://lucide.dev/guide/react/advanced/accessibility
+<!-- - https://color.adobe.com/create/color-wheel
+- https://www.w3schools.com/colors/colors_groups.asp -->
