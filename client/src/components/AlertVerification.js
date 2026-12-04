@@ -51,7 +51,7 @@ export default function AlertVerification({
     }
 
   return (
-    <div id='adminAlertsList'>
+    <div id='alertsList'>
       <div className='alertsTableWrapper'>
          <Row id='verificationRow'>
         <Col id='verificationCol'>
@@ -105,8 +105,11 @@ export default function AlertVerification({
                             <div id='pagination'>
                                 <Stack gap={3} id='paginationStack'>
       <div className="p-2" id='paginationBlock1'>
-        <form onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor='pageSiz'>PER PAGE</label>
+        <form id='alertPageSizeForm' onSubmit={(e) => e.preventDefault()}>
+        <div id='pagFormInput'>
+
+        
+            <label className='pagLabel' htmlFor='pageSiz'>PAGES</label>
             <select
             className='select'
             id='pageSiz'
@@ -117,6 +120,7 @@ export default function AlertVerification({
                     <option key={size} value={size}>{size}</option>
                 ))}
             </select>
+        </div>
         </form>
       </div>
       <div className="p-2" id='paginationBlock2'>

@@ -5,46 +5,79 @@
     font-family: "Fira Sans", sans-serif;
     font-weight: 700;
 }
-#adminAlertHeadRow,
-#adminAlertBodyRow{
+#alertHeadRow,
+#alertBodyRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
 }
-#adminAlertHeadCol{
+#alertHeadCol{
     width: 100%;
     margin: 0px;
     padding: 0px;
 }
-#adminAlertBodyCol1,
-#adminAlertBodyCol2{
+#alertBodyCol1,
+#alertBodyCol2{
     margin: 0px;
     padding: 0px;
 }
-#adminAlertHeadStack{
+#alertHeadStack{
     display: flex;
     align-items: center;
     margin: 0px;
     padding: 0px;
     border-bottom: solid #404040 2px;
 }
-#adminAlertBodyStack1,
-#adminAlertBodyStack2{
+#alertBodyStack1,
+#alertBodyStack2{
     margin: 0px;
     padding: 0px;
     display: flex;
     
 }
-#adminAlertFootStack{
+#alertFootStack{
     display: flex;
     align-items: center;
      margin: 0px;
     padding: 0px;
     border-top: solid #404040 2px;
 }
-.adminAlertHeadSpan{
+.alertHeadSpan{
     display: flex;
     align-items: baseline;
+}
+.detailSpan{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+}
+#alertPageSizeForm{
+    display: flex;
+    width: 60%;
+    justify-content: center;
+}
+#pagination{
+    display: flex;
+    justify-content: center;
+    
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#paginationStack{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 10px 0px 5px 0px;
+}
+.tfoot{
+    width: 100%;
+}
+#pagFormInput{
+    display: flex;
+    justify-content: center;
 }
 #closePanalBtn,
 #verifyAlertBtn,

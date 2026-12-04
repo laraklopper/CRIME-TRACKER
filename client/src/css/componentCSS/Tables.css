@@ -40,8 +40,32 @@
     border: solid #000;
 
 }
+thead, tr, th{
+    border: solid;
+    text-align: center;
+}
+tbody, td, tfoot, th, thead, tr{
+    border: solid;
+    text-align: center;
+}
 #adminAlertPanal{
     width: 100%;
     margin: 0px;
     padding: 0px;
+}
+#paginationBlock2{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0px;
+    padding: 0pz;
+}
+.pagLabel,
+#pagSizeText{
+    font-family: "Fira Mono", monospace;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 2px;
+    text-decoration: underline;
 }

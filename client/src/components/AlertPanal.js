@@ -27,10 +27,10 @@ export default function AlertPanal({
     const [longitude, latitude] = alert.location?.coordinates || []
 
   return (
-      <div id='adminAlertPanal'>
+      <div id='alertPanal'>
         <Row id='adminAlertHeadRow'>
             <Col id='adminAlertHeadCol'>
-            <Stack direction="horizontal" gap={3} id='adminAlertHeadStack'>
+            <Stack direction="horizontal" gap={3} id='alertHeadStack'>
                 <div className="p-2">
                     <span className='adminAlertHeadSpan'>
                         <h5>REPORTED BY:</h5>
@@ -38,7 +38,7 @@ export default function AlertPanal({
                     </span>
                 </div>
                 <div className="p-2 ms-auto">
-                    <span className='adminAlertHeadSpan'>
+                    <span className='alertHeadSpan'>
                         <h5>DATE:</h5>
                         <h5>{dateDisplay(alert.createdAt)}</h5>
                     </span>
