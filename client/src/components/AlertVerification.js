@@ -97,9 +97,9 @@ export default function AlertVerification() {
     </Stack>
         </Col>
       </Row>
-      <Row>
-        <Col>
-            <Stack direction="horizontal" gap={3}>
+      <Row id='adminAlertFootRow'>
+        <Col id='adminAlertFootCol'>
+            <Stack direction="horizontal" gap={3} id='adminAlertFootStack'>
       <div className="p-2">First item</div>
       <div className="p-2 ms-auto">Second item</div>
       <div className="vr" />

@@ -28,7 +28,24 @@
     display: flex;
     
 }
+#adminAlertFootStack{
+    display: flex;
+    align-items: center;
+     margin: 0px;
+    padding: 0px;
+    border-top: solid #404040 2px;
+}
 .adminAlertHeadSpan{
     display: flex;
     align-items: baseline;
+}
+#closePanalBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+    width: 130px;
+    height: 40px;
 }
