@@ -1,9 +1,9 @@
 import React from 'react'
 import '../css/pagesCSS/Admin.css'
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
+
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import UsersList from '../components/UsersList'
 
 export default function Users(
    {
@@ -17,11 +17,8 @@ export default function Users(
       <Header heading={'MANAGE USERS'} currentUser={currentUser} loggedIn={loggedIn}/>
       <section id='usersSection1'>
         <div id='usersDiv'>
-          <Row id='userListRow'>
-            <Col id='userListCol'>
-
-            </Col>
-          </Row>
+          <UsersList/>
+        
         </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

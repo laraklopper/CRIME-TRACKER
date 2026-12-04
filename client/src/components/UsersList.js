@@ -1,0 +1,57 @@
+import React from 'react'
+import '../css/componentCSS/Tables.css'
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
+export default function UsersList() {
+  return (
+    <div id='usersList'>
+          <Row id='userListRow'>
+                    <Col id='userListCol'>
+                        <div id='usersTableWrapper'>
+                            <table id='usersTable'>
+                                <thead>
+                                    <tr>
+                                        <th colSpan={8}>ACTIVE USERS</th>
+                                    </tr>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>USERNAME</th>
+                                        <th>EMAIL</th>
+                                        <th>IS ADMIN</th>
+                                        <th>REPUTATION</th>
+                                        <th>VERIFIED ALERTS</th>
+                                        <th>BANNED</th>
+                                        <th>{/*view user button  */}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>index</td>
+                                        <td>username</td>
+                                        <td>email</td>
+                                        <td>yes/no</td>
+                                        <td>reputation number</td>
+                                        <td>verified reports</td>
+                                        <td>yes/no</td>
+                                        <td><div className='btnDiv'>
+                                        <Button
+                                        variant='light'
+                                        id='viewBtn'
+                                        type='button'
+                                        // onClick={}
+                                        // ARIA ATTRIBUTES
+                                         >VIEW</Button>
+                                        </div></td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+        
+                    </Col>
+                  </Row>
+    </div>
+  )
+}
