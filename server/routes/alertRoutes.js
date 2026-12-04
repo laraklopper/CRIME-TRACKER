@@ -1,6 +1,8 @@
 /*alertRoutes.js
 mounted at /alerts by app.js
 - GET : alerts/categories - fetch all active alert categories (used by ReportForm.js)
+- GET : alerts/categories/all - fetch every category, active and inactive (admin only, used by CategoryManager.js)
+- PATCH : alerts/categories/:id/active - activate/deactivate a category (admin only)
 - GET : alerts/fetchPending?page&limit - fetch unverified alerts (admin only, used by ManageAlerts.js)
 - GET : alerts/fetchVerified?page&limit - fetch verified alerts (used by Alerts.js)
 - POST : alerts/report - add a new alert/report an alert
@@ -130,6 +132,29 @@ router.get('/categories', checkJwtToken, async (req, res) => {
         return res.status(200).json({ success: true, categories });
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, GET /categories]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching categories.' });
+    }
+})
+
+/* GET /alerts/categories/all  (admin only)
+Returns every category (inactive first so new 'Other' suggestions are easy to find)
+with alertCount = number of alerts linked to it*/
+router.get('/categories/all', checkJwtToken, requireAdmin, async (req, res) => {
+    try {
+        const [categories, counts] = await Promise.all([
+            Category.find()
+                .select('name slug icon defaultSeverity isActive sortOrder createdAt')
+                .sort({ isActive: 1, sortOrder: 1, name: 1 })
+                .lean(),
+            Alert.aggregate([{ $group: { _id: '$category', count: { $sum: 1 } } }]),
+        ]);
+        const countById = new Map(counts.map((c) => [String(c._id), c.count]));
+        return res.status(200).json({
+            success: true,
+            categories: categories.map((c) => ({ ...c, alertCount: countById.get(String(c._id)) || 0 })),
+        });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, GET /categories/all]', error.message);
         return res.status(500).json({ success: false, message: 'Error fetching categories.' });
     }
 })
@@ -325,6 +350,40 @@ router.patch('/verify/:id', generalRateLimiter, checkJwtToken, requireAdmin, che
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, PATCH /verify]', error.message);
         return res.status(500).json({ success: false, message: 'Error verifying alert.' });
+    }
+})
+
+/* PATCH /alerts/categories/:id/active  (admin only)
+Body (JSON): { isActive: true | false }
+Active categories are shown in the ReportForm.js CATEGORY select.
+'Other' cannot be deactivated because the IF OTHER field depends on it*/
+router.patch('/categories/:id/active', generalRateLimiter, checkJwtToken, requireAdmin, async (req, res) => {
+    try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({ success: false, message: 'Invalid category id.' });
+        }
+        const isActive = req.body?.isActive;
+        if (typeof isActive !== 'boolean') {
+            return res.status(400).json({ success: false, message: 'isActive must be true or false.' });
+        }
+        const category = await Category.findById(req.params.id);
+        if (!category) {
+            return res.status(404).json({ success: false, message: 'Category not found.' });
+        }
+        if (!isActive && category.slug === OTHER_CATEGORY_SLUG) {
+            return res.status(400).json({ success: false, message: "The 'Other' category cannot be deactivated." });
+        }
+        category.isActive = isActive;
+        await category.save();
+        console.log(`[SUCCESS: alertRoutes.js, PATCH /categories/active] Category ${category.name} ${isActive ? 'activated' : 'deactivated'} by ${req.user.username}`);
+        return res.status(200).json({
+            success: true,
+            message: `${category.name} ${isActive ? 'activated' : 'deactivated'}.`,
+            category: { _id: category._id, name: category.name, isActive: category.isActive },
+        });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, PATCH /categories/active]', error.message);
+        return res.status(500).json({ success: false, message: 'Error updating category.' });
     }
 })
 

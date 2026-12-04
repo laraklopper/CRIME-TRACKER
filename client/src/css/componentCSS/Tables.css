@@ -22,11 +22,22 @@
     padding: 0px;
     gap: 10px;
 }
-#alertVerifyTable{
+#alertVerifyTable,
+#categoryTable{
     width: 100%;
     margin: 0px;
     padding: 0px;
     border: solid #000;
+}
+/* CategoryManager.js: space above the categories table and centred switches */
+#categoryManager{
+    margin-top: 20px;
+}
+#categoryTable .form-check{
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 0px;
 }
 #alertVerifyTable thead {
     width: 100%;

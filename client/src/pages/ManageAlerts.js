@@ -3,6 +3,7 @@ import '../css/pagesCSS/Alert.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
+import CategoryManager from '../components/CategoryManager'
 import useAlertList from '../hooks/useAlertList'
 import { alertRequest } from '../util/alertUtil'
 
@@ -68,6 +69,8 @@ export default function ManageAlerts(
           onVerify={verifyAlert}
           onDelete={deleteAlert}
           />
+          {/* Activate categories added through IF OTHER on ReportForm.js */}
+          <CategoryManager setError={setError}/>
         </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

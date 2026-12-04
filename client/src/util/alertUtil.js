@@ -26,16 +26,20 @@ export const isOtherCategory = (categories, categoryId) =>
     categories.find((c) => c._id === categoryId)?.slug === OTHER_CATEGORY_SLUG;
 
 /*Send an authorised request to the alerts API, e.g. alertRequest('/alerts/fetchVerified?page=1&limit=10').
+body (optional) is sent as JSON, e.g. alertRequest(path, { method: 'PATCH', body: { isActive: true } }).
 Returns the parsed JSON body. Throws an Error with the server message if the request fails*/
-export const alertRequest = async (path, { method = 'GET', signal } = {}) => {
+export const alertRequest = async (path, { method = 'GET', signal, body } = {}) => {
     const token = localStorage.getItem('token');
     if (!token) throw new Error('User is not authenticated. Please log in again.');
+    const headers = { 'Authorization': `Bearer ${token}` };
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
     let response;
     try {
         response = await fetch(`${API_URL}${path}`, {
             method,
             mode: 'cors',
-            headers: { 'Authorization': `Bearer ${token}` },
+            headers,
+            body: body !== undefined ? JSON.stringify(body) : undefined,
             signal
         });
     } catch (error) {
