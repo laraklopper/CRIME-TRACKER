@@ -104,7 +104,7 @@ export default function AdminRegisForm({
             aria-label={submitting ? 'REGISTERING...' : 'REGISTER AS ADMIN'}
             aria-busy={submitting}
             aria-disabled={submitDisabled}>
-                {submitting ? 'REGISTERING...' : 'REGISTER AS ADMIN'}<ShieldUser aria-hidden='true' focusable='false'/>
+                {submitting ? 'REGISTERING...' : 'REGISTER AS ADMIN'}<ShieldUser aria-hidden='true' focusable='false' role='img'/>
             </Button>
       </div>
       <div className="vr" />
