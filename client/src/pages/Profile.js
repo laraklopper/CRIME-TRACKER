@@ -157,6 +157,34 @@ export default function Profile(
     }
   },[setError, setCurrentUser])
 
+  /*Sends a DELETE request to /users/deleteUser/:id. the server
+  deletes the currentLoggedIn users profile after the user clicks on 
+  the logout button.*/
+const deleteProfile = useCallback(async () => {
+  try {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return
+    }
+    const response = await fetch('http://localstorage:3001/users/deleteProfile/:id',{
+      method: 'DELETE',
+      mode: 'cors',
+      headers: {
+        'Content-Type':'application/json',
+        'Authorization':`Bearer ${token}`
+      }
+    }
+      
+
+    )
+  } catch (error) {
+    setError()
+  }
+},[setError])
+
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile(prev => (!prev))
     setChangePswd(false)
@@ -181,6 +209,7 @@ export default function Profile(
       changePswd={changePswd}
       clearAdmin={clearAdmin}
       adminLoading={adminLoading}
+      deleteProfile={deleteProfile}
       />
           <div id='editUserDetailPanal'>
             {updateProfile && (
