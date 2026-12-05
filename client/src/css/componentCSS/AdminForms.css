@@ -63,6 +63,14 @@
     gap: 5px;
     flex-direction: column;
 }
+#banUserBtnBlock1,
+#banUserBtnBlock2{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #banUserBtn{
     display: flex;
     align-items: center;
@@ -74,4 +82,7 @@
     font-weight: 700;
     font-family: "Fira Mono", monospace;
     letter-spacing: 2px;
+    gap: 5px;
+    border: solid 2px #323A42;
+   
 }

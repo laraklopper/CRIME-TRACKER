@@ -3,14 +3,22 @@ import '../css/componentCSS/AdminForms.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Asterisk } from 'lucide-react';
+import { Asterisk, RotateCcw } from 'lucide-react';
 
 export default function BanUserForm({
   currentUser
 }) {
+
+  const handleInputChange = (event) => {
+    
+  }
+    const handleSubmit = (event) => {
+      event.preventDefault()
+    }
   return (
     <form id='banUserForm' 
     //method=''
+    onSubmit={handleSubmit}
     aria-labelledby='formTitle'
     // aria-busy={}
     >
@@ -76,7 +84,7 @@ export default function BanUserForm({
     </Stack>
         </div>
          <Stack gap={3} id='banUserStack2'>
-      <div className="p-2">
+      <div className="p-2" id='banUserBtnBlock1'>
         <Button
         variant='warning'
         id='banUserBtn'
@@ -85,12 +93,26 @@ export default function BanUserForm({
         // ARIA ATTRIBUTES:
         role='button'
         aria-label='Ban User button'
-        // aria-disabled
+        // aria-disabled=''
         >
           BAN USER
         </Button>
       </div>
-      <div className="p-2">Second item</div>
+      <div className="p-2" id='banUserBtnBlock2'>
+        <Button
+        variant='danger'
+        id='clearFormBtn'
+        type='button'
+        // onClick={}
+        // disabled={}
+        // ARIA ATTRIBUTES:
+        aria-label='ClearFormBtn'
+        // aria-disabled={}
+
+        >
+        <RotateCcw aria-hidden='true' focusable='false'/>CLEAR
+        </Button>
+      </div>
     </Stack>
     </form>
   )
