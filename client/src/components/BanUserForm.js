@@ -1,4 +1,5 @@
 import React from 'react'
+import '../css/componentCSS/AdminForms.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 
