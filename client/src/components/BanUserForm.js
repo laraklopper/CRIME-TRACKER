@@ -13,6 +13,7 @@ export default function BanUserForm({
   const handleInputChange = (event) => {
     
   }
+  // add window.confirm
     const handleSubmit = (event) => {
       event.preventDefault()
       submitUserBan()
@@ -32,9 +33,15 @@ export default function BanUserForm({
              <Stack gap={3} id='banUserStack1'>
       <div className="p-2">
         {/* Reason */}
-        <label className='banUserLabel'>REASON</label>
+        <label className='banUserLabel'>REASON:</label>
         <div className='formInputDiv'>
-          <textarea/>
+          <textarea
+            className='inputText'
+            required
+            rows={3}
+            // name=''
+            // value={}
+          />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
@@ -64,6 +71,7 @@ export default function BanUserForm({
         <div className='banDateInputDiv'>
           <label className='banUserLabel'>BANNED UNTIL:</label>
           <div className='formInputDiv'>
+          {/* set default value to 14 days */}
  <input
             className='input'
             type='date'

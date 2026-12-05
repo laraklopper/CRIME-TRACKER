@@ -47,3 +47,19 @@
     margin: 0px;
     padding: 0px;
 }
+.reputationSpan{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
+    
+}
+.reputationSpan h5{
+    font-size: 20px;
+    margin: 0px;
+    padding: 0px;
+    text-decoration: underline;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
