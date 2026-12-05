@@ -1,11 +1,12 @@
 import React from 'react'
+import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 
 export default function BanUserForm() {
   return (
-    <form>
-        <div>
-            <h3>BAN USER:</h3>
+    <form id='banUserForm'>
+        <div id='formHeadingBlock'>
+            <h3 id='formHeading'>BAN USER:</h3>
         </div>
         <div>
              <Stack gap={3}>
