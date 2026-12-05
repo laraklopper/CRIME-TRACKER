@@ -1,3 +1,10 @@
+#userPanal{
+    display: flex;
+    flex-direction: column;
+    padding: 0px;
+    margin: 0x;
+    width: 100%;
+}
 .nestedDetailLabel,
 .detailLabel{
     padding: 0px;

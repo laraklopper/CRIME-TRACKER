@@ -7,11 +7,16 @@
 }
 #usersListCol,
 #verificationCol{
-    width: 100%;
+   
     margin: 0px;
     padding: 0px;
     display: flex;
     justify-content: center;
+}
+#verificationCol1,
+#verificationCol2{
+    margin: 0px;
+    padding: 0px;
 }
 #usersTableWrapper,
 .alertsTableWrapper{

@@ -57,7 +57,8 @@ export default function AlertVerification({
     <div id='alertsList'>
       <div className='alertsTableWrapper'>
          <Row id='verificationRow'>
-        <Col id='verificationCol'>
+         <Col id='verificationCol1'/>
+        <Col id='verificationCol' md={10}>
             <table id='alertVerifyTable'>
                 <thead>
                     <tr>
@@ -87,7 +88,7 @@ export default function AlertVerification({
                         {isAdmin && <td>{alrt.reportedBy?.username || '-'}</td>}
                         <td>{dateDisplay(alrt.createdAt)}</td>
                         <td>
-                            <div>
+                            <div className='btnDiv'>
                                 <Button
                                 variant='light'
                                 className='viewReportBtn'
@@ -163,6 +164,7 @@ export default function AlertVerification({
                 </tfoot>
             </table>
         </Col>
+        <Col id='verificationCol2'/>
          </Row>
       </div>
       {/* PANAL */}
