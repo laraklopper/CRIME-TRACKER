@@ -17,8 +17,34 @@
     align-items: center;
 }
 #usersList{
+        display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+#banUserRow,
+#userListRow{
+    margin: 0px;
+    padding: 0px;
     width: 100%;
 }
-#userListRow{
-    width: 100%;
+#banUserCol1,
+#banUserCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#banUserCol2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#banUserBlock{
+    display: flex;
+    justify-content: center;
+        width: 60%;
+    margin: 0px;
+    padding: 10px 5px;
+    background-color: #4D5359;
 }

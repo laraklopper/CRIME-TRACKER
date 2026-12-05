@@ -17,7 +17,9 @@ export default function Users(
       <Header heading={'MANAGE USERS'} currentUser={currentUser} loggedIn={loggedIn}/>
       <section id='usersSection1'>
         <div id='usersDiv'>
-          <UsersList/>
+          <UsersList
+            currentUser={currentUser}
+          />
         
         </div>
       </section>

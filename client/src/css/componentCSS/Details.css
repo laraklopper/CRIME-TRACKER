@@ -81,6 +81,9 @@
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+#toggleBanUserFormBtn{
+    width: 180px;
+}
 #toggleBanUserFormBtn:hover,
 #closePanalBtn:hover,
 #verifyAlertBtn:hover{

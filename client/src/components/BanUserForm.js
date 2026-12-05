@@ -2,28 +2,96 @@ import React from 'react'
 import '../css/componentCSS/AdminForms.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
+import Button from 'react-bootstrap/Button';
+import { Asterisk } from 'lucide-react';
 
-export default function BanUserForm() {
+export default function BanUserForm({
+  currentUser
+}) {
   return (
-    <form id='banUserForm'>
+    <form id='banUserForm' 
+    //method=''
+    aria-labelledby='formTitle'
+    // aria-busy={}
+    >
+    <p className='visually-hidden' id='formTitle'>Admin only ban user form</p>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>BAN USER:</h3>
         </div>
-        <div>
-             <Stack gap={3}>
+        <div id='banUserFormInput'>
+             <Stack gap={3} id='banUserStack1'>
       <div className="p-2">
         {/* Reason */}
+        <label className='banUserLabel'>REASON</label>
+        <div className='formInputDiv'>
+          <textarea/>
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='banDatesBlock'>
         {/* Date */}
+        <label className='banUserLabel'>DATE:</label>
+        <div className='banDateInputDiv'>
+          <label className='banUserLabel'>BANNED AT</label>
+          <input
+          className='input'
+          readOnly
+          type='date'
+          required
+            // name=''
+            // value={}//currentDate
+            // ARIA ATTRIBUTES:
+            aria-required='true'
+            aria-readonly='true'
+            aria-label='Input for ban date'
+          />
+        </div>
+        <div className='banDateInputDiv'>
+          <label className='banUserLabel'>BANNED UNTIL:</label>
+          <input
+            className='input'
+            type='date'
+            // defaultValue={}
+            // name=''
+            // value={}
+            // onChange={}
+            // ARIA ATTRIBUTES
+          />
+          
+        </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='banByBlock'>
         {/* Banned by
         admin user username
          */}
+         <label className='banUserLabel'>BANNED BY:</label>
+         <div>
+          <input
+            className='input'
+            // name=''
+            value={currentUser.username}
+          />
+         </div>
       </div>
     </Stack>
         </div>
+         <Stack gap={3} id='banUserStack2'>
+      <div className="p-2">
+        <Button
+        variant='warning'
+        id='banUserBtn'
+        type='submit'
+        // disabled={}
+        // ARIA ATTRIBUTES:
+        role='button'
+        aria-label='Ban User button'
+        // aria-disabled
+        >
+          BAN USER
+        </Button>
+      </div>
+      <div className="p-2">Second item</div>
+    </Stack>
     </form>
   )
 }

@@ -4,9 +4,15 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import UserPanal from './UserPanal';
-export default function UsersList() {
+import BanUserForm from './BanUserForm';
+export default function UsersList({
+    currentUser
+}) {
     const [banUser, setBanUser] = useState(false)
-    const [selectedUserId, setSelectedUserId] = useState()// User Id of the row the panal is open for
+    // const [selectedUserId, setSelectedUserId] = useState()// User Id of the row the panal is open for
+
+    const toggleBanUser = () => setBanUser((prev) => !prev)
+
   return (
     <div id='usersList'>
           <Row id='userListRow'>
@@ -55,8 +61,26 @@ export default function UsersList() {
                     </Col>
                   </Row>
                   <div>
-                        <UserPanal/>
-                        {banUser}
+                        <UserPanal
+                            banUser={banUser}
+                            toggleBanUser={toggleBanUser}
+                        />
+                        {banUser && (
+                            <div id='banUserPanal'>
+                                  <Row id='banUserRow'>
+        <Col id='banUserCol1'/>
+        <Col xs={6} id='banUserCol2'>
+            <div id='banUserBlock'>
+                            <BanUserForm
+                                currentUser={currentUser}
+                            />
+
+            </div>
+        </Col>
+        <Col id='banUserCol3'/>
+      </Row>
+                            </div>
+                        )}
                   </div>
                   
     </div>

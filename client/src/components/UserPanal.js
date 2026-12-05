@@ -6,7 +6,10 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { PenOff, X } from 'lucide-react';
 
-export default function UserPanal() {
+export default function UserPanal({
+  banUser,
+  toggleBanUser
+}) {
   return (
     <div id='userPanal' role='group'>
         <Row id='userHeadRow'>
@@ -140,9 +143,21 @@ export default function UserPanal() {
         <Button
         variant='danger'
         id='toggleBanUserFormBtn'
-        // onClick={}
+        onClick={toggleBanUser}
+        aria-label={banUser ? 'Hide Form' : 'Ban User'}
+        aria-pressed={banUser}
+        aria-expanded={banUser}
         >
-          <PenOff aria-hidden='true' focusable='false'/>  BAN
+        {banUser ? (
+          <>
+            <X aria-hidden='true' focusable='false' role='img'/>HIDE FORM
+          </>
+        ):(
+          <>
+          <PenOff aria-hidden='true' focusable='false' role='img'/>  BAN USER 
+          </>
+        )}
+          
         </Button>
       </div>
     </Stack>

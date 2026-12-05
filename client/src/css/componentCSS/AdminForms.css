@@ -10,7 +10,68 @@
 }
 #banUserForm{
     display: flex;
+    width: 500px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 10px 0px;
+    background-color: #777d83;
+}
+.banUserLabel{
+        font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
+#banUserFormInput{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    background-color: #bfbfbf;
+}
+#banUserStack1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
     margin: 0px;
     padding: 0px;
-    background-color: #777d83;
+}
+#banDatesBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#banByBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+.banDateInputDiv{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
+    flex-direction: column;
+}
+#banUserBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    height: 40px;
+    width: 180px;
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+    letter-spacing: 2px;
 }
