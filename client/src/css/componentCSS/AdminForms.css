@@ -1,3 +1,4 @@
+/* ADMIN REGIS FORM */
 #adminRegisForm{
     display: flex;
     flex-direction: column;
@@ -8,6 +9,15 @@
     padding: 10px 5px;
     background-color: #777d83;
 }
+/* STACK */
+#adminRegisStack{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+/* BAN USER FORM */
 #banUserForm{
     display: flex;
     width: 500px;
@@ -33,6 +43,7 @@
     width: 80%;
     background-color: #bfbfbf;
 }
+/* STACK */
 #banUserStack1{
     display: flex;
     flex-direction: column;
@@ -46,7 +57,9 @@
     flex-direction: column;
     align-items: center;
     margin: 0px;
+    width: 100%;
     padding: 0px;
+    gap: 5px;
 }
 #banByBlock{
     display: flex;
@@ -58,10 +71,18 @@
 .banDateInputDiv{
     display: flex;
     align-items: center;
+    justify-content: space-between;
     margin: 0px;
     padding: 0px;
     gap: 5px;
-    flex-direction: column;
+    width: 100%;
+}
+#banUserStack2{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
 }
 #banUserBtnBlock1,
 #banUserBtnBlock2{
@@ -83,6 +104,11 @@
     font-family: "Fira Mono", monospace;
     letter-spacing: 2px;
     gap: 5px;
+    color: #000;
     border: solid 2px #323A42;
    
+}
+#banUserBtn:hover{
+color: #E8F0F6;
+    background:#323A42;
 }

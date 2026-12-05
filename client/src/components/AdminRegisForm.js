@@ -78,7 +78,7 @@ export default function AdminRegisForm({
   return (
     <form id='adminRegisForm' onSubmit={handleAdminSubmit}>
         <p id='adminFormTitle' className='visually-hidden'>FORM TO REGISTER AS ADMIN</p>
-            <Stack direction="horizontal" gap={3}>
+            <Stack direction="horizontal" gap={3} id='adminRegisStack'>
       <div className="p-2" id='adminRegisBlock1'>
         <label className='formLabel' htmlFor='adminRegis'>REGISTER AS ADMIN:</label>
             <select

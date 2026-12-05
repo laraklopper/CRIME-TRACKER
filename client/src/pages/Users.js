@@ -9,7 +9,8 @@ export default function Users(
    {
     loggedIn,
     currentUser,
-    logout
+    logout,
+    setError
   }
 ) {
   return (
@@ -19,8 +20,8 @@ export default function Users(
         <div id='usersDiv'>
           <UsersList
             currentUser={currentUser}
+            setError={setError}
           />
-        
         </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

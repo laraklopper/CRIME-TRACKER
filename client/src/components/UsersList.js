@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/componentCSS/Tables.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -6,13 +6,29 @@ import Button from 'react-bootstrap/Button';
 import UserPanal from './UserPanal';
 import BanUserForm from './BanUserForm';
 export default function UsersList({
-    currentUser
+    currentUser,
+    setError
 }) {
     const [banUser, setBanUser] = useState(false)
     // const [selectedUserId, setSelectedUserId] = useState()// User Id of the row the panal is open for
 
     const toggleBanUser = () => setBanUser((prev) => !prev)
 
+    const submitUserBan = useCallback(async (params) => {
+        try {
+            const token = localStorage.getItem('token')
+            const response = await fetch('http://localhost/users/ban', {
+                method: 'PATCH',
+                mode:'cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+        } catch (error) {
+            
+        }
+
+    },[])
   return (
     <div id='usersList'>
           <Row id='userListRow'>

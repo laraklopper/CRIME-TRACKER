@@ -26,11 +26,16 @@
     padding: 0px;
     width: 100%;
 }
-#userHeadRow,
+#userHeadRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #userBodyRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
+    background-color: #a6a6a6;
 }
 #userBodyCol1,
 #userBodyCol2{
@@ -89,4 +94,10 @@
 #verifyAlertBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
+}
+#toggleBanUserFormBtn:active,
+#toggleBanUserFormBtn[aria-pressed = true]{
+    background-color: #323A42;
+    color: #E8F0F6;
+    text-decoration: underline;
 }

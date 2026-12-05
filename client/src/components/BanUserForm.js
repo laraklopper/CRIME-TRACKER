@@ -6,7 +6,8 @@ import Button from 'react-bootstrap/Button';
 import { Asterisk, RotateCcw } from 'lucide-react';
 
 export default function BanUserForm({
-  currentUser
+  currentUser,
+  submitUserBan
 }) {
 
   const handleInputChange = (event) => {
@@ -14,6 +15,7 @@ export default function BanUserForm({
   }
     const handleSubmit = (event) => {
       event.preventDefault()
+      submitUserBan()
     }
   return (
     <form id='banUserForm' 
@@ -41,6 +43,7 @@ export default function BanUserForm({
         <label className='banUserLabel'>DATE:</label>
         <div className='banDateInputDiv'>
           <label className='banUserLabel'>BANNED AT</label>
+          <div className='formInputDiv'>
           <input
           className='input'
           readOnly
@@ -53,10 +56,15 @@ export default function BanUserForm({
             aria-readonly='true'
             aria-label='Input for ban date'
           />
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+
+          </div>
+          
         </div>
         <div className='banDateInputDiv'>
           <label className='banUserLabel'>BANNED UNTIL:</label>
-          <input
+          <div className='formInputDiv'>
+ <input
             className='input'
             type='date'
             // defaultValue={}
@@ -65,7 +73,9 @@ export default function BanUserForm({
             // onChange={}
             // ARIA ATTRIBUTES
           />
-          
+           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+          </div>
+         
         </div>
       </div>
       <div className="p-2" id='banByBlock'>
