@@ -34,7 +34,6 @@ import { MAIN_USER_DATA } from './util/userUtil';
 //========MAIN APP FUNCTION========
 export default function App() {//export default App.js function component
   //======STATE VARIABLES======
-  const [users, setUsers] = useState([])//State to hold the list of users
   const [currentUser, setCurrentUser] = useState(null)//State to hold the currently logged-in user
   const [userData, setUserData] = useState(MAIN_USER_DATA)//State to hold the login form data
   const [loggedIn, setLoggedIn] = useState(false)//State to hold the login status of the user
@@ -50,32 +49,7 @@ export default function App() {//export default App.js function component
   }*/
 
   useEffect(() => {
-      const fetchUsers = async () => {
-        try {
-          const token = localStorage.getItem('token')
-          if(!loggedIn || !token) return
-          const response = await fetch('http://localhost:3001/users/fetchUsers',{
-            method: 'GET',
-            mode:'cors',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            }
-          })
-          const fetchedUsers = await response.json().catch(() => ({}));
-         if (!response.ok) throw new Error(fetchedUsers?.message || fetchedUsers?.error || 'Failed to fetch users');
-         if(Array.isArray(fetchedUsers)) {
-          setUsers(fetchedUsers)
-          setError(null)
-          console.log(`[SUCCESS: App.js] Fetched ${fetchedUsers.length} users`)
-         } else {
-          throw new Error('Invalid response format: expected an array of users');
-         }
-        } catch (error) {
-          setError(error.message)
-          console.error(`[ERROR: App.js] ${error.message}`)
-        }}
-
+        /*The users list (admin only) is loaded by UsersList.js on the MANAGE USERS page*/
         const fetchCurrentUser = async () => {
           try {
             const token = localStorage.getItem('token')
@@ -107,7 +81,6 @@ export default function App() {//export default App.js function component
     }
     //Conditional rendering to check if the user is logged in before fetching data
       if(loggedIn) {
-        fetchUsers()
         fetchCurrentUser()
       }
   },[loggedIn ])
@@ -176,7 +149,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/manageUsers' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <Users currentUser={currentUser} loggedIn={loggedIn} users={users} logout={logout}/>
+                  <Users currentUser={currentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
                 </ProtectedAdminRoute>
               }/>
             </>

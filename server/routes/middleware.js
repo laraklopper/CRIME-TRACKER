@@ -95,6 +95,25 @@ const checkJwtToken = (req, res, next) => {
     }
 }
 
+/*Middleware to only allow admin users. Runs after checkJwtToken.
+The admin flag is checked in the database so a removed admin (old token) is blocked.
+Used by alertRoutes.js and userRoutes.js*/
+const requireAdmin = async (req, res, next) => {
+    try {
+        const User = require('../models/userSchema');// Required here to keep middleware.js free of model imports at load time
+        const user = await User.findById(req.user?.userId).select('admin ban');
+        if (!user || user.admin !== true || user.isCurrentlyBanned) {
+            console.warn(`[WARN: middleware.js, requireAdmin] Non-admin access blocked for user ${req.user?.userId}`);
+            return res.status(403).json({ success: false, message: 'Admin access required.' });
+        }
+        req.user.isAdmin = true;
+        next();
+    } catch (error) {
+        console.error('[ERROR: middleware.js, requireAdmin]', error.message);
+        return res.status(500).json({ success: false, message: 'Error checking admin access.' });
+    }
+};
+
 /*Helper function to create a signed JWT for a logged-in user.
 The payload is what checkJwtToken attaches to req.user*/
 const generateToken = (user) => jwt.sign(
@@ -329,4 +348,4 @@ const checkAge = (req, res, next) => {
 }
 
 //Export middleware functions for use in other parts of the application
-module.exports = { checkJwtToken, generateToken, hashPassword, checkPassword, checkAge, registrationRateLimiter, loginRateLimiter, generalRateLimiter, passwordUpdateRateLimiter };// Export the middleware functions for use in other parts of the application
+module.exports = { checkJwtToken, requireAdmin, generateToken, hashPassword, checkPassword, checkAge, registrationRateLimiter, loginRateLimiter, generalRateLimiter, passwordUpdateRateLimiter };// Export the middleware functions for use in other parts of the application

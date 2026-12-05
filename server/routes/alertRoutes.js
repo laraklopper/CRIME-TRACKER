@@ -21,7 +21,7 @@ const sharp = require('sharp');
 const Alert = require('../models/alertSchema')
 const Category = require('../models/categorySchema')
 const User = require('../models/userSchema')
-const { checkJwtToken, generalRateLimiter } = require('./middleware')
+const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
 const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, isLngLat } = require('../util/schemaUtil')
 const { seedList: categorySeedList } = require('../seedData/categories')
 const router = express.Router()
@@ -89,23 +89,6 @@ const fetchAlertPage = async (filter, { page, limit }, viewer) => {
         totalPages,
         total,
     };
-};
-
-/*Middleware to only allow admin users. Runs after checkJwtToken.
-The admin flag is checked in the database so a removed admin (old token) is blocked*/
-const requireAdmin = async (req, res, next) => {
-    try {
-        const user = await User.findById(req.user?.userId).select('admin ban');
-        if (!user || user.admin !== true || user.isCurrentlyBanned) {
-            console.warn(`[WARN: alertRoutes.js, requireAdmin] Non-admin access blocked for user ${req.user?.userId}`);
-            return res.status(403).json({ success: false, message: 'Admin access required.' });
-        }
-        req.user.isAdmin = true;
-        next();
-    } catch (error) {
-        console.error('[ERROR: alertRoutes.js, requireAdmin]', error.message);
-        return res.status(500).json({ success: false, message: 'Error checking admin access.' });
-    }
 };
 
 // Middleware to return 400 if :id is not a valid ObjectId
@@ -488,12 +471,17 @@ router.patch('/categories/:id/active', generalRateLimiter, checkJwtToken, requir
    DELETE: DELETE — Deletes a specific resource
 ────────────────────────────────────────────────────────────────────────────────*/
 /* DELETE /alerts/delete/:id  (admin only)
-Deletes the alert and removes its photos from uploads/alerts*/
+Deletes the alert and removes its photos from uploads/alerts.
+Deleting a pending (unverified) alert counts as rejecting it, so the reporter's
+rejectedAlerts count goes up by 1 (shown on UsersList.js / UserPanal.js)*/
 router.delete('/delete/:id', generalRateLimiter, checkJwtToken, requireAdmin, checkAlertId, async (req, res) => {
     try {
         const alert = await Alert.findByIdAndDelete(req.params.id);
         if (!alert) {
             return res.status(404).json({ success: false, message: 'Alert not found.' });
+        }
+        if (alert.alertVerification?.status === 'pending' && alert.reportedBy) {
+            await User.updateOne({ _id: alert.reportedBy }, { $inc: { rejectedAlerts: 1 } });
         }
         // Remove the photo files (path.basename stops a stored url from pointing outside UPLOAD_DIR)
         await Promise.all((alert.media || []).map((m) =>

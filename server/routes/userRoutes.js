@@ -2,19 +2,45 @@
 mounted at /users by app.js
 -GET: /fetchUsers - fetch all users (admin only)
 -GET: /currentUser - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
-- GET : /fetchUser/:id - fetch single user
+- GET : /fetchUser/:id - fetch single user (admin only)
 -PATCH: /editProfile - update user information (curr ent user only, identified by the JWT)
 -PATCH: /editPassword - edit user password (current user only, identified by the JWT)
-- PATCH: /banUser - ban a user (default time 14 days)
+- PATCH: /ban/:id - ban a user (admin only, default time 14 days)
+- PATCH: /unban/:id - lift a user's ban (admin only)
 - DELETE: /deleteUser/:id - delete a userProfile (current user only)
 All routes require a valid JWT token in the Authorization header for user authorization, except for the auth/login and auth/register routes which are handled in authRoutes.js and do not require a <Bearer> header for user authorization.
 */
 require('dotenv').config()
 const express = require('express');
 const router = express.Router()
+const mongoose = require('mongoose');
 const User = require('../models/userSchema')
-const {checkJwtToken, checkPassword, passwordUpdateRateLimiter} =require('./middleware')
+const Alert = require('../models/alertSchema')
+const {checkJwtToken, requireAdmin, checkPassword, passwordUpdateRateLimiter, generalRateLimiter} =require('./middleware')
 const { preparePassword, passwordMatches } = require('../util/passwordUtil')
+
+const DEFAULT_BAN_DAYS = 14;// Used when the admin does not choose a BANNED UNTIL date
+const MAX_BAN_REASON = 300;// Must match ban.reason maxlength in models/userSchema.js
+
+// Middleware to return 400 if :id is not a valid ObjectId
+const checkUserId = (req, res, next) => {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+        return res.status(400).json({ success: false, message: 'Invalid user id.' });
+    }
+    next();
+};
+
+/*Helper to count verified alerts per reporter.
+Returns a Map of userId (string) -> number of verified alerts*/
+const countVerifiedAlerts = async (userIds) => {
+    const match = { 'alertVerification.status': 'verified' };
+    if (userIds) match.reportedBy = { $in: userIds };
+    const rows = await Alert.aggregate([
+        { $match: match },
+        { $group: { _id: '$reportedBy', count: { $sum: 1 } } },
+    ]);
+    return new Map(rows.map((r) => [String(r._id), r.count]));
+};
 /*──────────────────────────── GET ROUTES ─────────────────────────────────────
    GET: READ — Used to fetch information from the database
 ────────────────────────────────────────────────────────────────────────────────*/
@@ -39,16 +65,31 @@ router.get('/me', checkJwtToken, async (req, res) => {
     }
 })
 
-// Returns all user documents in the database (admin/internal use).
-// Requires a valid JWT access token via checkJwtToken middleware.
-router.get('/fetchUsers', checkJwtToken, async (req, res) => {
+/* GET /users/fetchUsers  (admin only, used by UsersList.js)
+Returns the summary fields for every user (oldest first), plus verifiedAlerts:
+the number of the user's alerts that were verified by an admin*/
+router.get('/fetchUsers', checkJwtToken, requireAdmin, async (req, res) => {
     try {
         const users = await User.find()    // Fetch every user document in the collection
-        .select('-password')           // Strip the password field from all returned documents
+        .select('username contactDetails.email admin reputation rejectedAlerts ban createdAt')
+        .sort({ createdAt: 1 })
         .exec();                       // Execute the query
-        
-        console.log(`[SUCCESS: userRoutes.js, GET /fetchUsers] Returned ${users.length} users`);
-        return res.status(200).json(users); // Return the array of user objects to the client
+        const verified = await countVerifiedAlerts();
+
+        const list = users.map((user) => ({
+            _id: user._id,
+            username: user.username,
+            email: user.contactDetails?.email || '',
+            admin: user.admin === true,
+            reputation: user.reputation || 0,
+            verifiedAlerts: verified.get(String(user._id)) || 0,
+            rejectedAlerts: user.rejectedAlerts || 0,
+            isCurrentlyBanned: user.isCurrentlyBanned,
+            createdAt: user.createdAt,
+        }));
+
+        console.log(`[SUCCESS: userRoutes.js, GET /fetchUsers] Returned ${list.length} users`);
+        return res.status(200).json({ success: true, users: list }); // Return the array of user summaries to the client
     } catch (error) {
         console.error('[ERROR: userRoutes.js, GET /] Error fetching users:', error.message);// Log an error message in the console for debugging purposes
         return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
@@ -220,7 +261,102 @@ router.patch('/editPassword', checkJwtToken, passwordUpdateRateLimiter, checkPas
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 })
-// Route to ban a user
-router.patch('/ban:id')
+/* GET /users/fetchUser/:id  (admin only, used by UserPanal.js)
+Returns { success, user } with the full profile (users consent to admins seeing it at
+registration via adminDataConsent), verifiedAlerts and the username of the admin who banned them*/
+router.get('/fetchUser/:id', checkJwtToken, requireAdmin, checkUserId, async (req, res) => {
+    try {
+        const user = await User.findById(req.params.id)
+            .populate('ban.bannedBy', 'username')
+            .exec();
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        await user.liftExpiredBan();// Show an expired ban as lifted
+        const verified = await countVerifiedAlerts([user._id]);
+
+        console.log(`[SUCCESS: userRoutes.js, GET /fetchUser] Returned user ${user._id}`);
+        return res.status(200).json({
+            success: true,
+            user: { ...user.toJSON(), verifiedAlerts: verified.get(String(user._id)) || 0 },
+        });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, GET /fetchUser]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching user.' });
+    }
+})
+
+/* PATCH /users/ban/:id  (admin only, used by BanUserForm.js)
+Body: { reason, until }  (until is YYYY-MM-DD, optional: defaults to DEFAULT_BAN_DAYS from today)
+- Admins cannot ban themselves or other admin users
+- bannedBy and bannedAt are set by the server, not the client*/
+router.patch('/ban/:id', generalRateLimiter, checkJwtToken, requireAdmin, checkUserId, async (req, res) => {
+    try {
+        const reason = typeof req.body?.reason === 'string' ? req.body.reason.trim() : '';
+        if (!reason) {
+            return res.status(400).json({ success: false, message: 'A reason for the ban is required.' });
+        }
+        if (reason.length > MAX_BAN_REASON) {
+            return res.status(400).json({ success: false, message: `The reason cannot exceed ${MAX_BAN_REASON} characters.` });
+        }
+
+        const now = new Date();
+        let until;
+        if (req.body?.until) {
+            if (typeof req.body.until !== 'string') {
+                return res.status(400).json({ success: false, message: 'Invalid ban end date.' });
+            }
+            until = new Date(req.body.until);
+            if (Number.isNaN(until.getTime())) {
+                return res.status(400).json({ success: false, message: 'Invalid ban end date.' });
+            }
+            if (until <= now) {
+                return res.status(400).json({ success: false, message: 'The ban end date must be in the future.' });
+            }
+        } else {
+            until = new Date(now.getTime() + DEFAULT_BAN_DAYS * 24 * 60 * 60 * 1000);
+        }
+
+        if (req.params.id === req.user.userId) {
+            return res.status(400).json({ success: false, message: 'You cannot ban yourself.' });
+        }
+        const target = await User.findById(req.params.id).select('admin');
+        if (!target) {
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        if (target.admin === true) {
+            return res.status(403).json({ success: false, message: 'Admin users cannot be banned.' });
+        }
+
+        /* updateOne avoids re-validating the whole user document
+        (e.g. older documents missing newer required fields)*/
+        await User.updateOne(
+            { _id: target._id },
+            { $set: { ban: { isBanned: true, reason, bannedBy: req.user.userId, bannedAt: now, until } } }
+        );
+
+        console.log(`[SUCCESS: userRoutes.js, PATCH /ban] User ${target._id} banned by ${req.user.username} until ${until.toISOString()}`);
+        return res.status(200).json({ success: true, message: 'User banned.' });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, PATCH /ban]', error.message);
+        return res.status(500).json({ success: false, message: 'Error banning user.' });
+    }
+})
+
+/* PATCH /users/unban/:id  (admin only, used by UserPanal.js)
+Lifts the user's ban straight away*/
+router.patch('/unban/:id', generalRateLimiter, checkJwtToken, requireAdmin, checkUserId, async (req, res) => {
+    try {
+        const result = await User.updateOne({ _id: req.params.id }, { $set: { ban: { isBanned: false } } });
+        if (result.matchedCount === 0) {
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        console.log(`[SUCCESS: userRoutes.js, PATCH /unban] User ${req.params.id} unbanned by ${req.user.username}`);
+        return res.status(200).json({ success: true, message: 'Ban lifted.' });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, PATCH /unban]', error.message);
+        return res.status(500).json({ success: false, message: 'Error lifting ban.' });
+    }
+})
 
 module.exports = router;

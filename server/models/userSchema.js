@@ -128,6 +128,13 @@ const userSchema = new mongoose.Schema({
         type:Number,
         default: 0,
      },
+    /*Field for how many of the user's alerts were rejected (deleted while
+    still pending) by admin users. Increased by DELETE /alerts/delete/:id*/
+    rejectedAlerts: {
+        type: Number,
+        default: 0,
+        min: 0,
+    },
        /*Field for user password
      *required for login
      Plaintext password used during development
