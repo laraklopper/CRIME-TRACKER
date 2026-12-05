@@ -8,7 +8,8 @@ import { PenOff, X } from 'lucide-react';
 
 export default function UserPanal({
   banUser,
-  toggleBanUser
+  toggleBanUser,
+  setSelectedUser
 }) {
   return (
     <div id='userPanal' role='group'>
@@ -27,6 +28,7 @@ export default function UserPanal({
         <Button
         variant='warning'
         id='closePanalBtn'
+        onClick={() => setSelectedUser(null)}
         >
         <X/> CLOSE
 

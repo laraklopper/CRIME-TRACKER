@@ -10,7 +10,7 @@ export default function UsersList({
     setError
 }) {
     const [banUser, setBanUser] = useState(false)
-    // const [selectedUserId, setSelectedUserId] = useState()// User Id of the row the panal is open for
+    const [selectedUser, setSelectedUser] = useState(null)// User shown in the panal
 
     const toggleBanUser = () => setBanUser((prev) => !prev)
 
@@ -21,14 +21,40 @@ export default function UsersList({
                 method: 'PATCH',
                 mode:'cors',
                 headers: {
-                    'Content-Type': 'application/json'
+                   'Content-Type': 'application/json',// Specify the content type as JSON
+                    'Authorization': `Bearer ${token}`//Attatch the token in the Authorization header
                 }
             })
+            const data = await response.json().catch(() => ({}))
         } catch (error) {
+            setError()
+        }finally{
             
         }
 
     },[])
+
+    const viewUser = useCallback(async (id) => {
+        setError(null)
+        try {
+            const token = localStorage.getItem('token')
+            const response = await fetch (`http://localhost:3001/users/fetchUser/${id}`, {
+                method : 'GET',
+                mode: 'cors',
+                headers:{
+
+                }
+            })
+            const data = await response.json().catch(() => ({}))
+            if (!response.ok) {
+                
+            }
+        } catch (error) {
+            
+        }
+        
+    },[])
+//================JSX RENDERING================
   return (
     <div id='usersList'>
           <Row id='userListRow'>
@@ -53,13 +79,23 @@ export default function UsersList({
                                 </thead>
                                 <tbody>
                                     <tr>
+                                    {/* Index */}
                                         <td>index</td>
+                                        {/* Username */}
                                         <td>username</td>
+                                        {/* contactDetails.email */}
                                         <td>email</td>
+                                        {/* if an admin is yes user panal view button is
+                                        disabled */}
                                         <td>yes/no</td>
+                                        {/* user reputation(can only be viewed by admin users) */}
                                         <td>reputation number</td>
+                                        {/* How many reports by the user were verified */}
                                         <td>verified reports</td>
+                                        {/* How many reports by the user were rejected(deleted) by
+                                        admin users */}
                                         <td>rejected reports</td>
+                                        {/* State whether the user is banned */}
                                         <td>yes/no</td>
                                         <td><div className='btnDiv'>
                                         <Button
@@ -77,9 +113,16 @@ export default function UsersList({
                     </Col>
                   </Row>
                   <div>
+                  {selectedUser && (
+                    {/* display user panal + banUserForm
+                    close the BanUserForm if the close panal button is
+                    prl
+                    */}
+                  )}
                         <UserPanal
                             banUser={banUser}
                             toggleBanUser={toggleBanUser}
+                            setSelectedUser={setSelectedUser}
                         />
                         {banUser && (
                             <div id='banUserPanal'>
