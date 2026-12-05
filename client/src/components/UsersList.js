@@ -1,10 +1,16 @@
+//UsersList.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useEffect, useState } from 'react'
-import '../css/componentCSS/Tables.css'
+// IMPORT CSS STYLESHEETS
+import '../css/componentCSS/Tables.css';
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
+// IMPORT CUSTOM COMPONENTS
 import UserPanal from './UserPanal';
 import BanUserForm from './BanUserForm';
+// IMPORT UTILITY FUNCTIONS
 import { alertRequest as apiRequest } from '../util/alertUtil';
 
 /*Admin only list of all users (Users.js / MANAGE USERS page).
