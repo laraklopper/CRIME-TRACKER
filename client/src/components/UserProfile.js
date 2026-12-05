@@ -229,7 +229,10 @@ export default function UserProfile({
       <Row id='profileFooterRow'>
         <Col id='profileFooterCol'>
           <Stack direction="horizontal" gap={3} id='profileFooter'>
-            <div className="p-2 ms-auto">
+           <div className="p-2">First item</div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="vr" />
+            <div className="p-2">
               <Button
                 variant='danger'
                 type='button'
