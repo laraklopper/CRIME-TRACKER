@@ -134,7 +134,8 @@ export default function UsersList({
   return (
     <div id='usersList'>
           <Row id='userListRow'>
-                    <Col id='userListCol'>
+          <Col id='userListCol1'/>
+                    <Col id='userListCol' md={10}>
                         <div id='usersTableWrapper'>
                             <table id='usersTable' aria-busy={loading}>
                                 <thead>
@@ -196,6 +197,7 @@ export default function UsersList({
                             </table>
                         </div>
                     </Col>
+                    <Col id='userListCol2'/>
                   </Row>
                   {selectedUser && (
                   <div>
