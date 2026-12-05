@@ -130,21 +130,6 @@ alertSchema.pre('validate', function () {
     this.expiresAt = new Date(this.occurredAt.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
   }
 });
-
-// alertSchema.pre('save', async function () {
-//   if (this.isModified('location')) {
-//     const Zone = mongoose.model('Zone'); // looked up at runtime to avoid circular imports
-//     const zone = await Zone.findOne({
-//       boundary: { $geoIntersects: { $geometry: this.location } }, // point inside polygon
-//     }).select('_id');
-//     this.zone = zone?._id; // undefined if outside every zone
-//   }
-//   if (this.isModified('status')) {
-//     if (this.status === 'verified' && !this.verifiedAt) this.verifiedAt = new Date();
-//     if (this.status === 'resolved' && !this.resolvedAt) this.resolvedAt = new Date();
-//   }
-// });
-
 // ---------- Query helpers ----------
 alertSchema.query.live = function () {
   return this.where({ status: 'verified', isHidden: false, expiresAt: { $gt: new Date() } }); // Alert.find().live()
