@@ -1,3 +1,4 @@
+//ManageAlerts.js
 import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Alert.css'
 import Row from 'react-bootstrap/Row';
@@ -10,8 +11,9 @@ import CategoryManager from '../components/CategoryManager'
 import useAlertList from '../hooks/useAlertList'
 import { alertRequest } from '../util/alertUtil'
 
-export default function ManageAlerts(
-   {
+// =======MAIN (Admin Only) MANAGE ALERT COMPONENT=======//
+export default function ManageAlerts(//Export default ManageAlerts.js component
+   {//PROPS PASSED FROM PARENT COMPONENT(App.js)
     loggedIn,
     currentUser,
     logout,
@@ -56,9 +58,15 @@ export default function ManageAlerts(
     }
   }, [reload, setError])
 
+  //=====================JSX RENDERING====================
   return (
-    <div id='pageContainer'>
+    <div id='pageContainer' role='main' aria-labelledby='pageTitle'>
+    {/* ----------Screen Reader Header---------- */}
+    <p className='visually-hidden' id='pageTitle'>Admin only Alert Management page</p>
       <Header heading={'MANAGE ALERTS'} loggedIn={loggedIn} currentUser={currentUser}/>
+      {/* =============
+      SECTION 1:
+      ============= */}
       <section id='manageAlertSec1'>
         <div id='alertVerificationDiv'>
           <AlertVerification
@@ -75,9 +83,11 @@ export default function ManageAlerts(
           onVerify={verifyAlert}
           onDelete={deleteAlert}
           />
-         
         </div>
       </section>
+      {/*========================
+      SECTION 2
+      ============== */}
       <section id='manageAlertSec2'>
         <div id='categoryManageDiv'>
            <Row id='toggleCategoryRow'>
@@ -106,10 +116,10 @@ export default function ManageAlerts(
 <CategoryManager setError={setError}/>
               </Col>
             </Row>
-            
           )}      
         </div>
       </section>
+      {/* =========FOOTER================= */}
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
