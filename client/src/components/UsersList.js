@@ -19,10 +19,12 @@ import { alertRequest as apiRequest } from '../util/alertUtil';
 - BAN USER (in the panal) opens BanUserForm.js, which sends PATCH /users/ban/:id
 - LIFT BAN (in the panal) sends PATCH /users/unban/:id
 Admin users (and the logged in user) cannot be viewed or banned, so their VIEW button is disabled*/
-export default function UsersList({
+export default function UsersList(
+    {//PROPS PASSED FROM PARENT COMPONENT(Users.js)
     currentUser,
     setError
 }) {
+     // ==========STATE VARIABLES===================
     const [users, setUsers] = useState([])
     const [loading, setLoading] = useState(false)
     const [busy, setBusy] = useState(false)// true while a view/ban/unban request is running
@@ -30,6 +32,7 @@ export default function UsersList({
     const [selectedUser, setSelectedUser] = useState(null)// User shown in the panal
     const [selectedIndex, setSelectedIndex] = useState(null)// Row number of the selected user
 
+    //Function to toggle the BanUserForm
     const toggleBanUser = () => setBanUser((prev) => !prev)
 
     // Closing the panal also closes the ban form
