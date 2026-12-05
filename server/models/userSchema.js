@@ -123,10 +123,12 @@ const userSchema = new mongoose.Schema({
         required: [true, 'Residential/ownership status is required'],
         default: 'RESIDENT',//default to resident
      },
-    // Field for user reputation
+    /*Field for user reputation (never below 0).
+    Updated by changeReputation in routes/alertRoutes.js*/
      reputation: {
         type:Number,
         default: 0,
+        min: 0,
      },
     /*Field for how many of the user's alerts were rejected (deleted while
     still pending) by admin users. Increased by DELETE /alerts/delete/:id*/

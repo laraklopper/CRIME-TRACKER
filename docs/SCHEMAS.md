@@ -30,9 +30,13 @@ Every account starts at 0. The score goes up when a user's reports turn out to b
 REPUTATION:
 |EVENT | CHANGE| ENDPOINT|
 |----------|-----|----|
-|User's alert is verified |+5||
-|User's alert is dismissed as false|-5||
-|users alert is confirmed by another user|+1||
+|User's alert is verified |+5|PATCH /alerts/verify/:id|
+|User's alert is dismissed as false|-5|DELETE /alerts/delete/:id (pending alerts only)|
+|users alert is confirmed by another user|+1|PATCH /alerts/confirm/:id|
+|another user removes their confirmation|-1|PATCH /alerts/unconfirm/:id|
+
+The point values are set in `REPUTATION` in [userUtil.js](../server/util/userUtil.js).
+Reputation never goes below 0. Points are not reversed when an alert is deleted (only the -5 for rejecting a pending alert applies).
 
 [userSchema.js](../server/models/userSchema.js)
 

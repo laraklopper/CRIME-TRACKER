@@ -24,7 +24,32 @@ const User = require('../models/userSchema')
 const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
 const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, isLngLat } = require('../util/schemaUtil')
 const { seedList: categorySeedList } = require('../seedData/categories')
+const { REPUTATION } = require('../util/userUtil')
 const router = express.Router()
+
+/*Helper to add (or subtract) reputation points for a user.
+- Reputation never drops below 0 (the floor is applied in the same atomic update)
+- extraSet: optional extra pipeline $set fields (e.g. rejectedAlerts)
+- Errors are logged but not thrown, so a failed reputation update
+  does not fail the alert action that triggered it.
+Points are never reversed when an alert is deleted*/
+const changeReputation = async (userId, amount, reason, extraSet = {}) => {
+    if (!userId || !amount) return;
+    try {
+        await User.updateOne(
+            { _id: userId },
+            [{
+                $set: {
+                    ...extraSet,
+                    reputation: { $max: [0, { $add: [{ $ifNull: ['$reputation', 0] }, amount] }] },
+                },
+            }],
+            { updatePipeline: true }// Mongoose 9 requires this to allow an update pipeline
+        );
+    } catch (error) {
+        console.error(`[ERROR: alertRoutes.js, changeReputation] ${reason}:`, error.message);
+    }
+};
 
 // Folder where processed alert photos are saved (served by app.js at /uploads)
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'alerts');
@@ -330,6 +355,8 @@ router.patch('/verify/:id', generalRateLimiter, checkJwtToken, requireAdmin, che
                 ? res.status(409).json({ success: false, message: 'This alert has already been verified.' })
                 : res.status(404).json({ success: false, message: 'Alert not found.' });
         }
+        // Reporter gains reputation for a verified alert
+        await changeReputation(alert.reportedBy, REPUTATION.ALERT_VERIFIED, `verify ${alert._id}`);
         console.log(`[SUCCESS: alertRoutes.js, PATCH /verify] Alert ${alert._id} verified by ${req.user.username}`);
         return res.status(200).json({ success: true, message: 'Alert verified.', alert: alert.toPublicJSON(req.user) });
     } catch (error) {
@@ -365,7 +392,7 @@ router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, as
                 $inc: { confirmationCount: 1 },
             },
             { new: true }
-        ).select('confirmationCount');
+        ).select('confirmationCount reportedBy');
 
         if (!alert) {
             // Work out why nothing was updated
@@ -382,6 +409,8 @@ router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, as
             return res.status(409).json({ success: false, message: 'You have already confirmed this alert.' });
         }
 
+        // Reporter gains reputation when another user confirms their alert
+        await changeReputation(alert.reportedBy, REPUTATION.ALERT_CONFIRMED, `confirm ${alert._id}`);
         console.log(`[SUCCESS: alertRoutes.js, PATCH /confirm] Alert ${alert._id} confirmed by ${req.user.username}`);
         return res.status(200).json({
             success: true,
@@ -412,7 +441,7 @@ router.patch('/unconfirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, 
                 $inc: { confirmationCount: -1 },
             },
             { new: true }
-        ).select('confirmationCount');
+        ).select('confirmationCount reportedBy');
 
         if (!alert) {
             const exists = await Alert.exists({ _id: req.params.id });
@@ -421,6 +450,8 @@ router.patch('/unconfirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, 
                 : res.status(404).json({ success: false, message: 'Alert not found.' });
         }
 
+        // Undo the confirmation reputation so confirm/unconfirm cannot be repeated to inflate it
+        await changeReputation(alert.reportedBy, -REPUTATION.ALERT_CONFIRMED, `unconfirm ${alert._id}`);
         console.log(`[SUCCESS: alertRoutes.js, PATCH /unconfirm] Confirmation removed from alert ${alert._id} by ${req.user.username}`);
         return res.status(200).json({
             success: true,
@@ -481,7 +512,10 @@ router.delete('/delete/:id', generalRateLimiter, checkJwtToken, requireAdmin, ch
             return res.status(404).json({ success: false, message: 'Alert not found.' });
         }
         if (alert.alertVerification?.status === 'pending' && alert.reportedBy) {
-            await User.updateOne({ _id: alert.reportedBy }, { $inc: { rejectedAlerts: 1 } });
+            // Rejected alert: count it and remove reputation (floored at 0) in one update
+            await changeReputation(alert.reportedBy, REPUTATION.ALERT_REJECTED, `reject ${alert._id}`, {
+                rejectedAlerts: { $add: [{ $ifNull: ['$rejectedAlerts', 0] }, 1] },
+            });
         }
         // Remove the photo files (path.basename stops a stored url from pointing outside UPLOAD_DIR)
         await Promise.all((alert.media || []).map((m) =>
