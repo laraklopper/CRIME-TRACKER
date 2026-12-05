@@ -157,33 +157,49 @@ export default function Profile(
     }
   },[setError, setCurrentUser])
 
-  /*Sends a DELETE request to /users/deleteUser/:id. the server
-  deletes the currentLoggedIn users profile after the user clicks on 
-  the logout button.*/
-const deleteProfile = useCallback(async () => {
-  try {
+  /*Sends a DELETE request to /users/deleteUser/:id. The server deletes
+  the logged-in user's profile (the id must match the JWT), then the
+  user is logged out. UserProfile.js asks for confirmation first*/
+  const deleteProfile = useCallback(async () => {
+    setError?.(null)// Clear old errors
     const token = localStorage.getItem('token')
-    if (!token) {
+    //Conditional rendering to check if token and user exist
+    if (!token || !currentUser?._id) {
       const msg = 'User is not authenticated. Please log in again.'
       setError?.(msg)
       alert(msg)
       return
     }
-    const response = await fetch('http://localstorage:3001/users/deleteProfile/:id',{
-      method: 'DELETE',
-      mode: 'cors',
-      headers: {
-        'Content-Type':'application/json',
-        'Authorization':`Bearer ${token}`
-      }
-    }
-      
 
-    )
-  } catch (error) {
-    setError()
-  }
-},[setError])
+    try {
+      const response = await fetch(`http://localhost:3001/users/deleteUser/${currentUser._id}`, {
+        method: 'DELETE',//HTTP request method
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`// Attach JWT token for authorization
+        }
+      })
+
+      const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      if (!response.ok) {
+        const errorMessage = data.message || 'Failed to delete profile.'
+        setError?.(errorMessage)
+        console.error('[ERROR: Profile.js, deleteProfile]', errorMessage)
+        alert(errorMessage)
+        return
+      }
+
+      console.log('[SUCCESS: Profile.js] Profile deleted')
+      alert(data.message || 'Profile deleted successfully.')
+      logout?.()// Clear the token and stored user, then redirect to the login page
+    } catch (error) {
+      const msg = 'Unable to reach the server. Please try again.'
+      setError?.(msg)
+      console.error('[ERROR: Profile.js, deleteProfile]', error?.message)
+      alert(msg)
+    }
+  },[setError, currentUser, logout])
 
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile(prev => (!prev))

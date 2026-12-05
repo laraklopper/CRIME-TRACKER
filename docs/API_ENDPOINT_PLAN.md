@@ -60,17 +60,21 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 | `PATCH` | `/auth/setAdmin` | Upgrade the logged-in user to admin (OWNER, 21+, not banned, minimum account age, one-time offer). Returns a new token and user | JWT (`checkJwtToken`) |
 | `PATCH` | `/auth/declineAdmin` | Decline the one-time admin offer. Returns a new token and user | JWT (`checkJwtToken`) |
 | `PATCH` | `/auth/clearAdmin` | Remove admin status from the logged-in user (the offer is not offered again). Returns a new token and user | JWT (`checkJwtToken`) |
-|`DELETE`|`/auth/deleteProfile/:id` |Route to delete Current(loggedIn) users account/profile| JWT |
+
 ### 2.2. USER ROUTES
 
 The router is mounted at **`/users`** by [`app.js`](../server/app.js). 
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
 |--------|----------|------|---|
-| `GET` | `users/fetchUsers` | Fetch all users| JWT |
-| `GET` | `users/me` | fetch current user profile| JWT|
-| `PATCH` |`/users/editProfile `| current user, identified by the JWT; only the fields sent are changed| JWT |
-| `PATCH` | `/users/editPassword/` | Route to edit loggedIn user password |JWT |
+| `GET` | `/users/fetchUsers` | Fetch all users (summary fields plus verified alert count) | JWT + admin (`requireAdmin`) |
+| `GET` | `/users/me` | Fetch the current user's profile | JWT |
+| `GET` | `/users/fetchUser/:id` | Fetch a single user's full profile | JWT + admin (`requireAdmin`) |
+| `PATCH` | `/users/editProfile` | Edit the current user's profile (identified by the JWT); only the fields sent are changed | JWT |
+| `PATCH` | `/users/editPassword` | Change the current user's password (max 3 attempts per hour) | JWT |
+| `PATCH` | `/users/ban/:id` | Ban a user (default 14 days). Admins cannot ban themselves or other admins | JWT + admin (`requireAdmin`) |
+| `PATCH` | `/users/unban/:id` | Lift a user's ban | JWT + admin (`requireAdmin`) |
+| `DELETE` | `/users/deleteUser/:id` | Delete the current user's profile. The `:id` must match the user in the JWT (403 otherwise). The user's alerts are kept | JWT |
 
 ### 2.3. ALERT ROUTES
 

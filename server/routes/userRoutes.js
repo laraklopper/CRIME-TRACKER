@@ -359,4 +359,36 @@ router.patch('/unban/:id', generalRateLimiter, checkJwtToken, requireAdmin, chec
     }
 })
 
+/*──────────────────────────── DELETE ROUTES ──────────────────────────────────
+   DELETE: DELETE — Used to remove information from the database
+────────────────────────────────────────────────────────────────────────────────*/
+/* DELETE /users/deleteUser/:id  (current user only, used by Profile.js)
+- checkJwtToken: user must be logged in (sets req.user.userId)
+- The :id in the URL must match the id in the JWT, so a user can only delete their own profile.
+- The user's alerts are kept (they remain part of the crime record); populated
+  reportedBy fields will be null, so the client shows the reporter as 'Unknown'.*/
+router.delete('/deleteUser/:id', generalRateLimiter, checkJwtToken, checkUserId, async (req, res) => {
+    try {
+        const userId = req.user.userId;// Set by generateToken in middleware.js
+        // Conditional rendering to make sure users can only delete their own profile
+        if (req.params.id !== String(userId)) {
+            console.error(`[ERROR: userRoutes.js, DELETE /deleteUser] User ${userId} tried to delete user ${req.params.id}`);
+            return res.status(403).json({ success: false, message: 'You can only delete your own profile.' });
+        }
+
+        const deletedUser = await User.findByIdAndDelete(userId);
+        // Conditional rendering to check if user exists
+        if (!deletedUser) {
+            console.error('[ERROR: userRoutes.js, DELETE /deleteUser] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+
+        console.log(`[SUCCESS: userRoutes.js, DELETE /deleteUser] Profile deleted for user: ${userId}`);
+        return res.status(200).json({ success: true, message: 'Profile deleted successfully.' });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, DELETE /deleteUser]', error.message);
+        return res.status(500).json({ success: false, message: 'Error deleting profile.' });
+    }
+})
+
 module.exports = router;
