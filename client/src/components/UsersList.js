@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../css/componentCSS/Tables.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import UserPanal from './UserPanal';
 export default function UsersList() {
+    const [banUser, setBanUser] = useState(false)
+    const [selectedUserId, setSelectedUserId] = useState()// User Id of the row the panal is open for
   return (
     <div id='usersList'>
           <Row id='userListRow'>
@@ -54,7 +56,9 @@ export default function UsersList() {
                   </Row>
                   <div>
                         <UserPanal/>
+                        {banUser}
                   </div>
+                  
     </div>
   )
 }

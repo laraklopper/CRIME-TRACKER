@@ -8,7 +8,7 @@ import { PenOff, X } from 'lucide-react';
 
 export default function UserPanal() {
   return (
-    <div id='userPanal'>
+    <div id='userPanal' role='group'>
         <Row id='userHeadRow'>
             <Col id='userHeadCol'>
                 <Stack direction="horizontal" gap={3} id='userHeadStack'>
