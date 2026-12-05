@@ -91,6 +91,7 @@ export default function AlertVerification({
                                 <Button
                                 variant='light'
                                 className='viewReportBtn'
+                                id='viewPanalBtn'
                                 type='button'
                                 onClick={() => setSelectedId(alrt._id)}
                                 aria-label={`View alert ${alrt.title}`}

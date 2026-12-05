@@ -100,9 +100,31 @@ thead, tr, th{
     border: solid;
     text-align: center;
 }
+tbody td{
+    font-weight: 700;
+    margin: 0px;
+}
 tbody, td, tfoot, th, thead, tr{
     border: solid;
     
+}
+
+.btnDiv{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#viewPanalBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0px;
+    padding: 0px;
+    width: 150px;
+    height: 40px;
+    font-weight: 700;
 }
 /* PAGINATION */
 #paginationBlock2{
@@ -111,7 +133,7 @@ tbody, td, tfoot, th, thead, tr{
     justify-content: center;
     gap: 10px;
     margin: 0px;
-    padding: 0pz;
+    padding: 0px;
 }
 .pagLabel,
 #pagSizeText{

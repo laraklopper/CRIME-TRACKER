@@ -178,6 +178,7 @@ export default function UsersList({
                                         <Button
                                         variant='light'
                                         className='viewBtn'
+                                        id='viewPanalBtn'
                                         type='button'
                                         disabled={viewDisabled}
                                         onClick={() => viewUser(user._id, i + 1)}
