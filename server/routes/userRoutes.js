@@ -219,6 +219,7 @@ router.patch('/editPassword', checkJwtToken, passwordUpdateRateLimiter, checkPas
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 })
-
+// Route to ban a user
+router.patch('/ban:id')
 
 module.exports = router;
