@@ -1,24 +1,56 @@
 #reportSection1{
     display: flex;
+    flex-direction: column;
     width: 100%;
     margin: 0px;
     padding: 0px;
-}
-#addReportRow{
-    display: flex;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-}
-#addReportCol{
-    display: flex;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
+    background-color: #93A0AB;
+    /* background-color: #7d9157; */
 }
 #addReportPanal{
     display: flex;
+    flex-direction: column;
+    align-items: center;
     margin: 0px;
     padding: 0px;
     width: 100%;
+}
+#addReportRow,
+#alertFormRow{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#addReportCol2{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+}
+#addReportCol1,
+#addReportCol3{
+    
+    margin: 0px;
+    padding: 0px;
+    
+}
+#addReportBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #4D5359;
+}
+#alertFormCol2{
+    margin: 0px;
+    padding: 0px;
+}
+#alertFormCol1,
+#alertFormCol3{
+    margin: 0px;
+    padding: 0px;
 }

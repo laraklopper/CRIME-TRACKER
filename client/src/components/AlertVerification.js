@@ -54,6 +54,10 @@ export default function AlertVerification({
             setBusy(false)
         }
     }
+    
+    if (alert.severity) {
+        
+    }
 
   return (
     <div id='alertsList'>

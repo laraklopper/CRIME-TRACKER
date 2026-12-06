@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
 import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory } from '../util/alertUtil';
+import AlertsMsg from '../components/AlertsMsg';
 
 export default function Report(
   {
@@ -122,9 +123,11 @@ export default function Report(
     <div id='pageContainer'>
       <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
       <section id='reportSection1'>
-         <Row id='addReportRow'>
-        <Col id='addReportCol'>
-          <div id='addReportPanal'>
+      <div id='addReportPanal'>
+   <Row id='addReportRow'>
+   <Col id='addReportCol1'/>
+        <Col id='addReportCol2' md='10'>
+          <div id='addReportBlock'>
             <ReportForm
               currentUser={currentUser}
               alertData={alertData}
@@ -136,7 +139,17 @@ export default function Report(
             />
           </div>
         </Col>
+        <Col id='addReportCol3'/>
       </Row>
+      <Row id='alertFormRow'>
+        <Col id='alertFormCol1'/>
+        <Col id='alertFormCol2' md='10'>
+          <AlertsMsg currentUser={currentUser}/>
+        </Col>
+        <Col id='alertFormCol3'/>
+      </Row>
+      </div>
+      
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

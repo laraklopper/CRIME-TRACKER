@@ -126,6 +126,7 @@ Bootstrap container
     width: 100%;
     margin: 0px;
     padding: 0px;
+    color: #7c2828;
 }
 ```
 
