@@ -32,14 +32,14 @@ const alertSchema = new mongoose.Schema({
     //Short headline for the alert (shown in lists / map popups)
     title: {
         type: String,
-        required: true,
+        required: [true, 'alert title is required'],
         trim: true,
         maxlength: 120
     },
     //Full details of what happened
     description: {
         type: String,
-        required: true,
+        required: [true, 'alert description is required'],
         trim: true,
         maxlength: 2000
     }, // strip HTML before saving
@@ -47,18 +47,19 @@ const alertSchema = new mongoose.Schema({
     category: {
         type: mongoose.SchemaTypes.ObjectId,
         ref: 'Category',
-        required: true
+        required: [true, 'alert category is required']
     },
     //How serious the incident is (must be one of SEVERITIES)
     severity: {
         type: String,
         enum: SEVERITIES,
-        required: true
+        trim: true,
+        required: [true, 'alert severity is required']
     },
     //GeoJSON point (coordinates) used for map display and geo queries
     location: {
         type: pointSchema,
-        required: true
+        required: [true, 'alert location is required']
     }, // where it happened
     //Optional readable description of the location (street, suburb, landmark)
     address: {
@@ -69,7 +70,7 @@ const alertSchema = new mongoose.Schema({
     // Field for alert date (when the incident happened, not when it was reported)
     alertDate: {
       type: Date,
-      required: true,
+      required: [true, 'alert date is required'],
       // Reject dates in the future
       validate: {
         validator: (d) => d <= new Date(),
