@@ -18,14 +18,17 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const multer = require('multer');
 const sharp = require('sharp');
+// IMPORT SCHEMAS:
 const Alert = require('../models/alertSchema')
 const Category = require('../models/categorySchema')
 const User = require('../models/userSchema')
+// IMPORT MIDDLEWARE
 const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
+// IMPORT UTILITY FUNCTIONS
 const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, isLngLat } = require('../util/schemaUtil')
 const { seedList: categorySeedList } = require('../seedData/categories')
 const { REPUTATION } = require('../util/userUtil')
-const router = express.Router()
+const router = express.Router()// Create a new router object using Express
 
 /*Helper to add (or subtract) reputation points for a user.
 - Reputation never drops below 0 (the floor is applied in the same atomic update)
@@ -118,7 +121,9 @@ const fetchAlertPage = async (filter, { page, limit }, viewer) => {
 
 // Middleware to return 400 if :id is not a valid ObjectId
 const checkAlertId = (req, res, next) => {
+    // Conditional rendering to check if the alertId is valid
     if (!mongoose.isValidObjectId(req.params.id)) {
+        console.error('[ERROR: alertRoutes.js] Invalid alert id');
         return res.status(400).json({ success: false, message: 'Invalid alert id.' });
     }
     next();
@@ -239,6 +244,8 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         // Check that the category exists and is active
         const selectedCategory = await Category.findOne({ _id: category, isActive: true }).select('slug');
         if (!selectedCategory) {
+            console.error('');
+            
             return res.status(400).json({ success: false, message: 'Please select a valid category.' });
         }
 
@@ -301,6 +308,7 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
 
         await alert.validate();// Validate before writing any files to disk
 
+        // Conditional rendering
         if (processed.length) {
             await fs.mkdir(UPLOAD_DIR, { recursive: true });
             for (const p of processed) {
@@ -372,15 +380,20 @@ A logged in user confirms a verified alert (e.g. they also witnessed it).
 - The check and update run as one query, so double clicks cannot count twice*/
 router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, async (req, res) => {
     try {
-        const user = await User.findById(req.user.userId).select('ban');
+        const user = await User.findById(req.user.userId)
+        .select('ban');
+        // Conditional rendering to check if user is found
         if (!user) {
+            console.error('[ERROR: alertRoutes.js /confirm/:id ] User not found.');
             return res.status(404).json({ success: false, message: 'User not found.' });
         }
+        // Conditional rendering to chech if user is currently banned
         if (user.isCurrentlyBanned) {
+            console.error('[ERROR: alertRoutes.js /confirm/:id ]Banned users cannot confirm alerts.');
             return res.status(403).json({ success: false, message: 'Banned users cannot confirm alerts.' });
         }
 
-        const alert = await Alert.findOneAndUpdate(
+        const alert = await Alert.findOneAndUpdate(//find and update the alert
             {
                 _id: req.params.id,
                 'alertVerification.status': 'verified',
@@ -394,16 +407,23 @@ router.patch('/confirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, as
             { new: true }
         ).select('confirmationCount reportedBy');
 
+        // Conditional rendering
         if (!alert) {
             // Work out why nothing was updated
             const existing = await Alert.findById(req.params.id).select('alertVerification.status reportedBy confirmedBy');
+            // Check if the alert was found
             if (!existing) {
+                console.error('[ERROR: alertRoutes.js confirm/:id] Alert not found');              
                 return res.status(404).json({ success: false, message: 'Alert not found.' });
             }
+            // Check if the alert was verified
             if (existing.alertVerification?.status !== 'verified') {
+                console.error('[ERROR: alertRoutes.js confirm/:id]: Only verified alerts can be confirmed.');
                 return res.status(409).json({ success: false, message: 'Only verified alerts can be confirmed.' });
             }
+            // Check if the user reported the alert
             if (String(existing.reportedBy) === String(user._id)) {
+                console.error('[ERROR: alertRoutes.js confirm/:id] You cannot confirm your own alert.');
                 return res.status(403).json({ success: false, message: 'You cannot confirm your own alert.' });
             }
             return res.status(409).json({ success: false, message: 'You have already confirmed this alert.' });
@@ -430,11 +450,13 @@ A logged in user removes their own confirmation from an alert.
 router.patch('/unconfirm/:id', generalRateLimiter, checkJwtToken, checkAlertId, async (req, res) => {
     try {
         const userId = req.user.userId;
+        // Conditional rendering to check if the userId is valid
         if (!mongoose.isValidObjectId(userId)) {
+            console.error('[ERROR: alertRoutes.js, PATCH /unconfirm/:id]: Invalid user ');
             return res.status(401).json({ success: false, message: 'Invalid user.' });
         }
 
-        const alert = await Alert.findOneAndUpdate(
+        const alert = await Alert.findOneAndUpdate(//Find alert and update
             { _id: req.params.id, confirmedBy: userId, confirmationCount: { $gt: 0 } },
             {
                 $pull: { confirmedBy: userId },
@@ -470,18 +492,24 @@ Active categories are shown in the ReportForm.js CATEGORY select.
 'Other' cannot be deactivated because the IF OTHER field depends on it*/
 router.patch('/categories/:id/active', generalRateLimiter, checkJwtToken, requireAdmin, async (req, res) => {
     try {
+        // Conditional rendering to check if the category id is valid
         if (!mongoose.isValidObjectId(req.params.id)) {
+            console.error('[ERROR: alertRoutes.js, PATCH /categories/active]: Invalid category id');
             return res.status(400).json({ success: false, message: 'Invalid category id.' });
         }
         const isActive = req.body?.isActive;
+        // Conditional rendering
         if (typeof isActive !== 'boolean') {
+            console.error('[ERROR: alertRoutes.js, PATCH /categories/active]: isActive must be true or false. ');
             return res.status(400).json({ success: false, message: 'isActive must be true or false.' });
         }
         const category = await Category.findById(req.params.id);
         if (!category) {
+            console.error('[ERROR: alertRoutes.js, PATCH /categories/active]: Category not found');
             return res.status(404).json({ success: false, message: 'Category not found.' });
         }
         if (!isActive && category.slug === OTHER_CATEGORY_SLUG) {
+            console.error('[ERROR: alertRoutes.js, PATCH /categories/active]: The Other category cannot be deactivated.');
             return res.status(400).json({ success: false, message: "The 'Other' category cannot be deactivated." });
         }
         category.isActive = isActive;
