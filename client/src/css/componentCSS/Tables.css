@@ -21,6 +21,7 @@
 #usersTableWrapper,
 .alertsTableWrapper{
     display: flex;
+    flex-direction: column;
     width: 100%;
     margin: 0px;
     padding: 0px;
@@ -54,22 +55,22 @@
 #alertVerifyTable thead tr:nth-child(even){background: #212529; 
 color: #fff;
 border: solid #383838;
-};
-#alertVerifyTable thead tr:nth-child(odd){ background: #fff; 
+}
+#alertVerifyTable thead tr:nth-child(odd){ background: #fff;
 color: #212529;
 font-weight: 700;
 text-align: center;
-border: solid #383838 2px;};
-#categoryTable thead tr:nth-child(odd){ 
+border: solid #383838 2px;}
+#categoryTable thead tr:nth-child(odd){
     border: solid #383838;
-    background: #fff; 
+    background: #fff;
 font-weight: 700;
-};
+}
 #categoryTable thead tr:nth-child(even){
     background: #212529;
     text-align: center;
     border: solid #383838;
-};
+}
 #alertVerifyTable tbody tr:nth-child(odd),
 #categoryTable tbody tr:nth-child(odd) { 
     background: #A7BCD1; 
@@ -80,11 +81,28 @@ font-weight: 700;
 }
 #alertVerifyTable tbody tr:nth-child(even),
 #categoryTable tbody  tr:nth-child(even) { 
-    background: #8797A8; 
-    color: #000; 
+    background: #8797A8;
+    color: #000;
     border: solid #383838;
     font-weight: 700;
     text-align: center;
+}
+/* AlertVerification.js: alert rows coloured by severity (overrides the striped rows above) */
+#alertVerifyTable tbody tr.severity-low{
+    background: #d9aa1ebd;
+    color: #000;
+}
+#alertVerifyTable tbody tr.severity-medium{
+    background: #cca635;
+    color: #000;
+}
+#alertVerifyTable tbody tr.severity-high{
+    background: #D60000;
+    color: #fff;
+}
+#alertVerifyTable tbody tr.severity-critical{
+    background: #AD0000;
+    color: #fff;
 }
 
 /* CategoryManager.js: space above the categories table and centred switches */

@@ -55,27 +55,11 @@ export default function AlertVerification({
         }
     }
     
-    // Base the backgroundColor for row in the alertVerifyTable on the severity 
-// if(SEVERITIES.low){
-//    <tr style={{backgroundColor: '#d9aa1ebd'}}>
-
-//    </tr> 
-// }
-// if(SEVERITIES.medium){
-//    <tr style={{backgroundColor: '#cca635'}}>
-
-//    </tr> 
-// }
-// if(SEVERITIES.high){
-//    <tr style={{backgroundColor: '#D60000'}}>
-
-//    </tr> 
-// }
-// if(SEVERITIES.critical){
-//    <tr style={{backgroundColor: '#AD0000'}}>
-
-//    </tr> 
-// }
+    // Row class for the alertVerifyTable: background colour is based on the severity (see Tables.css)
+    const rowClass = (alrt) => [
+        alrt.severity ? `severity-${alrt.severity}` : null,
+        alrt._id === selectedId ? 'selectedRow' : null
+    ].filter(Boolean).join(' ') || undefined
 
   return (
     <div id='alertsList'>
@@ -104,7 +88,7 @@ export default function AlertVerification({
                     ) : alerts.length === 0 ? (
                         <tr><td colSpan={colCount} style={{textAlign: 'center'}}>NO ALERTS FOUND</td></tr>
                     ) : alerts.map((alrt, index) => (
-                    <tr key={alrt._id} className={alrt._id === selectedId ? 'selectedRow' : undefined}>
+                    <tr key={alrt._id} className={rowClass(alrt)}>
                         <td>{(page - 1) * pageSize + index + 1}</td>
                         <td>{alrt.title}</td>
                         <td>{alrt.category?.name || '-'}</td>
