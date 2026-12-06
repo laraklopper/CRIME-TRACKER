@@ -13,6 +13,7 @@ import {
   buildEditProfilePayload,
   validateEditProfilePayload
 } from '../util/formUtil';
+import { UserKey } from 'lucide-react';
 
 export default function Profile(
   {
@@ -214,6 +215,15 @@ export default function Profile(
   return (
     <div id='pageContainer'>
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
+      <Row id='eventRow'>
+        <Col id='eventCol'>
+          <div className='eventBar'>
+            <div className='eventTrack'>
+              <UserKey size={32}  style={{color: '#000'}} className='eventSlide' aria-hidden='true' focusable='false'/>
+            </div>
+            </div>
+            </Col>
+            </Row>
       <section id='profileSection1'>
       {/* USER PROFILE */}
       <div id='profilePanal'>

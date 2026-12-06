@@ -11,6 +11,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AdminRegisForm from '../components/AdminRegisForm';
+import { DoorClosedLocked } from 'lucide-react';
 
 //====MAIN HOME FUNCTION COMPONENT========
 export default function Home(//Export default Home.js function component
@@ -37,6 +38,15 @@ export default function Home(//Export default Home.js function component
     {/* ============HEADER================== */}
     {/* Render the Header.js component with 'DASHBOARD' as the heading */}
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
+      <Row id='eventRow'>
+        <Col id='eventCol'>
+          <div className='eventBar'>
+            <div className='eventTrack'>
+              <DoorClosedLocked className='eventSlide' color='#000' aria-hidden='true' focusable='false'/>
+            </div>
+          </div>
+        </Col>
+      </Row>
       {/* =============================
       SECTION 1:
       =================== */}
@@ -52,6 +62,9 @@ export default function Home(//Export default Home.js function component
         </Col>
         <Col id='welcomeCol3'/>
       </Row>
+      </div>
+      </section>
+
       <div>
       {/* TOGGLE THE ADMIN REGISTRATION FORM based on the requirements 
       for admin registration: 
@@ -62,6 +75,7 @@ export default function Home(//Export default Home.js function component
       - has been a user for 3 months (1 day during development) */}
   {showAdminForm && (
  <div id='adminRegisPanal'>
+ <section>
         <Row id='adminRegisRow'>
           <Col md={12} id='adminRegisCol'>
             <div id='adminRegisDiv'>
@@ -72,11 +86,11 @@ export default function Home(//Export default Home.js function component
             </div>
           </Col>
         </Row>
+         </section>
       </div>
       )}
       </div>
-        </div>
-      </section>
+        
       {/* ========FOOTER============= */}
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

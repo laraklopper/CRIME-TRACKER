@@ -10,6 +10,7 @@ import AlertVerification from '../components/AlertVerification'
 import CategoryManager from '../components/CategoryManager'
 import useAlertList from '../hooks/useAlertList'
 import { alertRequest } from '../util/alertUtil'
+import { FolderLock } from 'lucide-react';
 
 // =======MAIN (Admin Only) MANAGE ALERT COMPONENT=======//
 export default function ManageAlerts(//Export default ManageAlerts.js component
@@ -64,6 +65,15 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
     {/* ----------Screen Reader Header---------- */}
     <p className='visually-hidden' id='pageTitle'>Admin only Alert Management page</p>
       <Header heading={'MANAGE ALERTS'} loggedIn={loggedIn} currentUser={currentUser}/>
+      <Row id='eventRow'>
+        <Col id='eventCol'>
+          <div className='eventBar'>
+            <div className='eventTrack'>
+              <FolderLock style={{fill: '#f4f4d6', color: '#000'}} size={32} className='eventSlide' aria-hidden='true' focusable='false'/>
+            </div>
+          </div>
+        </Col>
+      </Row>
       {/* =============
       SECTION 1:
       ============= */}

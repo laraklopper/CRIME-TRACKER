@@ -8,6 +8,7 @@ import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
 import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory } from '../util/alertUtil';
 import AlertsMsg from '../components/AlertsMsg';
+import { FileLock } from 'lucide-react';
 
 export default function Report(
   {
@@ -120,8 +121,25 @@ export default function Report(
   },[alertData, categories, setError, resetAlertForm])
 
   return (
-    <div id='pageContainer'>
+    <div id='pageContainer' aria-labelledby='pageTitle'>
+    {/* ----------Screen Reader Heading------------ */}
+    <p className='visually-hidden' id='pageTitle'>Report page</p>
+    {/* ============HEADER================== */}
+    {/* Render the Header.js component with 'REPORT' as the heading */}
       <Header heading={'REPORT'} currentUser={currentUser} loggedIn={loggedIn}/>
+      {/* ======EVENT/ANIMATION=========== */}
+      <Row id='eventRow'>
+        <Col id='eventCol'>
+          <div className='eventBar'>
+            <div className='eventTrack'>
+              <FileLock style={{fill: '#f4f4d6', color: '#000'}} size={32} className='eventSlide' aria-hidden='true' focusable='false'/>
+            </div>
+          </div>
+        </Col>
+      </Row>
+      {/* ================
+      SECTION 1
+      ============= */}
       <section id='reportSection1'>
       <div id='addReportPanal'>
    <Row id='addReportRow'>
@@ -148,8 +166,7 @@ export default function Report(
         </Col>
         <Col id='alertFormCol3'/>
       </Row>
-      </div>
-      
+      </div>      
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
