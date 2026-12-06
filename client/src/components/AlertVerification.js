@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import AlertPanal from './AlertPanal';
 import { PAGE_SIZES } from '../util/alertUtil';
 import { dateDisplay } from '../util/dateUtil';
+import AlertsMsg from './AlertsMsg';
 
 /*Paginated alerts table + detail panal. The page fetches the alerts and passes them in:
 - ManageAlerts.js: mode 'admin', unverified alerts, onVerify/onDelete
@@ -18,6 +19,7 @@ export default function AlertVerification({
     mode = 'public',// 'admin' | 'public'
     title = 'ALERTS',
     loading = false,
+    currentUser,
     page = 1,
     totalPages = 1,
     total = 0,
@@ -161,10 +163,20 @@ export default function AlertVerification({
                             </div>
                         </td>
                     </tr>
+                
                 </tfoot>
             </table>
         </Col>
         <Col id='verificationCol2'/>
+         </Row>
+         <Row id='alertMsgRow'>
+         <Col id='alertMsgCol1'/>
+                <Col md={10} id='alertMsgCol2'>
+                      <AlertsMsg
+                            currentUser={currentUser}/>
+
+                </Col>
+<Col/>
          </Row>
       </div>
       {/* PANAL */}

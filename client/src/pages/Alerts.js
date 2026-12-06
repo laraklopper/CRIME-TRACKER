@@ -89,6 +89,7 @@ export default function Alerts(
         onDelete={userIsAdmin ? deleteAlert : undefined}
         onConfirm={confirmAlert}
         onUnconfirm={unconfirmAlert}
+        currentUser={currentUser}
         />
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>

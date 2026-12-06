@@ -97,6 +97,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
+#alertMsgRow,
 #toggleCategoryRow,
 #categoriesRow{
     width: 100%;
@@ -110,6 +111,14 @@ LAYOUT
     padding: 0px;
     display: flex;
 }
+#alertMsgCol2{
+    display: flex;
+    align-items: flex-start;
+    margin: 0px;
+    padding: 0px;
+}
+#alertMsgCol1,
+#alertMsgCol3,
 #toggleCategoryCol1,
 #toggleCategoryCol3{
     margin: 0px;
@@ -130,8 +139,13 @@ LAYOUT
 }
 #toggleListDiv{
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    
+}
+#alertsDetailsStack{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
 }
 /* BUTTONS */
 #toggleCategoryBtn,

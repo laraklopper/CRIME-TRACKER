@@ -82,6 +82,7 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           onPageSizeChange={list.changePageSize}
           onVerify={verifyAlert}
           onDelete={deleteAlert}
+          currentUser={currentUser}
           />
         </div>
       </section>
