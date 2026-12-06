@@ -17,11 +17,10 @@ export default function AlertsMsg({currentUser}) {
         </ul>
       </div>
       {/* only display if it is an admin user */}
-      {currentUser.isAdmin && (
+      {currentUser?.admin === true && (
       <div className="p-1">
         <ul className='alertsInfoList'>
             <li>if a users reputation is `50` and the alert severity is `low` or `medium` the alert is automatically verified</li>
-            <li></li>
         </ul>
       </div>
       )}

@@ -38,6 +38,7 @@ mongoose.set('strictPopulate', false)
 // Connect to MongoDB first; only start listening once the DB is available.
 // This avoids “server started but DB is down” race conditions.
 connectDB().then(() => {
+    alertRoutes.startAutoDelete()// AUTOMATIC ALERT REMOVAL (see docs/API_ENDPOINT_PLAN.md)
     app.listen(port, () => {
         console.info(`[INFO:app.js] server is running on ${port}`)
     })

@@ -10,6 +10,9 @@ mounted at /alerts by app.js
 - PATCH : alerts/confirm/:id - a user confirms a verified alert (once per user, not their own)
 - PATCH : alerts/unconfirm/:id - a user removes their own confirmation from an alert
 - DELETE : alerts/delete/:id - delete an alert (admin only)
+Automatic rules (see docs/API_ENDPOINT_PLAN.md, 5.1. ROUTER NOTES):
+- AUTOMATIC VERIFICATION: applied in POST /report based on the reporter's reputation and the severity
+- AUTOMATIC ALERT REMOVAL: purgeExpiredAlerts(), run on a timer by startAutoDelete() (called from app.js)
 */
 const express = require('express');
 const path = require('path');
@@ -25,7 +28,7 @@ const User = require('../models/userSchema')
 // IMPORT MIDDLEWARE
 const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
 // IMPORT UTILITY FUNCTIONS
-const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, isLngLat } = require('../util/schemaUtil')
+const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, DAY_MS, isLngLat } = require('../util/schemaUtil')
 const { seedList: categorySeedList } = require('../seedData/categories')
 const { REPUTATION } = require('../util/userUtil')
 const router = express.Router()// Create a new router object using Express
@@ -54,8 +57,59 @@ const changeReputation = async (userId, amount, reason, extraSet = {}) => {
     }
 };
 
+/*AUTOMATIC VERIFICATION: minimum reporter reputation needed per severity.
+'critical' is not listed, so critical alerts are never automatically verified*/
+const AUTO_VERIFY_REPUTATION = Object.freeze({ low: 50, medium: 50, high: 75 });
+
+/*AUTOMATIC ALERT REMOVAL: days after the alert was reported (createdAt) before it is deleted.
+'critical' is not listed, so critical alerts are never automatically deleted*/
+const AUTO_DELETE_DAYS = Object.freeze({
+    pending: { low: 30, medium: 30, high: 60 },// unverified alerts
+    verified: { low: 60, medium: 60, high: 90 },
+});
+const AUTO_DELETE_INTERVAL_MS = 6 * 60 * 60 * 1000;// Check for expired alerts every 6 hours
+
 // Folder where processed alert photos are saved (served by app.js at /uploads)
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'alerts');
+
+// Remove an alert's photo files (path.basename stops a stored url from pointing outside UPLOAD_DIR)
+const deleteAlertMedia = (alert) => Promise.all((alert.media || []).map((m) =>
+    fs.unlink(path.join(UPLOAD_DIR, path.basename(m.url))).catch(() => {})
+));
+
+/*Delete alerts that are older than AUTO_DELETE_DAYS for their status and severity, plus their photos.
+Auto deleted alerts are not counted as rejected, so the reporter's reputation is not changed.
+Returns the number of alerts deleted (errors are logged, not thrown)*/
+const purgeExpiredAlerts = async () => {
+    try {
+        const now = Date.now();
+        const conditions = Object.entries(AUTO_DELETE_DAYS).flatMap(([status, daysBySeverity]) =>
+            Object.entries(daysBySeverity).map(([severity, days]) => ({
+                'alertVerification.status': status,
+                severity,
+                createdAt: { $lt: new Date(now - days * DAY_MS) },
+            }))
+        );
+        const expired = await Alert.find({ $or: conditions }).select('media');
+        if (!expired.length) return 0;
+        await Alert.deleteMany({ _id: { $in: expired.map((a) => a._id) } });
+        await Promise.all(expired.map(deleteAlertMedia));
+        console.info(`[INFO: alertRoutes.js, purgeExpiredAlerts] ${expired.length} expired alert(s) deleted`);
+        return expired.length;
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, purgeExpiredAlerts]', error.message);
+        return 0;
+    }
+};
+
+// Run purgeExpiredAlerts now and then every AUTO_DELETE_INTERVAL_MS (call once the DB is connected)
+let autoDeleteTimer = null;
+const startAutoDelete = () => {
+    if (autoDeleteTimer) return;// Only start one timer
+    purgeExpiredAlerts();
+    autoDeleteTimer = setInterval(purgeExpiredAlerts, AUTO_DELETE_INTERVAL_MS);
+    autoDeleteTimer.unref();// Do not keep the process alive just for this timer
+};
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 /*Multer keeps the uploaded files in memory so sharp can strip
@@ -209,7 +263,9 @@ Fields: title, description, category (Category _id), otherCategory (required whe
 - checkJwtToken: user must be logged in. reportedBy is taken from the JWT, never from the body.
 - otherCategory: matched to an existing category by slug, or added as a new inactive category
   (hidden from the CATEGORY select until an admin sets isActive) and linked to the alert.
-- New alerts are saved with alertVerification.status 'pending' until an admin verifies them.*/
+- New alerts are saved with alertVerification.status 'pending' until an admin verifies them,
+  unless the reporter's reputation meets AUTO_VERIFY_REPUTATION for the severity (AUTOMATIC VERIFICATION).
+  Auto verified alerts have no verifiedBy and do not earn the ALERT_VERIFIED reputation.*/
 router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (req, res) => {
     const savedFiles = [];// Paths written to disk, removed again if the save fails
     try {
@@ -268,6 +324,10 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
             return res.status(403).json({ success: false, message: 'Banned users cannot report alerts.' });
         }
 
+        // AUTOMATIC VERIFICATION: trusted reporters skip admin verification (never for critical alerts)
+        const minReputation = AUTO_VERIFY_REPUTATION[severity];
+        const autoVerified = minReputation !== undefined && (user.reputation || 0) >= minReputation;
+
         /*Process photos in memory: rotate from EXIF, resize, convert to JPEG.
         sharp drops all metadata (including GPS) unless told to keep it*/
         const processed = await Promise.all((req.files || []).map(async (file) => ({
@@ -303,7 +363,7 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
             reportedBy: user._id,
             isAnonymous,
             media: processed.map((p) => ({ url: `/uploads/alerts/${p.name}`, type: 'image' })),
-            alertVerification: { status: 'pending' },
+            alertVerification: autoVerified ? { status: 'verified', date: new Date() } : { status: 'pending' },
         });
 
         await alert.validate();// Validate before writing any files to disk
@@ -319,10 +379,12 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         }
 
         await alert.save();
-        console.log(`[SUCCESS: alertRoutes.js, POST /report] Alert ${alert._id} reported by ${user.username}`);
+        console.log(`[SUCCESS: alertRoutes.js, POST /report] Alert ${alert._id} reported by ${user.username}${autoVerified ? ' (auto verified)' : ''}`);
         return res.status(201).json({
             success: true,
-            message: 'New alert successfully added for admin verification.',
+            message: autoVerified
+                ? 'New alert successfully added and automatically verified.'
+                : 'New alert successfully added for admin verification.',
             alert: alert.toPublicJSON(req.user),
         });
     } catch (error) {
@@ -545,10 +607,7 @@ router.delete('/delete/:id', generalRateLimiter, checkJwtToken, requireAdmin, ch
                 rejectedAlerts: { $add: [{ $ifNull: ['$rejectedAlerts', 0] }, 1] },
             });
         }
-        // Remove the photo files (path.basename stops a stored url from pointing outside UPLOAD_DIR)
-        await Promise.all((alert.media || []).map((m) =>
-            fs.unlink(path.join(UPLOAD_DIR, path.basename(m.url))).catch(() => {})
-        ));
+        await deleteAlertMedia(alert);// Remove the photo files
         console.log(`[SUCCESS: alertRoutes.js, DELETE /delete] Alert ${alert._id} deleted by ${req.user.username}`);
         return res.status(200).json({ success: true, message: 'Alert deleted.' });
     } catch (error) {
@@ -558,3 +617,5 @@ router.delete('/delete/:id', generalRateLimiter, checkJwtToken, requireAdmin, ch
 })
 
 module.exports = router
+module.exports.startAutoDelete = startAutoDelete// Started by app.js once the DB is connected
+module.exports.purgeExpiredAlerts = purgeExpiredAlerts

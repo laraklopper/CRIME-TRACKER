@@ -53,7 +53,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 |**ROUTER:**| **MOUNTED AT**|
 |------|----------|
 |*[authRoutes.js](../server/routes/authRoutes.js)*| /auth |
-|*[userRoutes.js](../server/routes/userRoutes.js)*|/user|
+|*[userRoutes.js](../server/routes/userRoutes.js)*|/users|
 |*[alertRoutes.js](../server/routes/alertRoutes.js)*|/alerts|
 ## 2. APPLICATION API SUMMARY
 
@@ -72,10 +72,12 @@ module.exports = router;// Export the router to be used in other parts of the ap
 | `PATCH` | `/users/ban/:id` | Ban a user (default 14 days). Admins cannot ban themselves or other admins | JWT + admin (`requireAdmin`) |
 | `PATCH` | `/users/unban/:id` | Lift a user's ban | JWT + admin (`requireAdmin`) |
 | `DELETE` | `/users/deleteUser/:id` | Delete the current user's profile. The `:id` must match the user in the JWT (403 otherwise). The user's alerts are kept | JWT |
-| `GET` | `/alerts/categories` | Fetch active alert categories | JWT |
+| `GET` | `/alerts/categories` | Fetch active alert categories (creates the default categories if none exist). Used by `ReportForm.js` | JWT |
+| `GET` | `/alerts/categories/all` | Fetch every category, active and inactive (inactive first), each with `alertCount`. Used by `CategoryManager.js` | JWT + admin |
+| `PATCH` | `/alerts/categories/:id/active` | Activate/deactivate a category. Body: `{ isActive: true \| false }`. The `Other` category cannot be deactivated | JWT + admin |
 | `GET` | `/alerts/fetchPending?page&limit` | Fetch unverified (pending) alerts, paginated (limit max 50). Used by `ManageAlerts.js` | JWT + admin |
 | `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
-| `POST` | `/alerts/report` | Add a new alert/report an alert |JWT |
+| `POST` | `/alerts/report` | Add a new alert/report an alert. Automatically verified if the reporter's reputation is high enough (see [5.1](#51-router-notes)) |JWT |
 | `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
 | `PATCH` | `/alerts/confirm/:id` | Confirm a verified alert (once per user, not your own alert). Returns `{ success, message, confirmationCount }` | JWT |
 | `PATCH` | `/alerts/unconfirm/:id` | Remove your own confirmation from an alert. Returns `{ success, message, confirmationCount }` | JWT |
@@ -124,10 +126,12 @@ The router is mounted at **`/alerts`** by [`app.js`](../server/app.js).
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
 |--------|----------|------|---|
-| `GET` | `/alerts/categories` | Fetch active alert categories | JWT |
+| `GET` | `/alerts/categories` | Fetch active alert categories (creates the default categories if none exist). Used by `ReportForm.js` | JWT |
+| `GET` | `/alerts/categories/all` | Fetch every category, active and inactive (inactive first), each with `alertCount`. Used by `CategoryManager.js` | JWT + admin |
+| `PATCH` | `/alerts/categories/:id/active` | Activate/deactivate a category. Body: `{ isActive: true \| false }`. The `Other` category cannot be deactivated | JWT + admin |
 | `GET` | `/alerts/fetchPending?page&limit` | Fetch unverified (pending) alerts, paginated (limit max 50). Used by `ManageAlerts.js` | JWT + admin |
 | `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
-| `POST` | `/alerts/report` | Add a new alert/report an alert |JWT |
+| `POST` | `/alerts/report` | Add a new alert/report an alert. Automatically verified if the reporter's reputation is high enough (see [5.1](#51-router-notes)) |JWT |
 | `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
 | `PATCH` | `/alerts/confirm/:id` | Confirm a verified alert (once per user, not your own alert). Returns `{ success, message, confirmationCount }` | JWT |
 | `PATCH` | `/alerts/unconfirm/:id` | Remove your own confirmation from an alert. Returns `{ success, message, confirmationCount }` | JWT |
@@ -142,20 +146,29 @@ The router is mounted at **`/alerts`** by [`app.js`](../server/app.js).
 
 #### AUTOMATIC VERIFICATION
 
-- if a users reputation is `50` and the alert severity is `low` or `medium` the alert is automatically verified
-- if a users reputation is `75` and the alert severity is `high` the alert is automatically verified
-- `critical` alerts cannot be automatically verified
+Applied by `POST /alerts/report` when the alert is saved (`AUTO_VERIFY_REPUTATION` in [alertRoutes.js](../server/routes/alertRoutes.js)).
+
+| SEVERITY | MINIMUM REPORTER REPUTATION |
+|---|---|
+| `low` / `medium` | `50` or more |
+| `high` | `75` or more |
+| `critical` | Never automatically verified (always needs an admin) |
+
+- Auto verified alerts are saved with `alertVerification.status: 'verified'` and `alertVerification.date`, but no `verifiedBy` (no admin verified them).
+- Auto verified alerts do **not** earn the `ALERT_VERIFIED` reputation, so trusted users cannot farm reputation by posting alerts.
+- The response `message` tells the reporter whether the alert was automatically verified or is waiting for admin verification.
 
 #### AUTOMATIC ALERT REMOVAL
 
+Run by `purgeExpiredAlerts()` in [alertRoutes.js](../server/routes/alertRoutes.js). [`app.js`](../server/app.js) calls `startAutoDelete()` once the database is connected; it runs immediately and then every 6 hours (`AUTO_DELETE_INTERVAL_MS`).
 
-Alerts are subject to automatic removal based on certain factors:
+Days are counted from when the alert was reported (`createdAt`), see `AUTO_DELETE_DAYS`:
 
-- unverified alerts are automatically deleted after 30 days if they are `low` or `medium`.
-- unverified alerts are automatically deleted after 60 days if they are `high`.
+| SEVERITY | UNVERIFIED (`pending`) | VERIFIED |
+|---|---|---|
+| `low` / `medium` | 30 days | 60 days |
+| `high` | 60 days | 90 days |
+| `critical` | Never | Never |
 
-VERIFIED ALERTS
-- Verified alerts are automatically deleted after 60 days if they are `low` or `medium`.
-- Verified alerts are automatically deleted after 90 days if they are `high`.
-
-- `critical` alerts cannot be automatically deleted verified or unverified
+- The alert's photos are removed from `uploads/alerts` along with the alert.
+- Auto deleted alerts are **not** counted as rejected: the reporter's `rejectedAlerts` and `reputation` are not changed (only an admin `DELETE /alerts/delete/:id` on a pending alert counts as a rejection).
