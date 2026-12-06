@@ -55,7 +55,27 @@ export default function AlertVerification({
         }
     }
     
-    
+    // Base the backgroundColor for row in the alertVerifyTable on the severity 
+// if(SEVERITIES.low){
+//    <tr style={{backgroundColor: '#d9aa1ebd'}}>
+
+//    </tr> 
+// }
+// if(SEVERITIES.medium){
+//    <tr style={{backgroundColor: '#cca635'}}>
+
+//    </tr> 
+// }
+// if(SEVERITIES.high){
+//    <tr style={{backgroundColor: '#D60000'}}>
+
+//    </tr> 
+// }
+// if(SEVERITIES.critical){
+//    <tr style={{backgroundColor: '#AD0000'}}>
+
+//    </tr> 
+// }
 
   return (
     <div id='alertsList'>
