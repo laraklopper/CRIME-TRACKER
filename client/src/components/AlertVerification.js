@@ -55,9 +55,7 @@ export default function AlertVerification({
         }
     }
     
-    if (alert.severity) {
-        
-    }
+    
 
   return (
     <div id='alertsList'>
