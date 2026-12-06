@@ -1,14 +1,20 @@
+// Alert.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Alert.css'
 import '../css/pagesCSS/PageSetup.css'
+// IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
 import useAlertList from '../hooks/useAlertList'
+// IMPORT UTILITY FUNCTIONS
 import { alertRequest } from '../util/alertUtil'
 
+//====MAIN ALERT FUNCTION COMPONENT========
 export default function Alerts(
-   {
+   {//PROPS PASSED FROM PARENT COMPONENT (App.js)
     loggedIn,
     currentUser,
     logout,
