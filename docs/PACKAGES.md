@@ -4,7 +4,7 @@
 
 ## 1. NODE PACKAGE MANAGER (NPM)
 
-NPM (Node Package Manager) is the default package manager for Node.js. It is used to install, manage, and share JavaScript packages. Each layer of this application (client and server) has its own `package.json` file that lists its dependencies.
+`NPM (Node Package Manager)` is the default package manager for Node.js. It is used to install, manage, and share JavaScript packages. Each layer of this application (client and server) has its own `package.json` file that lists its dependencies.
 
 ### 1.1. NPM COMMANDS
 
@@ -29,7 +29,7 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 
 ---
 
-### 1.1. dependencies vs devDependencies
+### 1.2. dependencies vs devDependencies
 
 ## 2.SERVER-SIDE(BACK-END)
 
@@ -47,6 +47,7 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 | `nodemon` | ^3.1.14 | Dev tooling | Restarts the server automatically when files change |
 | `sharp` | ^0.35.6 | Image processing | Resizes, compresses and converts images |
 
+#### `package.json`
 ```json
 {
   "name": "server",
@@ -112,6 +113,7 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 | react-router | `npm install react-router` | Core routing library providing hooks such as `useNavigate` and `useParams` |
 | react-dom | `npm install --save react-router-dom@latest` | React DOM rendering and mounting | 19.2.6 |
 
+`package.json`
 ```json
 {
   "name": "client",
@@ -161,4 +163,4 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 ```
 ### 3.1. CORE FRAMEWORK
 
-#### ``
+####  ``
