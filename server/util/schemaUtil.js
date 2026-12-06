@@ -4,6 +4,8 @@ const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
 const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
 const MAX_MEDIA = 5; // photos per alert
 const MAX_MEDIA_BYTES = 5 * 1024 * 1024; // 5MB per photo
+// One day in milliseconds (used to calculate the expiry date)
+const DAY_MS = 24 * 60 * 60 * 1000;
 const isLngLat = ([lng, lat] = []) =>
   lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90; // valid world coordinates
 
@@ -61,6 +63,7 @@ module.exports = {
   ALERT_LIVE_DAYS,
   MAX_MEDIA,
   MAX_MEDIA_BYTES,
+  DAY_MS,
   isLngLat,
   pointSchema,
   polygonSchema,
