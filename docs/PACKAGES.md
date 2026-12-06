@@ -1,5 +1,6 @@
-# PACKAGES
+# PACKAGES/DEPENDENCIES
 
+## TABLE OF CONTENTS
 
 ## 1. NODE PACKAGE MANAGER (NPM)
 
@@ -28,10 +29,9 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 
 ---
 
+### 1.1. dependencies vs devDependencies
 
-## 2. APPLICATION PACKAGES
-
-### 2.1 SERVER-SIDE(BACK-END)
+## 2.SERVER-SIDE(BACK-END)
 
 || Package | Version | Category | One-line purpose |
 |---|---|---|---|
@@ -47,7 +47,61 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 | `nodemon` | ^3.1.14 | Dev tooling | Restarts the server automatically when files change |
 | `sharp` | ^0.35.6 | Image processing | Resizes, compresses and converts images |
 
-### 2.2 CLIENT-SIDE(FRONT-END)`
+```json
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
+```
+
+### 2.1. CORE FRAMEWORK
+
+#### `express`
+
+#### `mongoose`
+
+#### `dotenv`
+
+#### `bcrypt`
+
+#### `jsonwebtoken`
+
+#### `cors`
+
+#### `helmet`
+
+#### `express-rate-limit`
+
+#### `multer`
+
+#### `sharp`
+
+## 3. CLIENT-SIDE(FRONT-END)`
 
 | _PACKAGE_ | _CLI / TERMINAL_ | _PURPOSE_ | 
 |-----------|-----------------|-----------|
@@ -58,3 +112,53 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 | react-router | `npm install react-router` | Core routing library providing hooks such as `useNavigate` and `useParams` |
 | react-dom | `npm install --save react-router-dom@latest` | React DOM rendering and mounting | 19.2.6 |
 
+```json
+{
+  "name": "client",
+  "version": "0.1.0",
+  "private": true,
+  "proxy": "http://localhost:3001",
+  "dependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^13.5.0",
+    "bootstrap": "^5.3.9",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
+```
+### 3.1. CORE FRAMEWORK
+
+#### ``
