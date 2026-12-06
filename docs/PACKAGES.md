@@ -1,7 +1,13 @@
 # PACKAGES/DEPENDENCIES
 
 ## TABLE OF CONTENTS
-
+1. [NODE PACKAGE MANAGER (NPM)]()
+    - [1.1. NPM COMMANDS](#11-npm-commands)
+2. [SERVER-SIDE(BACK-END) PACKAGES/DEPENDENCIES]()    
+    - [2.1. CORE FRAMEWORK]()
+3. []
+    - [3.1. CORE FRAMEWORK]()
+4. []
 ## 1. NODE PACKAGE MANAGER (NPM)
 
 `NPM (Node Package Manager)` is the default package manager for Node.js. It is used to install, manage, and share JavaScript packages. Each layer of this application (client and server) has its own `package.json` file that lists its dependencies.
@@ -31,9 +37,9 @@
 
 
 
-## 2.SERVER-SIDE(BACK-END)
+## 2. SERVER-SIDE(BACK-END) PACKAGES/DEPENDENCIES
 
-|| Package | Version | Category | One-line purpose |
+| Package | Version | Category | One-line purpose |
 |---|---|---|---|
 | `bcrypt` | ^6.0.0 | Security / Auth | Hashes and verifies passwords |
 | `cors` | ^2.8.6 | Security / HTTP | Lets your React frontend call the API from another origin |
@@ -106,7 +112,7 @@ npm install mongoose
 
 #### `sharp`
 
-## 3. CLIENT-SIDE(FRONT-END)`
+## 3. CLIENT-SIDE(FRONT-END) PACKAGES/DEPENDENCIES
 
 | _PACKAGE_ | _CLI / TERMINAL_ | _PURPOSE_ | 
 |-----------|-----------------|-----------|
