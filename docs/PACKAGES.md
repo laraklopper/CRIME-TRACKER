@@ -29,7 +29,7 @@
 
 ---
 
-### 1.2. dependencies vs devDependencies
+
 
 ## 2.SERVER-SIDE(BACK-END)
 
@@ -83,9 +83,13 @@
 ### 2.1. CORE FRAMEWORK
 
 #### `express`
-
+```bash
+npm install express
+```
 #### `mongoose`
-
+```bash
+npm install mongoose
+```
 #### `dotenv`
 
 #### `bcrypt`
@@ -164,3 +168,16 @@
 ### 3.1. CORE FRAMEWORK
 
 ####  ``
+
+<!-- uppercase heading -->
+## 4. dependencies vs devDependencies
+
+Dependencies are packages your app needs to run. devDependencies are packages you 
+only need while building, testing or developing it.
+
+
+### 4.1. SERVER SIDE
+
+
+### 4.2. CLIENT SIDE
+
