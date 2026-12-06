@@ -1,4 +1,6 @@
+//alertSchema.js
 const mongoose = require('mongoose');
+// IMPORT UTILITY FUNCTIONS
 const { SEVERITIES, ALERT_STATUSES, pointSchema, ALERT_LIVE_DAYS, MAX_MEDIA } = require('../util/schemaUtil');
 const DAY_MS = 24 * 60 * 60 * 1000;
 
