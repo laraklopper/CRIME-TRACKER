@@ -1,13 +1,20 @@
+//Home.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Home.css'
 import '../css/pagesCSS/PageSetup.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+// IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AdminRegisForm from '../components/AdminRegisForm';
-export default function Home(
-   {
+
+//====MAIN HOME FUNCTION COMPONENT========
+export default function Home(//Export default Home.js function component
+   {//PROPS PASSED FROM PARENT COMPONENT (App.js)
     loggedIn,
     setError,
     setCurrentUser,
@@ -21,9 +28,18 @@ export default function Home(
     (1 day during development). The rules live in server/models/userSchema.js
     (adminOfferAvailable), so the client and server cannot disagree */
     const showAdminForm = currentUser?.adminOfferAvailable === true
+
+    //==============JSX RENDERING===============
   return (
-    <div id='pageContainer'>
+    <div id='pageContainer' aria-labelledby='pageTitle'>
+    {/* ----------Screen Reader Heading------------ */}
+    <p className='visually-hidden' id='pageTitle'>HOME/DASHBOARD PAGE</p>
+    {/* ============HEADER================== */}
+    {/* Render the Header.js component with 'DASHBOARD' as the heading */}
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
+      {/* =============================
+      SECTION 1:
+      =================== */}
       <section id='homeSection1'>
         <div id='dashboardPanal'>
           <Row id='homeRow1'>
@@ -37,6 +53,13 @@ export default function Home(
         <Col id='welcomeCol3'/>
       </Row>
       <div>
+      {/* TOGGLE THE ADMIN REGISTRATION FORM based on the requirements 
+      for admin registration: 
+      - the user is not an admin, has not used the one-time offer, 
+      - is a property OWNER
+      - is ADMIN_MIN_AGE (21) or older, 
+      - is not banned 
+      - has been a user for 3 months (1 day during development) */}
   {showAdminForm && (
  <div id='adminRegisPanal'>
         <Row id='adminRegisRow'>
@@ -52,11 +75,9 @@ export default function Home(
       </div>
       )}
       </div>
-    
-     
         </div>
-
       </section>
+      {/* ========FOOTER============= */}
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
