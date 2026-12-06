@@ -33,26 +33,19 @@ NPM (Node Package Manager) is the default package manager for Node.js. It is use
 
 ### 2.1 SERVER-SIDE(BACK-END)
 
-| _PACKAGE_ | _CLI / TERMINAL_ | _PURPOSE_ | 
-|-----------|-----------------|-----------|
-| express | `npm install express` | Web application framework |
-| nodemon | `npm install nodemon` | Automatically restarts server on file changes |
-| cors | `npm install cors` | Cross-Origin Resource Sharing middleware |
-| express-rate-limit | `npm install express-rate-limit` | Rate limiting middleware for Express |
-| helmet | `npm install helmet` | Sets secure HTTP response headers | 
-| jsonwebtoken | `npm install jsonwebtoken` | JSON Web Token creation and verification | 
-| mongoose | `npm install mongoose` | MongoDB object modelling (ODM) |
-| dotenv | `npm install dotenv` | Loads environment variables (DB URI, JWT secret, API keys) from a `.env` file |
-| bcryptjs | `npm install bcryptjs` | Hashes and checks passwords |
-
-*not added yet*
-
-- morgan
-- multer
-- sharp
-- socket.io
-- firebase-admin
-- bullmq
+|| Package | Version | Category | One-line purpose |
+|---|---|---|---|
+| `bcrypt` | ^6.0.0 | Security / Auth | Hashes and verifies passwords |
+| `cors` | ^2.8.6 | Security / HTTP | Lets your React frontend call the API from another origin |
+| `dotenv` | ^18.0.10 | Configuration | Loads secrets from a `.env` file into `process.env` |
+| `express` | ^5.3.0 | Core framework | Web server, routing and middleware |
+| `express-rate-limit` | ^8.7.5 | Security | Limits how many requests a client can make |
+| `helmet` | ^8.3.0 | Security / HTTP | Sets secure HTTP response headers |
+| `jsonwebtoken` | ^9.0.3 | Security / Auth | Creates and verifies JWTs for login sessions |
+| `mongoose` | ^9.13.1 | Database | MongoDB object modelling (schemas, models, queries) |
+| `multer` | ^2.5.0 | File handling | Parses `multipart/form-data` file uploads |
+| `nodemon` | ^3.1.14 | Dev tooling | Restarts the server automatically when files change |
+| `sharp` | ^0.35.6 | Image processing | Resizes, compresses and converts images |
 
 ### 2.2 CLIENT-SIDE(FRONT-END)`
 
