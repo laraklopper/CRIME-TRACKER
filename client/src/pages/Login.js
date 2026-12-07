@@ -1,16 +1,35 @@
+// Login.js
 import React, { useCallback, useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/LoggedOut.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+//IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import LoginForm from '../components/LoginForm';
 import Footer from '../components/Footer';
+//IMPORT REACT-ROUTER-DOM COMPENTS
 import { useNavigate } from 'react-router-dom';
 
-export default function Login({userData, setUserData, loggedIn, currentUser, logout, setCurrentUser, setLoggedIn, setError}) {
-  const [loading, setLoading] = useState(false )
-  const navigate = useNavigate()
+//============MAIN LOGIN COMPONENT===========
+export default function Login(//Export the default Login function component
+  {//PROPS PASSED FROM PARENT COMPONENT (App.js)
+    userData, 
+    setUserData, 
+    loggedIn, 
+    currentUser, 
+    logout, 
+    setCurrentUser, 
+    setLoggedIn, 
+    setError
+  }) {
+      //=============STATE VARIABLES=============
+     const [loading, setLoading] = useState(false )
+    //=======NAViGATE=======
+    // Hook to navigate between different routes
+    const navigate = useNavigate()
 
   const submitLogin = useCallback(async () => {
     const username = userData.username.trim()
@@ -31,12 +50,15 @@ export default function Login({userData, setUserData, loggedIn, currentUser, log
         },
         body: JSON.stringify({ username, password })
       })
-      const data = await response.json().catch(() => ({}));
+      const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+         /* Conditional rendering to check if the response
+       is not successful (status code is not in the range 200-299)*/
       if (response.ok && data.token) {
         // Save the session so authorised requests can send "Authorization: Bearer <token>"
         localStorage.setItem('token', data.token)
-        localStorage.setItem('username', data.user?.username || username)
-        localStorage.setItem('loggedIn', 'true')
+        localStorage.setItem('username', data.user?.username || username)// Store the user's username in the localStorage under the key 'username'
+        localStorage.setItem('loggedIn', 'true')/*/ Store the user's username in the localStorage 
+        under the key 'username'Setting it to true if the user is logged in*/
         setCurrentUser(data.user)// Logged-in user returned by the server
         setUserData((prev) => ({ ...prev, password: '' }))// Don't keep the password in state
         setLoggedIn(true)// Switches App.js to the logged-in routes
