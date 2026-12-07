@@ -70,6 +70,7 @@ font-weight: 700;
     background: #212529;
     text-align: center;
     border: solid #383838;
+    color: #E8F0F6;
 }
 #alertVerifyTable tbody tr:nth-child(odd),
 #categoryTable tbody tr:nth-child(odd) { 
