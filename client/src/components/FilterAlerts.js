@@ -5,7 +5,7 @@ import { SearchAlert } from 'lucide-react';
 export default function FilterAlerts() {
   return (
     <form id='filterForm'>
-        <div>
+        <div id='filterFormInput'>
               <Stack direction="horizontal" gap={3}>
       <div className="p-2">First item</div>
       <div className="p-2 ms-auto">Second item</div>

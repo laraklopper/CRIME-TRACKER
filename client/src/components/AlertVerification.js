@@ -66,8 +66,10 @@ export default function AlertVerification({
 
   return (
     <div id='alertsList'>
-        <Row id='toggleFilterRow'>
-        <Col id='toggleFilterCol'>
+    <div id='filterAlertsPanal'>
+             <Row id='toggleFilterRow'>
+             <Col id='toggleFilterCol1'/>
+        <Col id='toggleFilterCol2' xs={12} md={10}>
                 <Stack direction="horizontal" gap={3} id='toggleFilterStack'>
       <div className="p-2">First item</div>
       <div className="p-2 ms-auto">Second item</div>
@@ -88,19 +90,22 @@ export default function AlertVerification({
       </div>
     </Stack>
         </Col>
+        <Col id='toggleFilterCol3'/>
       </Row>
       {filter && (
         <div id='filterPanal'>
             <Row id='filterRow'>
-                <Col id='filterCol'>
-                    <div id='filterBlock'>
+            <Col id='filterCol1'/>
+                <Col id='filterCol2' xs={12} md={10}>
+             
                         <FilterAlerts/>
-                    </div>
+              
                 </Col>
+                <Col id='filterCol3'/>
             </Row>
         </div>
       )}
-
+    </div>
       <div className='alertsTableWrapper'>
          <Row id='verificationRow'>
          <Col id='verificationCol1'/>

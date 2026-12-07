@@ -85,6 +85,40 @@ LAYOUT
     padding: 0px;
     border-top: solid #404040 2px;
 }
+#filterAlertsPanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+     background-color: #6c757d;
+    margin: 0px;
+    padding: 10px 5px;
+}
+#toggleFilterRow,
+#filterRow{
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+
+#toggleFilterCol1,
+#toggleFilterCol3,
+#filterCol1,
+#filterCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#toggleFilterCol2,
+#filterCol2{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+#toggleFilterStack{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 /* TEXT */
 .alertHeadSpan{
     display: flex;
