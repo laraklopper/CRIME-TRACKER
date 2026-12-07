@@ -7,7 +7,7 @@ ManageAlert.js
 #manageAlertSec1{
     display: flex;
     flex-direction: column;
-    padding: 0px;
+    padding: 10px;
     width: 100%;
     margin: 0px;
     background-color: #A7BCD1;
@@ -171,11 +171,14 @@ LAYOUT
 }
 #alertMsgCol1,
 #alertMsgCol3,
+#exportFormCol1,
+#exportFormCol3,
 #toggleCategoryCol1,
 #toggleCategoryCol3{
     margin: 0px;
     padding: 0px;
 }
+#exportFormCol2,
 #toggleCategoryCol2{
     display: flex;
     justify-content: center;
@@ -200,9 +203,30 @@ LAYOUT
     margin: 0px;
     padding: 10px;
 }
-/* BUTTONS */
+#toggleExportRow,
+#alertLinkRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleExportCol1,
+#toggleExportCol3,
+#alertLinkCol1,
+#alertLinkCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#toggleExportCol2,
+#alertLinkCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 5px 0px;
+}
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #toggleFilterBtn,
 #toggleCategoryBtn,
+#toggleExportBtn,
 #deleteAlertBtn{
     display: flex;
     align-items: center;
@@ -220,21 +244,12 @@ LAYOUT
 #toggleFilterBtn{
     width: 180px;
 }
+#toggleExportBtn,
 #toggleCategoryBtn{
     width: 250px;
     text-transform: uppercase;
 }
-#alertLinkRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertLinkCol2{
-    display: flex;
-    justify-content: flex-end;
-    margin: 0px;
-    padding: 0px;
-}
+#toggleExportBtn:hover,
 #toggleCategoryBtn:hover,
 #deleteAlertBtn:hover{
      color: #E8F0F6;
@@ -242,6 +257,8 @@ LAYOUT
 }
 #toggleCategoryBtn:active,
 #toggleFilterBtn:active,
+#toggleExportBtn:active,
+#toggleExportBtn[aria-pressed = "true"],
 #toggleFilterBtn[aria-pressed = "true"],
 #toggleCategoryBtn[aria-pressed="true"]{
 color: #E8F0F6;

@@ -1,12 +1,13 @@
 // Alert.js
 //IMPORT REQUIRED MODULES AND PACKAGES
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 // IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Alert.css'
 import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -25,6 +26,10 @@ export default function Alerts(
     setError
   }
 ) {
+  const [showExport , setShowExport] = useState(false)
+
+  const toggleExportForm = () => setShowExport((prev) => !prev)
+
   // Verified alerts from GET /alerts/fetchVerified (read-only for non-admin users)
   const list = useAlertList('/alerts/fetchVerified', setError)
   const { reload } = list
@@ -110,6 +115,30 @@ export default function Alerts(
         onUnconfirm={unconfirmAlert}
         currentUser={currentUser}
         />
+        {userIsAdmin && (
+          <Row id='toggleExportRow'>
+        <Col id='toggleExportCol1'/>
+        <Col xs={5} id='toggleExportCol2'>
+          <Button
+          variant='light'
+          id='toggleExportBtn'
+          onClick={toggleExportForm}
+          >SHOW EXPORT FORM</Button>
+        </Col>
+        <Col id='toggleExportCol3'/>
+      </Row>
+        )}
+        {showExport && (
+          <div id='exportFormPanal'>
+            <Row id='exportFormRow'>
+              <Col id='exportFormCol1'/>
+              <Col xs={12} md={10} id='exportFormCol2'>
+                EXPORT FORM
+              </Col>
+              <Col id='exportFormCol3'/>
+            </Row>
+          </div>
+        )}
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

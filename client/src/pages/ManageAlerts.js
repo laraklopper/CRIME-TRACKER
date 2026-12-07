@@ -3,7 +3,6 @@ import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Alert.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -98,20 +97,13 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           />
         </div>
           <Row id='alertLinkRow'>
-          <Col id='alertLinkCol'>
-    <Stack direction="horizontal" gap={3}>
-      <div className="p-2">
+          <Col id='alertLinkCol1'/>
+          <Col id='alertLinkCol2' xs={5}>
+  
         <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
-      </div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
-    </Stack>
+     
           </Col>
-        <Col xs={12} md={8} id='alertLinkCol1'/>
-        <Col xs={6} md={4} id='alertLinkCol2'>
-        {/* Link to alerts.js page */}
-          
-        </Col>
+        <Col id='alertLinkCol3'/>
       </Row>
       </section>
       {/*========================
