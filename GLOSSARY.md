@@ -15,14 +15,11 @@
 |`CSV`| **COMMA-SEPARATED VALUES** | A plain-text format for representing tabular data where values are separated by commas. Used in this application for exporting holdings, transactions, accounts, and watchlist data. |
 |`DNS`| **DOMAIN NAME SYSTEM** | The internet's naming system that translates human-readable domain names into IP addresses. MongoDB Atlas connection strings use DNS SRV records via the `mongodb+srv://` scheme to automatically discover replica set members. |
 |`DOM`| **DOCUMENT OBJECT MODEL** | The browser's in-memory tree representation of an HTML page. React manages the DOM efficiently through a virtual DOM. |
-|`ETF`| **EXCHANGE-TRADED FUND** | A type of investment fund that holds a collection of assets (stocks, bonds, etc.) and is traded on a stock exchange like a regular share. Supported as a security type in the watchlist. |
 |`HTML`| **HYPERTEXT MARKUP LANGUAGE** | The standard markup language for structuring content on the web. |
 |`HTTP`| **HYPERTEXT TRANSFER PROTOCOL** | The protocol used to transfer data between a client and a server over the web. |
 |`HTTPS`| **HYPERTEXT TRANSFER PROTOCOL SECURE** | The encrypted version of HTTP, using TLS to protect data in transit. Required for production deployments. |
 |`IANA`| **INTERNET ASSIGNED NUMBERS AUTHORITY** | The organisation responsible for maintaining global internet standards, including the official timezone database. IANA timezone identifiers (e.g. `Africa/Johannesburg`) are used in user preferences. |
 |`IP`| **INTERNET PROTOCOL** | The fundamental communication protocol that routes data across networks. Each device is assigned an IP address. In this app, IP addresses are used by the rate limiters to track and restrict repeated requests from individual clients. |
-|`ISA`| **INDIVIDUAL SAVINGS ACCOUNT** | A tax-efficient investment account type available in the United Kingdom, where returns on investments are sheltered from income and capital gains tax. Supported as an account type in this application. |
-|`ISO`| **INTERNATIONAL ORGANIZATION FOR STANDARDIZATION** | An international standards body. ISO 4217 defines the 3-letter currency codes (e.g. `ZAR`, `USD`) used in this application's account and preference settings. |
 |`JS`| **JAVASCRIPT** | The programming language of the web, used here for both the React frontend and the Node.js/Express backend. |
 |`JSON`| **JAVASCRIPT OBJECT NOTATION** | A lightweight, human-readable data format used to exchange data between the frontend and backend API. |
 |`JSX`| **JAVASCRIPT XML** | A React syntax extension that lets you write HTML-like markup inside JavaScript files. |
@@ -44,11 +41,10 @@
 |`SPA`| **SINGLE PAGE APPLICATION** | A web app that loads a single HTML page and dynamically updates content without full page reloads. React enables this pattern. |
 |`SRV`| **SERVICE RECORD** | A type of DNS record that specifies the hostname and port of a network service. MongoDB Atlas uses SRV records via the `mongodb+srv://` scheme to provide automatic discovery of replica set members without hardcoding IP addresses. |
 |`SVG`| **SCALABLE VECTOR GRAPHIC** | An XML-based vector image format that scales without loss of quality at any resolution. Used in this application for icons and chart elements rendered by Recharts. |
-|`TFSA`| **TAX-FREE SAVINGS ACCOUNT** | A registered investment account offered in Canada that allows holders to earn investment income tax-free. Supported as an account type in this application. |
 |`TLS`| **TRANSPORT LAYER SECURITY** | A cryptographic protocol that secures communication over a network by encrypting data in transit. The foundation of HTTPS. |
 |`UI`| **USER INTERFACE** | The visual layer of an application — everything the user sees and interacts with. |
 |`URI`| **UNIFORM RESOURCE IDENTIFIER** | A string that uniquely identifies a resource. A URL is a specific type of URI that includes a network location. |
-|`URL`| **UNIFORM RESOURCE LOCATOR** | The full web address used to locate a specific resource, e.g. `http://localhost:5000/api/stocks`. |
+|`URL`| **UNIFORM RESOURCE LOCATOR** | The full web address used to locate a specific resource, e.g. `http://localhost:3001/users/fetchUsers`. |
 |`UX`| **USER EXPERIENCE** | The overall quality of a user's interaction with an application, encompassing usability, accessibility, and satisfaction. |
 |`W3C`| **WORLD WIDE WEB CONSORTIUM** | The international standards body that develops and maintains core web technology specifications, including HTML, CSS, ARIA, and WCAG. |
 |`WAI`| **WEB ACCESSIBILITY INITIATIVE** | A W3C programme that develops standards and guidelines (including WCAG and ARIA) to make the web accessible to people with disabilities. |
