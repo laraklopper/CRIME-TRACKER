@@ -13,6 +13,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AdminRegisForm from '../components/AdminRegisForm';
 import { DoorClosedLocked } from 'lucide-react';
+import UserConsentList from '../components/UserConsentList';
 
 //====MAIN HOME FUNCTION COMPONENT========
 export default function Home(//Export default Home.js function component
@@ -79,9 +80,16 @@ export default function Home(//Export default Home.js function component
         </Col>
         <Col id='toggleUsersCol1'/>
       </Row>
+      {/* TOGGLE THE LIST DISPLAYING USER DATA 
+      WHICH USERS GAVE CONSENT TO SHARING */}
       {showUserData && (
-        <div>
-          user data
+        <div id='consentListPanal'>
+          <Row id='consentListRow'>
+          <Col id='const'/>
+            <Col md='10' id='consentListCol2'>
+              <UserConsentList/>
+            </Col>
+          </Row>
         </div>
       )}
       <div>
