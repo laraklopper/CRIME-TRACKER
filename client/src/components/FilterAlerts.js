@@ -1,11 +1,14 @@
 import React from 'react'
+import '../css/componentCSS/FilterForm.css'
+import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { SearchAlert } from 'lucide-react';
 import { SEVERITIES } from '../util/alertUtil';
 export default function FilterAlerts() {
   return (
-    <form id='filterForm'>
+    <form id='filterForm' aria-labelledby='formTitle'>
+    <p className='visually-hidden' id='formTitle'>Filter Alerts</p>
         <div id='filterFormInput'>
               <Stack direction="horizontal" gap={3}>
       <div className="p-2">

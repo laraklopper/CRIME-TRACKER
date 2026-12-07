@@ -66,7 +66,6 @@ export default function AlertVerification({
 
   return (
     <div id='alertsList'>
-    {/* ONLY DISPLAY ON Alerts.js page where the alert is verified */}
     <div id='filterAlertsPanal' role='region'>
              <Row id='toggleFilterRow'>
              <Col id='toggleFilterCol1'/>

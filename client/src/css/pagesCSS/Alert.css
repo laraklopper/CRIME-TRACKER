@@ -224,13 +224,25 @@ LAYOUT
     width: 250px;
     text-transform: uppercase;
 }
-
+#alertLinkRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertLinkCol2{
+    display: flex;
+    justify-content: flex-end;
+    margin: 0px;
+    padding: 0px;
+}
 #toggleCategoryBtn:hover,
 #deleteAlertBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
 }
 #toggleCategoryBtn:active,
+#toggleFilterBtn:active,
+#toggleFilterBtn[aria-pressed = "true"],
 #toggleCategoryBtn[aria-pressed="true"]{
 color: #E8F0F6;
     background-color: #323A42;

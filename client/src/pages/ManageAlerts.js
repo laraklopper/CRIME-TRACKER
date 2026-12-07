@@ -3,6 +3,7 @@ import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Alert.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -11,6 +12,7 @@ import CategoryManager from '../components/CategoryManager'
 import useAlertList from '../hooks/useAlertList'
 import { alertRequest } from '../util/alertUtil'
 import { FolderLock } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
 // =======MAIN (Admin Only) MANAGE ALERT COMPONENT=======//
 export default function ManageAlerts(//Export default ManageAlerts.js component
@@ -95,6 +97,22 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           currentUser={currentUser}
           />
         </div>
+          <Row id='alertLinkRow'>
+          <Col id='alertLinkCol'>
+    <Stack direction="horizontal" gap={3}>
+      <div className="p-2">
+        <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
+      </div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
+          </Col>
+        <Col xs={12} md={8} id='alertLinkCol1'/>
+        <Col xs={6} md={4} id='alertLinkCol2'>
+        {/* Link to alerts.js page */}
+          
+        </Col>
+      </Row>
       </section>
       {/*========================
       SECTION 2
