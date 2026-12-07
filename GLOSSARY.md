@@ -42,6 +42,7 @@
 |`SRV`| **SERVICE RECORD** | A type of DNS record that specifies the hostname and port of a network service. MongoDB Atlas uses SRV records via the `mongodb+srv://` scheme to provide automatic discovery of replica set members without hardcoding IP addresses. |
 |`SVG`| **SCALABLE VECTOR GRAPHIC** | An XML-based vector image format that scales without loss of quality at any resolution. Used in this application for icons and chart elements rendered by Recharts. |
 |`TLS`| **TRANSPORT LAYER SECURITY** | A cryptographic protocol that secures communication over a network by encrypting data in transit. The foundation of HTTPS. |
+|`TTL index` | ||
 |`UI`| **USER INTERFACE** | The visual layer of an application — everything the user sees and interacts with. |
 |`URI`| **UNIFORM RESOURCE IDENTIFIER** | A string that uniquely identifies a resource. A URL is a specific type of URI that includes a network location. |
 |`URL`| **UNIFORM RESOURCE LOCATOR** | The full web address used to locate a specific resource, e.g. `http://localhost:3001/users/fetchUsers`. |
