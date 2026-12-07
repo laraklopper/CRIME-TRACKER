@@ -18,6 +18,7 @@
     margin: 0px;
     padding: 0px;
 }
+.userConsentWrapper,
 #usersTableWrapper,
 .alertsTableWrapper{
     display: flex;
@@ -35,6 +36,7 @@
     padding: 0px;
     gap: 10px;
 }
+#userConsentTable,
 #alertVerifyTable,
 #usersTable,
 #categoryTable{
@@ -149,6 +151,12 @@ tbody, td, tfoot, th, thead, tr{
     width: 150px;
     height: 40px;
     font-weight: 700;
+}
+.tableDataSpan{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
 }
 /* PAGINATION */
 #paginationBlock2{

@@ -85,10 +85,11 @@ export default function Home(//Export default Home.js function component
       {showUserData && (
         <div id='consentListPanal'>
           <Row id='consentListRow'>
-          <Col id='const'/>
+          <Col id='consentListCol1'/>
             <Col md='10' id='consentListCol2'>
               <UserConsentList/>
             </Col>
+            <Col id='consentListCol3'/>
           </Row>
         </div>
       )}

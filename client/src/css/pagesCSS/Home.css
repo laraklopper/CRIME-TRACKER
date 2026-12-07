@@ -54,8 +54,17 @@
     width: 0px;
     align-items: center;
     width: 100%;
+        gap: 10px;
 
 }
+#consentListPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+#consentListRow,
 #toggleUsersRow{
     width: 100%;
     margin: 0px;
@@ -66,6 +75,7 @@
     margin: 0px;
     padding: 0px;
 }
+#consentListCol2,
 #toggleUsersCol2{
     display: flex;
     justify-content: center;
