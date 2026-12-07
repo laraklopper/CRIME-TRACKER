@@ -93,29 +93,30 @@
 BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons
 ====================== */
 /* BUTTONS */
-#showPswdBtn{
-    width: 200px;
+#submitFilterBtn{
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-family: "Fira Mono", monospace;
-  font-size: 16px;
-   font-weight: 700;
-   text-transform: uppercase;
-   height: 40px;
-   margin: 0px;
-   padding: 0px;
-   letter-spacing: 2px;
-   border: solid 2px #323A42;
+    justify-content: center;
+    gap: 5px;
+font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  color: #000;
+    width: 180px;
+    height: 40px;
+    margin: 0px;
+    padding: 0px;
+    border: solid 2px #323A42;
 }
+
+#showPswdBtn,
 #clearFormBtn{
     display: flex;
     align-items: center;
     justify-content: center;
     width: 180px;
     height: 40px;
-    font-family: "Roboto Mono", monospace;
-    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
     text-transform: uppercase;
     color: #000;
     margin: 0px;
@@ -124,6 +125,10 @@ BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons
     padding: 0px;
     border: solid 2px #323A42;
 }
+#showPswdBtn{
+    width: 200px;
+}
+#submitFilterBtn:hover,
 #showPswdBtn:hover,
 #clearFormBtn:hover{
     color: #E8F0F6;

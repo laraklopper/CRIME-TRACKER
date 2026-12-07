@@ -165,6 +165,7 @@ LAYOUT
     padding: 10px;
 }
 /* BUTTONS */
+#toggleFilterBtn,
 #toggleCategoryBtn,
 #deleteAlertBtn{
     display: flex;
@@ -180,10 +181,14 @@ LAYOUT
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+#toggleFilterBtn{
+    width: 180px;
+}
 #toggleCategoryBtn{
     width: 250px;
     text-transform: uppercase;
 }
+
 #toggleCategoryBtn:hover,
 #deleteAlertBtn:hover{
      color: #E8F0F6;

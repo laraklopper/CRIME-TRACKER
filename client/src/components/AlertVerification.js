@@ -5,11 +5,12 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDownAZ, ChevronLeft, ChevronRight } from 'lucide-react';
 import AlertPanal from './AlertPanal';
 import { PAGE_SIZES } from '../util/alertUtil';
 import { dateDisplay } from '../util/dateUtil';
 import AlertsMsg from './AlertsMsg';
+import FilterAlerts from './FilterAlerts';
 
 /*Paginated alerts table + detail panal. The page fetches the alerts and passes them in:
 - ManageAlerts.js: mode 'admin', unverified alerts, onVerify/onDelete
@@ -33,11 +34,13 @@ export default function AlertVerification({
     onUnconfirm// async (id) => boolean, users removing their confirmation
 }) {
     const [selectedId, setSelectedId] = useState(null)// Id of the row the panal is open for
+    const [filter, setFilter] = useState(false)
     const [busy, setBusy] = useState(false)// true while verify/delete is running
     const selectedAlert = alerts.find((alrt) => alrt._id === selectedId) || null
     const isAdmin = mode === 'admin'
     const colCount = isAdmin ? 7 : 6
 
+    const toggleFilter = () => setFilter((prev) => !prev)
     // Close the panal if the selected alert is no longer in the list (verified, deleted or page changed)
     useEffect(() => {
         if (selectedId && !alerts.some((alrt) => alrt._id === selectedId)) setSelectedId(null)
@@ -63,6 +66,41 @@ export default function AlertVerification({
 
   return (
     <div id='alertsList'>
+        <Row id='toggleFilterRow'>
+        <Col id='toggleFilterCol'>
+                <Stack direction="horizontal" gap={3} id='toggleFilterStack'>
+      <div className="p-2">First item</div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="vr" />
+      <div className="p-2">
+        <Button
+        variant='light'
+        id='toggleFilterBtn'
+        onClick={toggleFilter}
+        // ARIA ATTRIBUTES
+        aria-label={filter ? 'Hide Filter': 'Show filter'}
+        aria-pressed={filter}
+        aria-expanded={filter}
+        aria-controls='filterPanal'
+        >
+            {filter ? 'EXIT' : <> FILTERS <ArrowDownAZ size={16} fontWeight={700} aria-hidden='true' focusable='false'/></>}
+        </Button>
+      </div>
+    </Stack>
+        </Col>
+      </Row>
+      {filter && (
+        <div id='filterPanal'>
+            <Row id='filterRow'>
+                <Col id='filterCol'>
+                    <div id='filterBlock'>
+                        <FilterAlerts/>
+                    </div>
+                </Col>
+            </Row>
+        </div>
+      )}
+
       <div className='alertsTableWrapper'>
          <Row id='verificationRow'>
          <Col id='verificationCol1'/>
