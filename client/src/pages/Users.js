@@ -27,7 +27,9 @@ export default function Users(
       <Row id='eventRow'>
         <Col id='eventCol'>
           <div className='eventBar'>
-            <BookUser className='eventSlide' color='#000' aria-hidden='true' focusable='false'/>
+            <div className='eventTrack'>
+              <BookUser className='eventSlide' color='#000' aria-hidden='true' focusable='false'/>
+            </div>
           </div>
         </Col>
       </Row>
