@@ -169,7 +169,6 @@ export default function AlertVerification({
                             </div>
                         </td>
                     </tr>
-                
                 </tfoot>
             </table>
         </Col>
@@ -180,7 +179,6 @@ export default function AlertVerification({
                 <Col md={10} id='alertMsgCol2'>
                       <AlertsMsg
                             currentUser={currentUser}/>
-
                 </Col>
 <Col/>
          </Row>
