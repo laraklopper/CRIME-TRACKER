@@ -1,12 +1,13 @@
 //Home.js
 //IMPORT REQUIRED MODULES AND PACKAGES
-import React from 'react'
+import React, { useState } from 'react'
 // IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Home.css'
 import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
@@ -23,6 +24,9 @@ export default function Home(//Export default Home.js function component
     logout
   }
 ) {
+  const [showUserData, setShowUserData] = useState(false)
+
+  const toggleUserData = () => setShowUserData((prev) => !prev)
     /* Display/render AdminRegisForm.js only if the server reports the offer as available:
     the user is not an admin, has not used the one-time offer, is a property OWNER,
     is ADMIN_MIN_AGE (21) or older, is not banned and has been a user for 3 months
@@ -63,6 +67,28 @@ export default function Home(//Export default Home.js function component
         <Col id='welcomeCol3'/>
       </Row>
       </div>
+      </section>
+      <section id='homeSection2'>
+        <div id='userConsentDiv'>
+              <Row id='toggleUsersRow'>
+        <Col id='toggleUsersCol1'/>
+        <Col xs={5} id='toggleUsersCol2'>
+          <Button variant='light' id='toggleUserDataBtn' onClick={toggleUserData} aria-pressed={showUserData}>
+            VIEW USER DATA
+          </Button>
+        </Col>
+        <Col id='toggleUsersCol1'/>
+      </Row>
+      {showUserData && (
+        <div>
+          user data
+        </div>
+      )}
+      <div>
+
+      </div>
+        </div>
+
       </section>
 
       <div>
