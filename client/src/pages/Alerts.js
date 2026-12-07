@@ -124,7 +124,14 @@ export default function Alerts(
           variant='light'
           id='toggleExportBtn'
           onClick={toggleExportForm}
-          >SHOW EXPORT FORM</Button>
+          // ARIA-ATTRIBUTES:
+          aria-label={showExport ? 'Hide Form' : 'Export Alerts'}
+          aria-pressed={showExport}
+          aria-expanded={showExport}
+          aria-controls='exportFormPanal'
+          >
+            {showExport ? 'Hide Form' : 'Export Alerts'}
+          </Button>
         </Col>
         <Col id='toggleExportCol3'/>
       </Row>

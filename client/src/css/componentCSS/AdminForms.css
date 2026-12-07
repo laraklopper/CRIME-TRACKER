@@ -107,6 +107,7 @@
     width: 100%;
     background-color: #777d83;
 }
+#exportBtn,
 #banUserBtn{
     display: flex;
     align-items: center;
@@ -123,6 +124,7 @@
     border: solid 2px #323A42;
    
 }
+#exportBtn:hover,
 #banUserBtn:hover{
 color: #E8F0F6;
     background:#323A42;
