@@ -3,6 +3,7 @@ mounted at /users by app.js
 -GET: /fetchUsers - fetch all users (admin only)
 -GET: /currentUser - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
 - GET : /fetchUser/:id - fetch single user (admin only)
+- GET: /consentList - fetch the details users consented to share with other users (any logged-in user)
 -PATCH: /editProfile - update user information (curr ent user only, identified by the JWT)
 -PATCH: /editPassword - edit user password (current user only, identified by the JWT)
 - PATCH: /ban/:id - ban a user (admin only, default time 14 days)
@@ -93,6 +94,57 @@ router.get('/fetchUsers', checkJwtToken, requireAdmin, async (req, res) => {
     } catch (error) {
         console.error('[ERROR: userRoutes.js, GET /] Error fetching users:', error.message);// Log an error message in the console for debugging purposes
         return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
+    }
+})
+
+/* GET /users/consentList  (any logged-in user, used by UserConsentList.js)
+Returns { success, users } for every user who consented to share at least one detail
+(consentToShare). Each user only includes the details they consented to share, so data
+without consent is never sent to the client:
+{ _id, username, fullName?: { firstName, lastName }, contactDetails?: { email, contactNumber },
+  address?: { streetAddress, line2, city, province }, residentialStatus? }*/
+router.get('/consentList', generalRateLimiter, checkJwtToken, async (req, res) => {
+    try {
+        const users = await User.find({
+            $or: CONSENT_FIELDS.map((field) => ({ [`consentToShare.${field}`]: true })),
+        })
+            .select('username fullName contactDetails address residentialStatus consentToShare')
+            .sort({ username: 1 })
+            .lean()// Plain objects: no virtuals, so only the fields picked below are sent
+            .exec();
+
+        const list = users.map((user) => {
+            const consent = user.consentToShare || {};
+            const shared = { _id: user._id, username: user.username };
+            if (consent.fullName) {
+                shared.fullName = {
+                    firstName: user.fullName?.firstName || '',
+                    lastName: user.fullName?.lastName || '',
+                };
+            }
+            if (consent.contactDetails) {
+                shared.contactDetails = {
+                    email: user.contactDetails?.email || '',
+                    contactNumber: user.contactDetails?.contactNumber || '',
+                };
+            }
+            if (consent.address) {
+                shared.address = {
+                    streetAddress: user.address?.streetAddress || '',
+                    line2: user.address?.line2 || '',
+                    city: user.address?.city || '',
+                    province: user.address?.province || '',
+                };
+            }
+            if (consent.residentialStatus) shared.residentialStatus = user.residentialStatus || '';
+            return shared;
+        });
+
+        console.log(`[SUCCESS: userRoutes.js, GET /consentList] Returned ${list.length} users`);
+        return res.status(200).json({ success: true, users: list });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, GET /consentList]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching user data.' });
     }
 })
 
