@@ -16,6 +16,7 @@ import useAlertList from '../hooks/useAlertList'
 // IMPORT UTILITY FUNCTIONS
 import { alertRequest } from '../util/alertUtil'
 import { ShieldExclamationPoint } from 'lucide-react'
+import ExportAlerts from '../components/ExportAlerts';
 
 //====MAIN ALERT FUNCTION COMPONENT========
 export default function Alerts(
@@ -133,7 +134,7 @@ export default function Alerts(
             <Row id='exportFormRow'>
               <Col id='exportFormCol1'/>
               <Col xs={12} md={10} id='exportFormCol2'>
-                EXPORT FORM
+                <ExportAlerts/>
               </Col>
               <Col id='exportFormCol3'/>
             </Row>

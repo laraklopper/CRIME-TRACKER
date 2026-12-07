@@ -92,6 +92,21 @@
     margin: 0px;
     padding: 0px;
 }
+#exportForm{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#exportFormInput{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #777d83;
+}
 #banUserBtn{
     display: flex;
     align-items: center;

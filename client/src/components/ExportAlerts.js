@@ -1,0 +1,37 @@
+import React from 'react'
+import Stack from 'react-bootstrap/Stack';
+import Button from 'react-bootstrap/Button';
+export default function ExportAlerts() {
+  return (
+    <form id='exportForm'>  
+        <p className='visually-hidden'>Export alerts form</p>
+        <div id='exportFormInput'>
+             <Stack direction="horizontal" gap={3}>
+      <div className="p-2">
+        <label className='formLabel' htmlFor='exportFormatSelect'>CHOOSE EXPORT FORMAT:</label>
+      </div>
+      <div className="p-2 ms-auto">
+      <select
+      className='input'
+      >
+        <option value=''>SELECT</option>
+        <option value='csv'>CSV (.csv)</option>
+        <option value='xlsx'>EXCEL (.xlsx)</option>
+      </select>
+      </div>
+      <div className="vr" />
+      <div className="p-2">
+        <Button 
+        variant='light' 
+        id='exportBtn' 
+        type='submit' 
+        // disabled={}
+        >EXPORT</Button>
+      </div>
+    </Stack>
+
+        </div>
+   
+    </form>
+  )
+}
