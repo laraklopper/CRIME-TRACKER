@@ -96,7 +96,8 @@
     padding: 0px;
     width: 100%;
     gap: 10px;
-    background-color: #777d83;
+    background-color: #A8AEB3;
+
 }
 #filterFormInput{
     display: flex;
@@ -149,4 +150,12 @@ font-family: "Fira Mono", monospace;
 #clearFormBtn:hover{
     color: #E8F0F6;
     background:#323A42;
+}
+#filterCategoryBlock,
+#filterSeverityBlock{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
 }

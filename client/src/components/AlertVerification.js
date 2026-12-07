@@ -66,13 +66,16 @@ export default function AlertVerification({
 
   return (
     <div id='alertsList'>
-    <div id='filterAlertsPanal'>
+    {/* ONLY DISPLAY ON Alerts.js page where the alert is verified */}
+    <div id='filterAlertsPanal' role='region'>
              <Row id='toggleFilterRow'>
              <Col id='toggleFilterCol1'/>
         <Col id='toggleFilterCol2' xs={12} md={10}>
                 <Stack direction="horizontal" gap={3} id='toggleFilterStack'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">
+        <h4 className='filterListHeading'>ALERTS:</h4>
+      </div>
+      <div className="p-2 ms-auto"></div>
       <div className="vr" />
       <div className="p-2">
         <Button
@@ -97,9 +100,7 @@ export default function AlertVerification({
             <Row id='filterRow'>
             <Col id='filterCol1'/>
                 <Col id='filterCol2' xs={12} md={10}>
-             
                         <FilterAlerts/>
-              
                 </Col>
                 <Col id='filterCol3'/>
             </Row>
@@ -162,9 +163,7 @@ export default function AlertVerification({
                                 <Stack gap={3} id='paginationStack'>
       <div className="p-2" id='paginationBlock1'>
         <form id='alertPageSizeForm' onSubmit={(e) => e.preventDefault()}>
-        <div id='pagFormInput'>
-
-        
+        <div id='pagFormInput'>        
             <label className='pagLabel' htmlFor='pageSiz'>PAGES</label>
             <select
             className='select'

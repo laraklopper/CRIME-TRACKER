@@ -2,18 +2,48 @@ import React from 'react'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { SearchAlert } from 'lucide-react';
+import { SEVERITIES } from '../util/alertUtil';
 export default function FilterAlerts() {
   return (
     <form id='filterForm'>
         <div id='filterFormInput'>
               <Stack direction="horizontal" gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2">
+        <label className='formLabel'>FILTER BY:</label>
+      </div>
+      <div className="p-2 ms-auto" id='filterCategoryBlock'>
+      <label className='formLabel' hidden htmlFor='filterCategory'>CATEGORY:</label>
+        <select
+        className='input'
+        id='filterCategory'
+        // name=''
+        // value={}
+        // onChange={}
+        >
+            <option value={''}>CATEGORIES</option>
+        </select>
+      </div>
+      <div className="p-2" id='filterSeverityBlock'>
+         <label className='formLabel' htmlFor='filterSeverity' hidden>SEVERITY:</label>
+        <select
+        className='input'
+        id='filterSeverity'
+        // name=''
+        // value={}
+        // onChange={}
+        // ARIA ATTRIBUTES:
+        aria-label='filter by severity'
+        >
+            <option value={''}>SELECT</option>
+            {SEVERITIES.map((severity) => (
+                <option key={severity} value={severity}>{severity}</option>
+            ))}
+        </select>
+      </div>
     </Stack>
               <Stack direction="horizontal" gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2"></div>
+      <div className="p-2 ms-auto"></div>
       <div className="vr" />
       <div className="p-2">
         <Button

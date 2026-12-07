@@ -175,3 +175,11 @@ tbody, td, tfoot, th, thead, tr{
     letter-spacing: 2px;
     text-decoration: underline;
 }
+.filterListHeading{
+    font-family: "Fira Mono", monospace;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 2px;
+    text-decoration: underline;
+    font-weight: 800;
+}
