@@ -114,6 +114,7 @@ LAYOUT
     text-decoration: underline;
 
 }
+
 #alertMsgCol1,
 #alertMsgCol3,
 #exportFormCol1,
@@ -155,6 +156,7 @@ LAYOUT
     margin: 0px;
     padding: 5px 0px;
 }
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack */
 #alertsDetailsStack{
     display: flex;
     align-items: flex-start;

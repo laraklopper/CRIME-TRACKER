@@ -20,6 +20,44 @@
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+/* BOOTSTRAP */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+#filterAlertsPanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+     background-color: #6c757d;
+    margin: 0px;
+    padding: 10px 5px;
+    gap: 5px;
+}
+#toggleFilterRow,
+#filterRow{
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#toggleFilterCol1,
+#toggleFilterCol3,
+#filterCol1,
+#filterCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#toggleFilterCol2,
+#filterCol2{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
+#toggleFilterStack{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    border-bottom: #404040 solid 2px;
+}
 #toggleFilterBtn:active,
 #toggleFilterBtn[aria-pressed = "true"]{
 color: #E8F0F6;
