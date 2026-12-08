@@ -42,6 +42,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+/* STACK 1 */
 #editProfileStack1{
     display: flex;
     margin: 0px;
@@ -82,6 +83,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+/* STACK 1 */
 #editProfileStack1{
     display: flex;
     margin: 0px;
@@ -119,6 +121,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+/* STACK 3+4: */
 #editProfileStack3,
 #editProfileStack4{
     display: flex;
@@ -181,6 +184,7 @@
     margin: 0px;
     padding: 0px;
 }
+/*BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons*/
 #editProfileBtn{
     display: flex;
     align-items: center;
@@ -195,10 +199,10 @@
 }
 /* TEXT */
 .editUserLabel{
-      font-weight: 700;
+    font-weight: 700;
     font-family: "Fira Mono", monospace;
-     font-weight: 700;
-  margin: 0px;
-  letter-spacing: 1px;
-  padding: 0px;
+    font-weight: 700;
+    margin: 0px;
+    letter-spacing: 1px;
+    padding: 0px;
 }

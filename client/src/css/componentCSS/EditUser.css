@@ -1,5 +1,7 @@
 
-/* //================ */
+/* //EditUser.css
+EditPassword.js
+================ */
 #editPasswordForm{
     display: flex;
     flex-direction: column;
@@ -27,7 +29,7 @@
     padding: 0px;
     gap: 5px;
 }
-/* STACK 1 */
+/* STACK 1 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #editPswdStack1{
     display: flex;
     align-items: center;
@@ -39,7 +41,7 @@
     flex-direction: column;
     align-items: center;
 }
-/* STACK 2 */
+/* STACK 2:: https://react-bootstrap.netlify.app/docs/layout/stack */ */
 #editPswdStack2{
     display: flex;
     align-items: center;
@@ -51,7 +53,7 @@
     flex-direction: column;
     align-items: center;
 }
-/* STACK3 */
+/* STACK 3: https://react-bootstrap.netlify.app/docs/layout/stack */*/
 #editPswdStack3{
     display: flex;
     align-items: center;
@@ -74,7 +76,7 @@
   letter-spacing: 1px;
   padding: 0px;
 }
-/* BUTTONS */
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons*/
 #editPswdBtn,
 #showEditPswdBtn1,
 #showEditPswdBtn2{
