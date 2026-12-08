@@ -21,7 +21,8 @@ LAYOUT
     padding: 0px;
     width: 100%;
 }
-/* GRID */
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #footerRow1, #footerRow2,
 #footerRow3{
     display: flex;
@@ -52,7 +53,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-/* STACK */
+/* STACK : https://react-bootstrap.netlify.app/docs/layout/stack */
 #footerLogoutStack{
     display: flex;
     align-items: baseline;
@@ -110,8 +111,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-
-/* BUTTON */
+/* BUTTONS : https://react-bootstrap.netlify.app/docs/components/buttons*/
 #logoutBtn{
     width: 180px;
     height: 40px;
