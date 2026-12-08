@@ -209,7 +209,7 @@ export default function UsersList(
                     <Col id='userListCol2'/>
                   </Row>
                   {selectedUser && (
-                  <div>
+                  <div id='selectedUserPanal'>
                         <UserPanal
                             user={selectedUser}
                             index={selectedIndex}

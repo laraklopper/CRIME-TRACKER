@@ -63,7 +63,7 @@ export default function UserPanal({
             <p className='detailValue'>{user.username}</p>
         </span>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='userContactBlock'>
       {/* CONTACT DETAILS */}
        <p className='nestedDetailLabel'>CONTACT DETAILS:</p>
        <div className='detailsGroup'>
@@ -77,7 +77,7 @@ export default function UserPanal({
         </span>
        </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='userAddressBlock'>
       <p className='nestedDetailLabel'>ADDRESS:</p>
         <div className='detailsGroup'>
        <span className='dataSpan'>
@@ -98,7 +98,7 @@ export default function UserPanal({
         </span>
        </div>
       </div>
-       <div className="p-2">
+       <div className="p-2" id='verifiedAlertsBlock'>
        <p className='nestedDetailLabel'>REPORTS/ALERTS:</p>
        <div className='detailsGroup'>
  <span className='dataSpan'>
@@ -116,7 +116,7 @@ export default function UserPanal({
             </Col>
         <Col xs={6} id='userBodyCol2'>
          <Stack gap={3} id='userBodyStack2'>
-      <div className="p-2">
+      <div className="p-2" id='userFullNameBlock'>
         <p className='nestedDetailLabel'>FULL NAME:</p>
         <div className='detailsGroup'>
              <span className='dataSpan'>
