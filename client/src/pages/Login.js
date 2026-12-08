@@ -12,6 +12,7 @@ import LoginForm from '../components/LoginForm';
 import Footer from '../components/Footer';
 //IMPORT REACT-ROUTER-DOM COMPENTS
 import { useNavigate } from 'react-router-dom';
+import { UserLock } from 'lucide-react';
 
 //============MAIN LOGIN COMPONENT===========
 export default function Login(//Export the default Login function component
@@ -31,6 +32,8 @@ export default function Login(//Export the default Login function component
     // Hook to navigate between different routes
     const navigate = useNavigate()
 
+    //=========REQUESTS/CALLBACKS==============
+    // Function to submit user login
   const submitLogin = useCallback(async () => {
     const username = userData.username.trim()
     const { password } = userData
@@ -74,9 +77,20 @@ export default function Login(//Export the default Login function component
       setLoading(false)
     }
   }, [userData, setUserData, setError, setCurrentUser, setLoggedIn, navigate]);
+
+  //================JSX RENDERING====================
   return (
     <div id='pageContainer'>
         <Header mainHeader={'LOGIN'} loggedIn={loggedIn} currentUser={currentUser}/>
+        <Row id='eventRow'>
+          <Col id='eventCol'>
+            <div className='eventBar'>
+              <div className='eventTrack'>
+                <UserLock className='eventSlide' style={{ color: '#000'}} size={32} aria-hidden='true' focusable='false'/>
+              </div>
+            </div>
+          </Col>
+        </Row>
         <section id='loginSection'>
            <Row id='loginRow'>
         <Col id='loginCol1'/>
