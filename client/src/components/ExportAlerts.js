@@ -2,7 +2,7 @@
 // IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
 // IMPORT CSS STYLESHEETS
-import '../css/componentCSS/ExportForms.css'
+import '../css/componentCSS/AdminForms.css'
 import '../css/componentCSS/FormSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Stack from 'react-bootstrap/Stack';
