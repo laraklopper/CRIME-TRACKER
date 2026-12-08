@@ -7,6 +7,7 @@ import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
@@ -17,6 +18,7 @@ import useAlertList from '../hooks/useAlertList'
 import { alertRequest } from '../util/alertUtil'
 import { ShieldExclamationPoint } from 'lucide-react'
 import ExportAlerts from '../components/ExportAlerts';
+import { NavLink } from 'react-router-dom';
 
 //====MAIN ALERT FUNCTION COMPONENT========
 export default function Alerts(
@@ -153,6 +155,20 @@ export default function Alerts(
             </Row>
           </div>
         )}
+        <Row id='usersLinkRow'>
+        <Col id='usersLinkCol1'/>
+        <Col xs={6} id='usersLinkCol2'>
+        <Stack direction="horizontal" gap={3} id='profileLinkStack'>
+      <div className="p-2">
+        <p>CONTACT OTHER USERS FOR INFORMATION:</p>
+      </div>
+      <div className="p-2">
+        <NavLink to={'/profile'} className='refLink'>PROFILE</NavLink>
+      </div>
+    </Stack>
+        </Col>
+        <Col id='usersLinkCol3'/>
+      </Row>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
