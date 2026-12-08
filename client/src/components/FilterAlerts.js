@@ -8,7 +8,7 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // IMPORT ICONS FROM LUCIDE-REACT
-import { SearchAlert } from 'lucide-react';
+import { SearchAlert, Trash } from 'lucide-react';
 // IMPORT UTILITY FUNCTIONS
 import { SEVERITIES, EMPTY_ALERT_FILTERS, alertRequest } from '../util/alertUtil';
 
@@ -52,11 +52,13 @@ export default function FilterAlerts({ filters = EMPTY_ALERT_FILTERS, onApply, d
 
   const hasChanges = formData.category !== filters.category || formData.severity !== filters.severity
   const isFiltered = Boolean(filters.category || filters.severity)
-
+//=============JSX RENDERING===========
   return (
-    <form id='filterForm' aria-labelledby='formTitle' onSubmit={handleSubmit}>
+    <form id='filterForm' method='GET' aria-busy={disabled} aria-labelledby='formTitle' onSubmit={handleSubmit}>
     <p className='visually-hidden' id='formTitle'>Filter Alerts</p>
+        {/* ====FILTER FORM INPUT====== */}
         <div id='filterFormInput'>
+        {/* STACK 1 */}
               <Stack direction="horizontal" gap={3}>
       <div className="p-2">
         <span className='formLabel' aria-hidden='true'>FILTER BY:</span>
@@ -98,13 +100,15 @@ export default function FilterAlerts({ filters = EMPTY_ALERT_FILTERS, onApply, d
       <div className="p-2"></div>
       <div className="p-2 ms-auto">
         <Button
-        variant='light'
-        id='clearFilterBtn'
+        variant='danger'
+        id='clearFormBtn'
         type='button'
         onClick={handleClear}
+        // ARIA ATTRIBUTES:
+        aria-label='Clear form Button'
         disabled={disabled || (!isFiltered && !formData.category && !formData.severity)}
         >
-          CLEAR
+          <Trash aria-hidden='true' focusable='false' size={20}/> CLEAR
         </Button>
       </div>
       <div className="vr" />
@@ -114,6 +118,10 @@ export default function FilterAlerts({ filters = EMPTY_ALERT_FILTERS, onApply, d
         id='submitFilterBtn'
         type='submit'
         disabled={disabled || !hasChanges}
+        // ARIA ATTRIBUTES:
+        role='button'
+        aria-label='Submit Alert Filter Button'
+        aria-disabled={disabled || !hasChanges}
         >
           <SearchAlert aria-hidden='true' focusable='false' size={20}/> APPLY FILTERS
         </Button>
