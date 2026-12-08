@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import '../css/componentCSS/Details.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -21,6 +21,7 @@ export default function AlertPanal({
     onClose,
     onVerify,
     onDelete,
+    setError,
     onConfirm,// (id) => void. PATCH /alerts/confirm/:id. The CONFIRM checkbox is disabled if not passed
     onUnconfirm// (id) => void. PATCH /alerts/unconfirm/:id. Unticking is blocked if not passed
 }) {
@@ -46,6 +47,9 @@ export default function AlertPanal({
         else if (!e.target.checked && canUnconfirm) onUnconfirm(alert._id)
     }
 
+    const exportList = useCallback(async ()) => {
+       setError() 
+    },[])
   return (
       <div id='alertPanal'>
         <Row id='adminAlertHeadRow'>

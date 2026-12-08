@@ -1,10 +1,24 @@
-import React from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/componentCSS/ExportForms.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 
-export default function ExportAlerts() {
+export default function ExportAlerts(
+  {//PROPS PASSED FROM PARENT COMPONENT()
+    setError
+
+  }
+) {
+  const [format, setFormat] = useState('')
+
+  const exportAlerts = useCallback(async () => {
+    try {
+      
+    } catch (error) {
+      
+    }
+  },[])
   return (
     <form id='exportForm' method='GET'>  
         <p className='visually-hidden'>Export alerts form</p>

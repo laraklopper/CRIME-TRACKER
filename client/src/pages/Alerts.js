@@ -141,7 +141,9 @@ export default function Alerts(
             <Row id='exportFormRow'>
               <Col id='exportFormCol1'/>
               <Col xs={12} md={10} id='exportFormCol2'>
-                <ExportAlerts/>
+                <ExportAlerts
+                  setError={setError}
+                />
               </Col>
               <Col id='exportFormCol3'/>
             </Row>

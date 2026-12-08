@@ -129,7 +129,10 @@ export default function AlertVerification({
                         <th>CATEGORY</th>
                         <th>SEVERITY</th>
                         {isAdmin && <th>REPORTED BY</th>}
+                        {/* Only show on verified list */}
+                        <th>CONFIRMATION</th>
                         <th>DATE REPORTED</th>
+                        <th>CONFIRMAITIONS</th>
                         <th>{/*VIEW BUTTON*/}</th>
                     </tr>
                 </thead>
@@ -145,7 +148,11 @@ export default function AlertVerification({
                         <td>{alrt.category?.name || '-'}</td>
                         <td>{alrt.severity?.toUpperCase()}</td>
                         {isAdmin && <td>{alrt.reportedBy?.username || '-'}</td>}
+                        
+                        
                         <td>{dateDisplay(alrt.createdAt)}</td>
+                        {/* only  show confirmations on verified list */}
+                        <td>confirmation count</td>
                         <td>
                             <div className='btnDiv'>
                                 <Button
