@@ -1,6 +1,7 @@
 //ManageAlerts.js
 import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Alert.css'
+import '../css/pagesCSS/AdminAlerts.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
