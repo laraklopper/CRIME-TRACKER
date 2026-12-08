@@ -1,22 +1,30 @@
+// Users.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Admin.css'
 import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+// IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import UsersList from '../components/UsersList'
+// IMPORT ICONS FROM LUCIDE-REACT
 import { BookUser } from 'lucide-react';
 
-export default function Users(
-   {
+// =======MAIN USERS PAGE COMPONENT===========
+export default function Users(//Export default Users.js function Component
+   {//PROPS PASSED FROM PARENT COMPONENT (App.js)
     loggedIn,
     currentUser,
     logout,
     setError
   }
 ) {
+  // ================JSX RENDERITNG==================
+  
   return (
     <div id='pageContainer' aria-labelledby='pageTitle' role='main'>
      {/* ----------Screen Reader Heading------------ */}
