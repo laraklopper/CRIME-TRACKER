@@ -39,7 +39,8 @@ LAYOUT
     display: flex;
     justify-content: center;
 }
-/* GRID */
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #consentListRow,
 #toggleUsersRow{
     width: 100%;

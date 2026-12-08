@@ -139,6 +139,7 @@
     padding: 0px;
     border-top: solid #404040 2px;
 }
+/* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
 #toggleBanUserFormBtn,
 #closePanalBtn,
 #verifyAlertBtn{
