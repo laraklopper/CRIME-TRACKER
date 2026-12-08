@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const { pointSchema} = require('../util/schemaUtil');
-
+const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
 const zoneSchema = new mongoose.Schema({
     name: { 
         type: String, 
@@ -10,20 +10,20 @@ const zoneSchema = new mongoose.Schema({
     },
     zoneType: { 
         type: String, 
-        enum: ['estate', 'suburb', 'rural'], 
-        required: true 
+        enum: ZONE_TYPES, 
+        required: true, 
+    },
+     // optional
+    description: {//Farm
+        type: String,
+        maxlength: 100,
     },
     // Field for city or town
     city: {
         type: String,
         required: [true, 'City or town is required']
     },
-    // optional
-    description: {//Farm
-        type: String,
-        maxlength: 100,
-    },
-    location: {
+     location: {
         type: pointSchema,
         required: true
     },
