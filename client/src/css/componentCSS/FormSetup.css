@@ -1,17 +1,9 @@
+/* HEADING */
 #formHeadingBlock{
     display: flex;
     justify-content: center;
     margin: 0px;
     padding: 0px;
-    
-}
-#formHeading{
-    letter-spacing: 2px;
-    font-size: 20;
-    font-weight: 700;
-    margin: 0px;
-    padding: 0px;
-    font-family: "Fira Mono", monospace;
 }
 .formHeadingSpan{
     display: flex;
@@ -20,6 +12,16 @@
     padding: 0px;
     gap: 10px;
 }
+/* Text */
+#formHeading{
+    letter-spacing: 2px;
+    font-size: 20;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+    font-family: "Fira Mono", monospace;
+}
+/* LAYOUT */
 .inputDiv{
     display: flex;
     align-items: baseline;
@@ -37,16 +39,20 @@
     margin: 0px;
     padding: 0px;
 }
-.formLabel{
-     font-weight: 700;
-    font-family: "Fira Mono", monospace;
-     font-weight: 700;
-  margin: 0px;
-  letter-spacing: 1px;
-  padding: 0px;
+#adminMessageDiv{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
 }
+#adminMsgStack{
+    display: flex;
+    align-items: center;
+}
+/* INPUT */
 .inputText{
-       display: flex;
+    display: flex;
     font-family: "Fira Mono", monospace;
     font-weight: 700;
     width: 200px;
@@ -65,30 +71,27 @@
     margin: 0px;
     padding: 0px;
 }
+.input:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px #323a4266;
+}
+/* LABEL */
+.formLabel{
+     font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
+/* TEXT */
 .inputMsg{
     margin: 0px;
     padding: 0px;
       font-family: "EB Garamond", serif;
       letter-spacing: 1px;
       font-weight: 600;
-
 }
-.input:focus-visible{
-    outline: none;
-    box-shadow: 0 0 0 3px #323a4266;
-}
-#adminMessageDiv{
-    display: flex;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-}
-#adminMsgStack{
-    display: flex;
-    align-items: center;
-}
-
 /* ===============
 BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons
 ====================== */
