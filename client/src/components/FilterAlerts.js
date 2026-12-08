@@ -2,7 +2,6 @@
 // IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useEffect, useState } from 'react'
 // IMPORT CSS STYLESHEETS
-import '../css/componentCSS/FilterForm.css'
 import '../css/componentCSS/FormSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Stack from 'react-bootstrap/Stack';
