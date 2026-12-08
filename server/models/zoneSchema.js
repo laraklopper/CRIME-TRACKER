@@ -10,8 +10,18 @@ const zoneSchema = new mongoose.Schema({
     },
     zoneType: { 
         type: String, 
-        enum: ['estate', 'suburb'], 
+        enum: ['estate', 'suburb', 'rural'], 
         required: true 
+    },
+    // Field for city or town
+    city: {
+        type: String,
+        required: [true, 'City or town is required']
+    },
+    // optional
+    description: {//Farm
+        type: String,
+        maxlength: 100,
     },
     location: {
         type: pointSchema,
@@ -21,8 +31,15 @@ const zoneSchema = new mongoose.Schema({
         type: Boolean,
         default:false
     },
+    // admin user responsible for zone
    manager :{
      type: mongoose.SchemaTypes.ObjectId,
      ref: 'User', // partners who verify alerts here
+   },
+   isActive: {
+    type: Boolean,
+    default: true,
    }
 });
+
+export default mongoose.default('Zone', zoneSchema)
