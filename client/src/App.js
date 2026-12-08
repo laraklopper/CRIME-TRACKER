@@ -107,7 +107,7 @@ export default function App() {//export default App.js function component
           <div id='errorBlock'>
           {error && (
               <span className='errorSpan'>
-                <Bug aria-hidden='true' focusable='false'/>
+                <Bug style={{color: '#670000'}} aria-hidden='true' focusable='false'/>
                 <p id='errorText'>{error}</p>
               </span>
           )}
@@ -150,7 +150,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/zones' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <AlertZones/>
+                  <AlertZones />
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={

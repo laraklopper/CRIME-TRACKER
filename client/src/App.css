@@ -47,10 +47,25 @@ padding: 0px 0px 0px 0px;
     margin: 0px;
     padding: 0px;
 }
+.errorSpan{
+    display: flex;
+    margin: 0px;
+    padding: 10px 0px;
+    gap: 5px;
+    justify-content: center;
+}
+#errorText{
+font-family: "EB Garamond", serif;
+text-transform:uppercase ;
+margin: 0px;
+color: #670000;
+padding: 0px;
+font-weight: 700;
+}
 #errorMessage{
   margin: 0px;
   padding: 0px;
-  font-family: "Open Sans", sans-serif;
+  font-family: "EB Garamond", serif;
   color: #670000;
 }
 #globalErrorRow{
