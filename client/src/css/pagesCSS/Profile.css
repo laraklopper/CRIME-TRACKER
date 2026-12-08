@@ -5,7 +5,20 @@
     width: 100%;
     background-color: #7d9157;
 }
-
+#profileSection2{
+     display: flex;
+    padding: 5px;
+    margin: 0px;
+    width: 100%;
+    background-color: #7d9157;
+}
+#toggleConsentRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
 #profilePanal{
     display: flex;
     flex-direction: column;
@@ -73,14 +86,12 @@
   text-transform: uppercase;
   
 }
-
 .userDataValue,
 .userDataListValue{
     font-family: "Fira Sans", sans-serif;
   font-weight: 600;
   margin: 0px;
   padding: 0px;
-
 }
 #profileConsentBlock{
    display: flex;
@@ -131,7 +142,43 @@
     padding: 10px 0px;
     background-color: #8e8989e6;
 }
+#userConsentDiv{
+    margin: 0px;
+    padding: 10px 0px;
+    display: flex;
+    flex-direction: column;
+    width: 0px;
+    align-items: center;
+    width: 100%;
+        gap: 10px;
 
+}
+#consentListPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+#consentListRow,
+#toggleUsersRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleUsersCol1,
+#toggleUsersCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#consentListCol2,
+#toggleUsersCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleUserDataBtn,
 #toggleEditProfileBtn,
 #toggleEditPswdBtn,
 #deleteProfileBtn,
@@ -148,6 +195,7 @@
   color: #000;
   text-transform: uppercase;
 }
+#toggleUserDataBtn:hover,
 #toggleEditProfileBtn:hover,
 #toggleEditPswdBtn:hover,
 #deleteProfileBtn:hover,

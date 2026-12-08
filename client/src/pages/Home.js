@@ -1,19 +1,18 @@
 //Home.js
 //IMPORT REQUIRED MODULES AND PACKAGES
-import React, { useState } from 'react'
+import React from 'react'
 // IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Home.css'
 import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AdminRegisForm from '../components/AdminRegisForm';
 import { DoorClosedLocked } from 'lucide-react';
-import UserConsentList from '../components/UserConsentList';
+
 
 //====MAIN HOME FUNCTION COMPONENT========
 export default function Home(//Export default Home.js function component
@@ -25,9 +24,7 @@ export default function Home(//Export default Home.js function component
     logout
   }
 ) {
-  const [showUserData, setShowUserData] = useState(false)
 
-  const toggleUserData = () => setShowUserData((prev) => !prev)
     /* Display/render AdminRegisForm.js only if the server reports the offer as available:
     the user is not an admin, has not used the one-time offer, is a property OWNER,
     is ADMIN_MIN_AGE (21) or older, is not banned and has been a user for 3 months
@@ -67,39 +64,39 @@ export default function Home(//Export default Home.js function component
         </Col>
         <Col id='welcomeCol3'/>
       </Row>
-      </div>
-      </section>
-      <section id='homeSection2'>
-        <div id='userConsentDiv'>
-              <Row id='toggleUsersRow'>
-        <Col id='toggleUsersCol1'/>
-        <Col xs={5} id='toggleUsersCol2'>
-          <Button variant='light' id='toggleUserDataBtn' onClick={toggleUserData} aria-pressed={showUserData}>
-            VIEW USER DATA
-          </Button>
+      <Row>
+        <Col/>
+        <Col md='10' xs='12'>
+          <div id='criticalAlertsWapper'>
+            <table>
+              <thead>
+                <tr>
+                  <th colSpan={5}>CRITICAL ALERTS</th>
+                </tr>
+                <tr>
+                  <th>#</th>
+                  <th>Title</th>
+                  <th>category</th>
+                  <th>Date Reported</th>
+                  <th>Confirmations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#</td>
+                  <td>title</td>
+                  <td>category</td>
+                  <td>Date Reported</td>
+                  <td>confirmations</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </Col>
-        <Col id='toggleUsersCol1'/>
+        <Col/>
       </Row>
-      {/* TOGGLE THE LIST DISPLAYING USER DATA 
-      WHICH USERS GAVE CONSENT TO SHARING */}
-      {showUserData && (
-        <div id='consentListPanal'>
-          <Row id='consentListRow'>
-          <Col id='consentListCol1'/>
-            <Col md='10' id='consentListCol2'>
-              <UserConsentList/>
-            </Col>
-            <Col id='consentListCol3'/>
-          </Row>
-        </div>
-      )}
-      <div>
-
       </div>
-        </div>
-
       </section>
-
       <div>
       {/* TOGGLE THE ADMIN REGISTRATION FORM based on the requirements 
       for admin registration: 
@@ -110,7 +107,7 @@ export default function Home(//Export default Home.js function component
       - has been a user for 3 months (1 day during development) */}
   {showAdminForm && (
  <div id='adminRegisPanal'>
- <section>
+ <section  id='homeSection2'>
         <Row id='adminRegisRow'>
           <Col md={12} id='adminRegisCol'>
             <div id='adminRegisDiv'>

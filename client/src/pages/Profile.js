@@ -3,6 +3,7 @@ import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/Profile.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import EditProfile from '../components/EditProfile';
@@ -14,6 +15,7 @@ import {
   validateEditProfilePayload
 } from '../util/formUtil';
 import { UserKey } from 'lucide-react';
+import UserConsentList from '../components/UserConsentList';
 
 export default function Profile(
   {
@@ -29,7 +31,9 @@ export default function Profile(
   const [updateProfile, setUpdateProfile] = useState(false)
   const [profileLoading, setProfileLoading] = useState(false)
   const [adminLoading, setAdminLoading] = useState(false)
+ const [showUserData, setShowUserData] = useState(false)
 
+  const toggleUserData = () => setShowUserData((prev) => !prev)
   // Reset the edit profile form (blank text fields, consent matches the current user)
   const resetEditProfile = useCallback(() => {
     setEditProfileData(initialEditProfileData(currentUser))
@@ -276,6 +280,40 @@ export default function Profile(
             )}
           </div>
         </div>
+      </section>
+      <section id='profileSection2'>
+      <div id='userConsentDiv'>
+<Row id='toggleConsentRow'>
+          <Col id='toggleUsersCol1'/>
+          <Col xs='5' id='toggleUsersCol2'>
+            <Button
+            variant='light'
+            id='toggleUserDataBtn'
+            onClick={toggleUserData}
+            aria-label={showUserData ? 'Hide Users': 'Show User Data'}
+            aria-pressed={showUserData}
+            aria-expanded={showUserData}
+            aria-controls='consentListPanal'
+            >
+              {showUserData ? 'Hide Users': 'Show User Data'}
+            </Button>
+          </Col>
+          <Col id='toggleUsersCol3'/>
+        </Row>
+         {/* TOGGLE THE LIST DISPLAYING USER DATA 
+      WHICH USERS GAVE CONSENT TO SHARING */}
+        {showUserData && (
+          <div id='consentListPanal'>
+            <Row id='consentListRow'>
+          <Col id='consentListCol1'/>
+            <Col md='10' id='consentListCol2'>
+              <UserConsentList/>
+            </Col>
+             <Col id='consentListCol3'/>
+             </Row>
+          </div>
+        )}
+      </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
