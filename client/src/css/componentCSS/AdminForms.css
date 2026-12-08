@@ -17,6 +17,23 @@
     margin: 0px;
     padding: 0px;
 }
+/* EXPORT FORM */
+#exportForm{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#exportFormInput{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #777d83;
+}
+
 /* BAN USER FORM */
 #banUserForm{
     display: flex;
@@ -91,4 +108,27 @@
     width: 100%;
     margin: 0px;
     padding: 0px;
+}
+/* BUTTONS */
+#exportBtn,
+#banUserBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    height: 40px;
+    width: 180px;
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+    letter-spacing: 2px;
+    gap: 5px;
+    color: #000;
+    border: solid 2px #323A42;
+   
+}
+#exportBtn:hover,
+#banUserBtn:hover{
+color: #E8F0F6;
+    background:#323A42;
 }
