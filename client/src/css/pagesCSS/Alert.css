@@ -1,10 +1,9 @@
 /* Alert.css
 Alert.js
-ManageAlert.js
+
 */
 /* SECTION 1 */
-#alertsSec1,
-#manageAlertSec1{
+#alertsSec1{
     display: flex;
     flex-direction: column;
     padding: 10px;
