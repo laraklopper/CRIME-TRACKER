@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React from 'react'
 import '../css/componentCSS/Details.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
@@ -47,9 +47,7 @@ export default function AlertPanal({
         else if (!e.target.checked && canUnconfirm) onUnconfirm(alert._id)
     }
 
-    const exportList = useCallback(async ()) => {
-       setError() 
-    },[])
+ 
   return (
       <div id='alertPanal'>
         <Row id='adminAlertHeadRow'>
