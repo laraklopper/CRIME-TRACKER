@@ -1,3 +1,6 @@
+/* RegistrationForm.css
+RegistrationForm.js */
+/* FORM */
 #registrationForm{
     display: flex;
     flex-direction: column;
@@ -7,6 +10,7 @@
     padding: 10px 5px;
     background-color: #777d83;
 }
+/* ======INPUT========= */
 #registrationInput{
     display: flex;
     flex-direction: column;
@@ -18,7 +22,7 @@
     background-color: #BFBFBF;
     overflow-y: scroll;
 }
-/* GROUP 1 */
+/* GROUP 1: Username + FullName + Date of Birth */
 #regisGroup1{
     display: flex;
     flex-direction: column;
@@ -29,7 +33,6 @@
     gap: 0px;
     border: #323A42 solid 2px;
     border-radius: 5px;
-
 }
 #regisGroup1 > legend{
         float: none;
@@ -42,6 +45,7 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 1 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #regisUsernameBlock{
     margin: 0px;
     padding: 0px;
@@ -54,13 +58,14 @@
     display: flex;
     align-items: baseline;
 }
+/* STACK 2 */
 #regisDateOfBirthBlock{
     display: flex;
     align-items: baseline;
     margin: 0px;
     padding: 0px;
 }
-/* GROUP 2 */
+/* GROUP 2: CONTACT DETAILS */
 #regisGroup2{
        display: flex;
     flex-direction: column;
@@ -71,7 +76,6 @@
     gap: 0px;
     border: #323A42 solid 2px;
     border-radius: 5px;
-
 }
 #regisGroup2 > legend{
         float: none;
@@ -84,12 +88,13 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 3 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #regisEmailBlock,
 #regisPhoneBlock{
     display: flex;
     align-items: baseline;
 }
-/* GROUP 3 */
+/* GROUP 3: ADDRESS + RESIDENTIAL STATUS*/
 #regisGroup3{
        display: flex;
     width: 100%;
@@ -99,7 +104,6 @@
     gap: 0px;
     border: #323A42 solid 2px;
     border-radius: 5px;
-
 }
 #regisGroup3 > legend{
         float: none;
@@ -112,6 +116,7 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 4 + 5: https://react-bootstrap.netlify.app/docs/layout/stack */
 #regisAddBlock1,
 #regisAddBlock2,
 #regisAddBlock3,
@@ -123,7 +128,7 @@
     gap: 10px;
     padding: 0px;
 }
-/* GROUP 4 */
+/* GROUP 4: PASSWORD */
 #regisGroup4{
        display: flex;
        flex-direction: column;
@@ -134,9 +139,7 @@
     gap: 0px;
     border: #323A42 solid 2px;
     border-radius: 5px;
-
 }
-
 #regisGroup4 > legend{
         float: none;
     width: auto;
@@ -148,6 +151,12 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 6: https://react-bootstrap.netlify.app/docs/layout/stack */
+#regisStack6{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #regisPswdBlock{
     display: flex;
     align-items: center;
@@ -155,6 +164,30 @@
     margin: 0px;
     padding: 0px;
 }
+/* GROUP 5: Data Consent Input */
+#regisGroup5{
+       display: flex;
+       flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#regisGroup5 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* STACK 7: https://react-bootstrap.netlify.app/docs/layout/stack  */
 #regisCheckBlock1{
     display: flex;
     flex-direction: column;
@@ -173,33 +206,23 @@
     padding: 0px;
     gap: 5px;
 }
-
-/* GROUP 5 */
-#regisGroup5{
-       display: flex;
-       flex-direction: column;
-    width: 100%;
-    padding: 0px;
-    margin: 0px;
-    background-color: #999999;
-    gap: 0px;
-    border: #323A42 solid 2px;
-    border-radius: 5px;
-
-}
-
-#regisGroup5 > legend{
-        float: none;
-    width: auto;
-    font-size: 14px;
-    margin: 0px;
-    padding: 0px 5px;
-     font-family: "Fira Sans", sans-serif;
-     text-transform: uppercase;
-     font-weight: 700;
-     letter-spacing: 2px;
-}
 /* ======END OF INPUT====== */
+/* GROUP 6: REQ MSG + BUTTONS */
+#regisGroup6{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+/* STACK 8: https://react-bootstrap.netlify.app/docs/layout/stack  */
+#regisStack8{
+    width: 90%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+}
 /* TEXT */
 .regisLabel{
     font-weight: 700;
@@ -209,21 +232,7 @@
   letter-spacing: 1px;
   padding: 0px;
 }
-/* GROUP 6 */
-#regisGroup6{
-    display: flex;
-    justify-content: center;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-}
-#regisStack8{
-    width: 90%;
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    align-items: center;
-}
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #regisBtn{
     width: 180px;
     height: 40px;
