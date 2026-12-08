@@ -1,16 +1,24 @@
+// AlertVerification.js
+// IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useEffect, useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/componentCSS/Tables.css'
 import '../css/componentCSS/Details.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { ArrowDownAZ, ChevronLeft, ChevronRight } from 'lucide-react';
+// IMPORT CUSTOM COMPONENTS
 import AlertPanal from './AlertPanal';
-import { PAGE_SIZES } from '../util/alertUtil';
-import { dateDisplay } from '../util/dateUtil';
 import AlertsMsg from './AlertsMsg';
 import FilterAlerts from './FilterAlerts';
+// IMPORT ICONS FROM LUCIDE-REACT
+import { ArrowDownAZ, ChevronLeft, ChevronRight } from 'lucide-react';
+//IMPORT UTILITY FUNCTIONS
+import { PAGE_SIZES } from '../util/alertUtil';
+import { dateDisplay } from '../util/dateUtil';
+
 
 /*Paginated alerts table + detail panal. The page fetches the alerts and passes them in:
 - ManageAlerts.js: mode 'admin', unverified alerts, onVerify/onDelete
