@@ -1,3 +1,5 @@
+/*  EditProfile.css
+ EditProfile.js */
 #editProfileForm{
     display: flex;
     flex-direction: column;
@@ -8,7 +10,7 @@
     gap: 10px;
     background-color: #777d83;
 }
-
+/* INPUT */
 #editProfileInput{
     display: flex;
     flex-direction: column;
@@ -19,7 +21,7 @@
     background-color: #BFBFBF;
         gap: 10px;
 }
-/* GROUP 1 */
+/* GROUP 1: Edit Username + Edit fullName */
 #editProfileGroup1{
      display: flex;
        flex-direction: column;
@@ -42,7 +44,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
-/* STACK 1 */
+/* STACK 1 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #editProfileStack1{
     display: flex;
     margin: 0px;
@@ -83,7 +85,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
-/* STACK 1 */
+/* STACK 1 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #editProfileStack1{
     display: flex;
     margin: 0px;
@@ -121,7 +123,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
-/* STACK 3+4: */
+/* STACK 3+4: https://react-bootstrap.netlify.app/docs/layout/stack */
 #editProfileStack3,
 #editProfileStack4{
     display: flex;
@@ -154,7 +156,7 @@
     margin: 0px;
     padding: 0px;
 }
-/* GROUP 4 */
+/* GROUP 4: Edit Consent Data */
 #editProfileGroup4{
      display: flex;
      align-items: baseline;
@@ -195,7 +197,12 @@
     font-family: "Fira Mono", monospace;
     font-weight: 700;
     color: #000;
+    letter-spacing: 2px;
     border: solid 2px #323A42;
+}
+#editProfileBtn:hover{
+   color: #E8F0F6;
+    background:#323A42
 }
 /* TEXT */
 .editUserLabel{
