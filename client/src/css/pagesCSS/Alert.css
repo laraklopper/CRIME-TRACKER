@@ -23,8 +23,8 @@ LAYOUT
     padding: 0px;
     background-color: #9E9E9E;;
 }
-/* BOOTSTRAP */
-/* Grid */
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #usersLinkRow,
 #toggleExportRow{
     width: 100%;
