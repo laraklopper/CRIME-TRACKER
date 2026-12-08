@@ -6,6 +6,92 @@
     background-color: gray;
     padding: 10px;
 }
+/*  */
+#profileHeader{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    border-bottom: solid #404040 2px;
+}
+#profileFooter{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    border-top: solid #404040 2px;
+}
+.nestedUserLabel{
+      font-family: "Fira Sans", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  letter-spacing: 2px;
+  margin: 0px;
+  padding: 0px;
+}
+.userDataGroup{
+        display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+.userDataSpan{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+    width: 50%;
+}
+.nestedDataSpan{
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+    justify-content: space-between;
+}
+.userDataLabel{
+    font-family: "Fira Sans", sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+  margin: 0px;
+  padding: 0px;
+  font-size: 16px;
+  text-transform: uppercase;
+  
+}
+.userDataValue,
+.userDataListValue{
+    font-family: "Fira Sans", sans-serif;
+  font-weight: 600;
+  margin: 0px;
+  padding: 0px;
+}
+#profileConsentBlock{
+   display: flex;
+    align-items: baseline;
+    gap: 5px; 
+}
+#userContactBlock,
+#profileAddressBlock,
+#profileFullNameBlock{
+       display: flex;
+    align-items: baseline;
+    gap: 5px;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+#profileAdminStatus{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+.userConsentList{
+    list-style-type: none;
+}
 /* BOOTSTRAP */
 /* GRID */
 #profileRow1{

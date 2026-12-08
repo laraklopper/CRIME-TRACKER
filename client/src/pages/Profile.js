@@ -216,6 +216,8 @@ export default function Profile(
     setUpdateProfile(false)
 
   },[])
+
+  //========================================
   return (
     <div id='pageContainer'>
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
@@ -228,6 +230,9 @@ export default function Profile(
             </div>
             </Col>
             </Row>
+            {/* ==================
+            SECTION 1
+            ================== */}
       <section id='profileSection1'>
       {/* USER PROFILE */}
       <div id='profilePanal'>
@@ -281,6 +286,9 @@ export default function Profile(
           </div>
         </div>
       </section>
+      {/* =========================
+      SECTION 2
+      ============= */}
       <section id='profileSection2'>
       <div id='userConsentDiv'>
 <Row id='toggleConsentRow'>
@@ -315,6 +323,7 @@ export default function Profile(
         )}
       </div>
       </section>
+      {/* ============FOOTER======================== */}
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )

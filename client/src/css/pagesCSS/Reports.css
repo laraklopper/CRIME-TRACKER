@@ -1,3 +1,6 @@
+/* Reports.css
+Report.js */
+/* SECTION 1: Add Report form */
 #reportSection1{
     display: flex;
     flex-direction: column;
@@ -6,6 +9,9 @@
     padding: 0px;
    background-color: #A7BCD1;
 }
+/* ------------
+LAYOUT
+---------*/
 #addReportPanal{
     display: flex;
     flex-direction: column;
@@ -14,6 +20,17 @@
     padding: 10px 5px;
     width: 100%;
 }
+#addReportBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    background-color: #4D5359;
+}
+/* BOOTSTRAP LAYOUT */
+/* GRID */
 #addReportRow,
 #alertFormRow{
     display: flex;
@@ -30,21 +47,11 @@
 }
 #addReportCol1,
 #addReportCol3{
-    
     margin: 0px;
     padding: 0px;
-    
-}
-#addReportBlock{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-    background-color: #4D5359;
 }
 #alertFormCol2{
+    display: flex;
     margin: 0px;
     padding: 0px;
 }

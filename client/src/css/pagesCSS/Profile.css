@@ -1,3 +1,6 @@
+/* ==================
+SECTION 1
+===========*/
 #profileSection1{
     display: flex;
     padding: 5px;
@@ -5,12 +8,55 @@
     width: 100%;
     background-color: #7d9157;
 }
+/* =============
+SECTION 2
+=============*/
 #profileSection2{
      display: flex;
     padding: 5px;
     margin: 0px;
     width: 100%;
     background-color: #7d9157;
+}
+/* ----------------------
+LAYOUT
+------------*/
+#userConsentDiv{
+    margin: 0px;
+    padding: 10px 0px;
+    display: flex;
+    flex-direction: column;
+    width: 0px;
+    align-items: center;
+    width: 100%;
+        gap: 10px;
+
+}
+#consentListPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+/* GRID */
+#consentListRow,
+#toggleUsersRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleUsersCol1,
+#toggleUsersCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#consentListCol2,
+#toggleUsersCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
 }
 #toggleConsentRow{
     width: 100%;
@@ -29,92 +75,7 @@
     background-color: #d9d9d9;
 }
 
-/*  */
-#profileHeader{
-    display: flex;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-    border-bottom: solid #404040 2px;
-}
-#profileFooter{
-    display: flex;
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-    border-top: solid #404040 2px;
-}
-.nestedUserLabel{
-      font-family: "Fira Sans", sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  text-transform: uppercase;
-  text-decoration: underline;
-  letter-spacing: 2px;
-  margin: 0px;
-  padding: 0px;
-}
-.userDataGroup{
-        display: flex;
-    flex-direction: column;
-    width: 50%;
-}
-.userDataSpan{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 5px;
-    margin: 0px;
-    padding: 0px;
-    width: 50%;
-}
-.nestedDataSpan{
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    margin: 0px;
-    padding: 0px;
-    justify-content: space-between;
-}
-.userDataLabel{
-    font-family: "Fira Sans", sans-serif;
-  font-weight: 700;
-  text-decoration: underline;
-  margin: 0px;
-  padding: 0px;
-  font-size: 16px;
-  text-transform: uppercase;
-  
-}
-.userDataValue,
-.userDataListValue{
-    font-family: "Fira Sans", sans-serif;
-  font-weight: 600;
-  margin: 0px;
-  padding: 0px;
-}
-#profileConsentBlock{
-   display: flex;
-    align-items: baseline;
-    gap: 5px; 
-}
-#userContactBlock,
-#profileAddressBlock,
-#profileFullNameBlock{
-       display: flex;
-    align-items: baseline;
-    gap: 5px;
-    justify-content: flex-start;
-    flex-direction: column;
-}
-#profileAdminStatus{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-}
-.userConsentList{
-    list-style-type: none;
-}
+
 #editProfileRow,
 #editPswdRow{
     margin: 0px;
@@ -142,42 +103,8 @@
     padding: 10px 0px;
     background-color: #8e8989e6;
 }
-#userConsentDiv{
-    margin: 0px;
-    padding: 10px 0px;
-    display: flex;
-    flex-direction: column;
-    width: 0px;
-    align-items: center;
-    width: 100%;
-        gap: 10px;
 
-}
-#consentListPanal{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    justify-content: center;
-}
-#consentListRow,
-#toggleUsersRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#toggleUsersCol1,
-#toggleUsersCol3{
-    margin: 0px;
-    padding: 0px;
-}
-#consentListCol2,
-#toggleUsersCol2{
-    display: flex;
-    justify-content: center;
-    margin: 0px;
-    padding: 0px;
-}
+/* BOOTSTRAP */
 #toggleUserDataBtn,
 #toggleEditProfileBtn,
 #toggleEditPswdBtn,
