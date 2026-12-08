@@ -70,6 +70,9 @@ LAYOUT
   margin: 0px;
   padding: 0px;
 }
+/* =============================
+NAVIGATION BAR
+================*/
 .navbarDiv{
         display: flex;
     justify-content: center;
@@ -143,6 +146,7 @@ a:hover{
     gap: 10px;
     padding: 0px;
 }
+/* Links: NavLink */
 .refLink{
     display: flex;
     letter-spacing: 2px;

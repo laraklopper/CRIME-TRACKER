@@ -164,7 +164,7 @@ export default function Alerts(
         <p>CONTACT OTHER USERS FOR INFORMATION:</p>
       </div>
       <div className="p-2">
-        <NavLink to={'/profile'} className='refLink'>PROFILE</NavLink>
+        <NavLink to={'/profile'} className='pageLink'>PROFILE</NavLink>
       </div>
     </Stack>
         </Col>

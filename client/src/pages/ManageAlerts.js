@@ -104,7 +104,7 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           <Row id='alertLinkRow'>
           <Col id='alertLinkCol1'/>
           <Col id='alertLinkCol2' xs={5}>
-        <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
+        <NavLink to={'/alerts'} className='pageLink'>ALERTS</NavLink>
           </Col>
         <Col id='alertLinkCol3'/>
       </Row>

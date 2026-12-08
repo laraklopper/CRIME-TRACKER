@@ -1,3 +1,6 @@
+/* Footer.css
+Footer.js */
+/* FOOTER */
 #footer{
     display: flex;
     flex-direction: column;
@@ -7,6 +10,9 @@
     width: 100%;
     background-color: #06677A;
 }
+/* ------------------
+LAYOUT
+-----------*/
 .footerPanal{
     display: flex;
     flex-direction: column;
@@ -15,7 +21,7 @@
     padding: 0px;
     width: 100%;
 }
-
+/* GRID */
 #footerRow1, #footerRow2,
 #footerRow3{
     display: flex;
@@ -36,7 +42,6 @@
     padding: 0px;
 }
 #footerCopyrightCol1,
-
 #footerCopyrightCol3{
     margin: 0px;
     padding: 0px;
@@ -47,7 +52,7 @@
     margin: 0px;
     padding: 0px;
 }
-
+/* STACK */
 #footerLogoutStack{
     display: flex;
     align-items: baseline;
@@ -55,6 +60,7 @@
     padding: 0px;
     width: 100%;
 }
+/* TEXT */
 #footerCopyRightSpan{
     display: flex;
     justify-content: center;
@@ -82,19 +88,6 @@
     width: 100%;
     list-style-type: none;
 }
-#dateItem,
-#timeItem{
-    display: flex;
-    background-color: transparent;
-    margin: 0px;
-    padding: 0px;
-}
-.clockText{
-    font-family: "Fira Sans", sans-serif;
-    font-weight: 700;
-    margin: 0px;
-    padding: 0px;
-}
 .footerClockSpan{
     display: flex;
     justify-content: center;
@@ -103,9 +96,22 @@
     padding: 0px;
     width: 100%;
 }
+#dateItem,
+#timeItem{
+    display: flex;
+    background-color: transparent;
+    margin: 0px;
+    padding: 0px;
+}
+/* Clock Text */
+.clockText{
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+}
+
 /* BUTTON */
-
-
 #logoutBtn{
     width: 180px;
     height: 40px;
