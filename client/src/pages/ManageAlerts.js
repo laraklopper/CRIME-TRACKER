@@ -22,6 +22,7 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
     setError
   }
 ) {
+  // ==============STATE VARIABLES====================
   const [categoryDisplay, setCategoryDisplay] = useState(false)
 
   const toggleCategories = () => setCategoryDisplay((prev) => !prev)
