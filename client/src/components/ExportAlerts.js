@@ -1,9 +1,12 @@
 import React from 'react'
+import '../css/componentCSS/ExportForms.css'
+import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
+
 export default function ExportAlerts() {
   return (
-    <form id='exportForm'>  
+    <form id='exportForm' method='GET'>  
         <p className='visually-hidden'>Export alerts form</p>
         <div id='exportFormInput'>
              <Stack direction="horizontal" gap={3}>
