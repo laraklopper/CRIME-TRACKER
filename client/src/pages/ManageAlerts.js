@@ -79,7 +79,7 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
         </Col>
       </Row>
       {/* =============
-      SECTION 1:
+      SECTION 1: Unverified Alerts list + Link to main Alerts Page
       ============= */}
       <section id='manageAlertSec1'>
         <div id='alertVerificationDiv'>
@@ -104,15 +104,13 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           <Row id='alertLinkRow'>
           <Col id='alertLinkCol1'/>
           <Col id='alertLinkCol2' xs={5}>
-  
         <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
-     
           </Col>
         <Col id='alertLinkCol3'/>
       </Row>
       </section>
       {/*========================
-      SECTION 2
+      SECTION 2: Categories + category management list + toggle categories Button
       ============== */}
       <section id='manageAlertSec2'>
         <div id='categoryManageDiv'>

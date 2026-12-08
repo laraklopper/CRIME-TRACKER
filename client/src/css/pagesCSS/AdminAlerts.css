@@ -34,6 +34,12 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
+#alertLinkCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 5px 0px;
+}
 /*===========
  SECTION 2: CATEGORIES LIST 
  ================*/
@@ -54,7 +60,13 @@ LAYOUT
     margin: 0px;
     padding: 10px;
 }
-
+#toggleListDiv{
+    display: flex;
+    align-items: flex-start;
+    margin: 0px;
+    padding: 0px;
+    
+}
 /* ======BOOTSTRAP LAYOUT============= */
 /* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #toggleCategoryRow,
@@ -89,6 +101,7 @@ LAYOUT
     width: 250px;
     height: 40px;
     color: #000;
+    text-transform: uppercase;
     font-family: "Fira Mono", monospace;
     font-weight: 700;
     color: #000;

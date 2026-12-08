@@ -14,25 +14,6 @@ AlertS.js*/
 /* --------------
 LAYOUT
 -----------*/
-#alertVerificationDiv{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    margin: 0px;
-    padding: 5px;
-}
-/* LIST */
-#alertsList{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 0px;
-    padding: 5px;
-     background-color: #aba2a2;
-    gap: 10px;
-    width: 100%;
-}
 /* PANAL */
 #alertPanal{
     display: flex;
@@ -43,81 +24,28 @@ LAYOUT
     background-color: #9E9E9E;;
 }
 /* BOOTSTRAP */
-
-
-/* TEXT */
-.alertHeadSpan{
-    display: flex;
-    align-items: baseline;
-}
-
-#alertMsgRow{
+/* Grid */
+#usersLinkRow,
+#toggleExportRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
-    display: flex;
 }
-#alertMsgCol2{
-    display: flex;
-    align-items: flex-start;
-    margin: 0px;
-    padding: 0px;
-}
-.alertsInfoList{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin: 0px;
-    padding: 0px;
-    list-style-type: none;
-}
-.alertsInfoList li{
-    font-family: "Fira Sans", sans-serif;
-    font-weight: 700;
-    letter-spacing: 2px;
-    padding: 0px 5px;
-    text-decoration: underline;
-
-}
-
-#alertMsgCol1,
-#alertMsgCol3,
-#exportFormCol1,
-#exportFormCol3{
-    margin: 0px;
-    padding: 0px;
-}
-#exportFormCol2,
-#toggleCategoryCol2{
+#exportFormCol2{
     display: flex;
     justify-content: center;
     margin: 0px;
     padding: 0px;
 }
 
-#toggleListDiv{
-    display: flex;
-    align-items: flex-start;
-    
-}
-#usersLinkRow,
-#toggleExportRow,
-#alertLinkRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
 #usersLinkCol1,
 #usersLinkCol3,
 #toggleExportCol1,
-#toggleExportCol3,
-#alertLinkCol1,
-#alertLinkCol3{
+#toggleExportCol3{
     margin: 0px;
     padding: 0px;
 }
-#toggleExportCol2,
-#alertLinkCol2{
+#toggleExportCol2{
     display: flex;
     justify-content: center;
     margin: 0px;
