@@ -1,4 +1,7 @@
-/* ReportForm.css */
+/* ReportForm.css 
+ReportForm.js
+*/
+/* FORM */
 #addReportForm{
     display: flex;
     flex-direction: column;

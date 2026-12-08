@@ -105,7 +105,7 @@ LAYOUT
     background-color: #8e8989e6;
 }
 
-/* BOOTSTRAP */
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #toggleUserDataBtn,
 #toggleEditProfileBtn,
 #toggleEditPswdBtn,

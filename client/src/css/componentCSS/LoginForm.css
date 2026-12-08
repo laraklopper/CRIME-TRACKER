@@ -1,3 +1,6 @@
+/* LoginForm.css
+LoginForm.js */
+/* FORM */
 #loginForm{
     display: flex;
     flex-direction: column;
@@ -28,7 +31,7 @@ LAYOUT
   letter-spacing: 1px;
   padding: 0px;
 }
-/* STACK */
+/* STACK 1: https://react-bootstrap.netlify.app/docs/layout/stack */
 #loginStack1{
     display: flex;
     flex-direction: column;
@@ -44,7 +47,7 @@ LAYOUT
     padding: 0px;
     align-items: center;
 }
-/* STACK 2: */
+/* STACK 2: https://react-bootstrap.netlify.app/docs/layout/stack */ 
 #loginStack2{
     display: flex;
     flex-direction: column;
@@ -62,7 +65,7 @@ LAYOUT
     align-items: center;
 }
 /* ------END OF INPUT---------- */
-/* BUTTON */
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #loginBtn{
   width: 180px;
     height: 40px;
