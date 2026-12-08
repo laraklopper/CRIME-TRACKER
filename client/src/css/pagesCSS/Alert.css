@@ -1,8 +1,8 @@
 /* Alert.css
-Alert.js
-
-*/
-/* SECTION 1 */
+AlertS.js*/
+/*================
+ SECTION 1: Verified alertsList + Admin only exportlist form + Link to Profile Page 
+ ==================*/
 #alertsSec1{
     display: flex;
     flex-direction: column;
@@ -44,45 +44,6 @@ LAYOUT
 }
 /* BOOTSTRAP */
 /* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
-#alertHeadRow,
-#alertBodyRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertHeadCol{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertBodyCol1,
-#alertBodyCol2{
-    margin: 0px;
-    padding: 0px;
-}
-/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
-#alertHeadStack{
-    display: flex;
-    align-items: center;
-    margin: 0px;
-    padding: 0px;
-    border-bottom: solid #404040 2px;
-}
-#alertBodyStack1,
-#alertBodyStack2{
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    
-}
-#adminAlertFootStack,
-#alertFootStack{
-    display: flex;
-    align-items: center;
-     margin: 0px;
-    padding: 0px;
-    border-top: solid #404040 2px;
-}
 #filterAlertsPanal{
     display: flex;
     flex-direction: column;
@@ -98,7 +59,6 @@ LAYOUT
     padding: 0px;
     width: 100%;
 }
-
 #toggleFilterCol1,
 #toggleFilterCol3,
 #filterCol1,
@@ -113,6 +73,7 @@ LAYOUT
     display: flex;
     justify-content: center;
 }
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
 #toggleFilterStack{
     width: 100%;
     margin: 0px;
@@ -124,22 +85,8 @@ LAYOUT
     display: flex;
     align-items: baseline;
 }
-#manageAlertSec2{
-    display: flex;
-    background-color: #6b839b;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#alertMsgRow,
-#toggleCategoryRow,
-#categoriesRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-}
-#categoriesCol{
+
+#alertMsgRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
@@ -170,9 +117,7 @@ LAYOUT
 #alertMsgCol1,
 #alertMsgCol3,
 #exportFormCol1,
-#exportFormCol3,
-#toggleCategoryCol1,
-#toggleCategoryCol3{
+#exportFormCol3{
     margin: 0px;
     padding: 0px;
 }
@@ -183,24 +128,13 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-#categoryManageDiv{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin: 0px;
-    padding: 10px;
-}
+
 #toggleListDiv{
     display: flex;
     align-items: flex-start;
     
 }
-#alertsDetailsStack{
-      display: flex;
-      align-items: flex-start;
-    margin: 0px;
-    padding: 10px;
-}
+
 #toggleExportRow,
 #alertLinkRow{
     width: 100%;
@@ -220,6 +154,12 @@ LAYOUT
     justify-content: center;
     margin: 0px;
     padding: 5px 0px;
+}
+#alertsDetailsStack{
+    display: flex;
+    align-items: flex-start;
+    margin: 0px;
+    padding: 10px;
 }
 #profileLinkStack{
     display: flex;

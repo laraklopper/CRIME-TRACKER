@@ -40,6 +40,13 @@ Register.js*/
     width: 100%;
     background-color: #7d9157;
 }
+#regisPanal{
+    display: flex;
+    padding: 10px 5px;
+    width: 100%;
+    margin: 10px 0px;
+    background-color: #4D5359;
+}
 /* BOOTSTRAP LAYOUT */
 /* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #regisRow{
@@ -57,13 +64,4 @@ Register.js*/
     margin: 0px;
     padding: 0px;
     display: flex;
-}
-#regisPanal{
-    display: flex;
-    padding: 10px 5px;
-    width: 100%;
-    margin: 10px 0px;
-    background-color: #4D5359;
-   
-
 }

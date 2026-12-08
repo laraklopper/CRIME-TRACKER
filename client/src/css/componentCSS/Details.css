@@ -78,6 +78,67 @@
     display: flex;
     justify-content: center;
 }
+/* LIST */
+#alertsList{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 5px;
+     background-color: #aba2a2;
+    gap: 10px;
+    width: 100%;
+}
+/* PANAL */
+#alertPanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    background-color: #9E9E9E;;
+}
+/* BOOTSTRAP */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+#alertHeadRow,
+#alertBodyRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertHeadCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertBodyCol1,
+#alertBodyCol2{
+    margin: 0px;
+    padding: 0px;
+}
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
+#alertHeadStack{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    border-bottom: solid #404040 2px;
+}
+#alertBodyStack1,
+#alertBodyStack2{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    
+}
+#adminAlertFootStack,
+#alertFootStack{
+    display: flex;
+    align-items: center;
+     margin: 0px;
+    padding: 0px;
+    border-top: solid #404040 2px;
+}
 #toggleBanUserFormBtn,
 #closePanalBtn,
 #verifyAlertBtn{

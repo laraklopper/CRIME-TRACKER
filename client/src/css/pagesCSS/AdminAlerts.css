@@ -1,4 +1,7 @@
 /* ManageAlert.js */
+/* =======================
+SECTION 1: Unverified alerts list + link to (Verified) Alerts Page
+==========*/
 #manageAlertSec1{
     display: flex;
     flex-direction: column;
@@ -6,4 +9,87 @@
     width: 100%;
     margin: 0px;
     background-color: #A7BCD1;
+}
+/* --------------
+LAYOUT
+-----------*/
+#alertVerificationDiv{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 5px;
+}
+/*===========
+ SECTION 2: CATEGORIES LIST 
+ ================*/
+#manageAlertSec2{
+    display: flex;
+    background-color: #6b839b;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+/* ---------------
+LAYOUT
+---------*/
+#categoryManageDiv{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+}
+
+/* ======BOOTSTRAP LAYOUT============= */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+#toggleCategoryRow,
+#categoriesRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#categoriesCol{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+}
+#toggleCategoryCol1,
+#toggleCategoryCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#toggleCategoryCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+/* BUTTON */
+#toggleCategoryBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    gap: 5px;
+    border: solid 2px #323A42;
+    letter-spacing: 2px;
+}
+#toggleCategoryBtn:hover{
+    background-color: #323A42;
+    color: #E8F0F6;
+}
+#toggleCategoryBtn:active,
+#toggleCategoryBtn[aria-pressed="true"]{
+color: #E8F0F6;
+    background-color: #323A42;
+    text-decoration: underline;
 }

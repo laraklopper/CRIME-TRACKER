@@ -8,6 +8,10 @@
     padding: 10px 5px;
     background-color: #777d83;
 }
+/* INPUT */
+/* ----------------
+LAYOUT
+----------------*/
 #loginInput{
     background-color: #BFBFBF;
     padding: 5px;
@@ -24,6 +28,7 @@
   letter-spacing: 1px;
   padding: 0px;
 }
+/* STACK */
 #loginStack1{
     display: flex;
     flex-direction: column;
@@ -39,6 +44,7 @@
     padding: 0px;
     align-items: center;
 }
+/* STACK 2: */
 #loginStack2{
     display: flex;
     flex-direction: column;
@@ -55,6 +61,8 @@
     padding: 0px;
     align-items: center;
 }
+/* ------END OF INPUT---------- */
+/* BUTTON */
 #loginBtn{
   width: 180px;
     height: 40px;
