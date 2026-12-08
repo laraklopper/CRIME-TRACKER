@@ -30,7 +30,7 @@ LAYOUT
     background-color: #4D5359;
 }
 /* BOOTSTRAP LAYOUT */
-/* GRID */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #addReportRow,
 #alertFormRow{
     display: flex;
