@@ -34,7 +34,6 @@ const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middlewar
 // IMPORT UTILITY FUNCTIONS
 const { SEVERITIES, MAX_MEDIA, MAX_MEDIA_BYTES, DAY_MS, isLngLat } = require('../util/schemaUtil')
 const { seedList: categorySeedList } = require('../seedData/categories')
-const {AUTO_DELETE_DAYS, AUTO_DELETE_INTERVAL_MS, AUTO_VERIFY_REPUTATION} = require('../util/alertUtil')
 const { REPUTATION } = require('../util/userUtil')
 const router = express.Router()// Create a new router object using Express
 
@@ -95,6 +94,17 @@ const purgeExpiredAlerts = async () => {
     }
 };
 
+/*AUTOMATIC VERIFICATION: minimum reporter reputation needed per severity.
+'critical' is not listed, so critical alerts are never automatically verified*/
+const AUTO_VERIFY_REPUTATION = Object.freeze({ low: 50, medium: 50, high: 75 });
+
+/*AUTOMATIC ALERT REMOVAL: days after the alert was reported (createdAt) before it is deleted.
+'critical' is not listed, so critical alerts are never automatically deleted*/
+const AUTO_DELETE_DAYS = Object.freeze({
+    pending: { low: 30, medium: 30, high: 60 },// unverified alerts
+    verified: { low: 60, medium: 60, high: 90 },
+});
+const AUTO_DELETE_INTERVAL_MS = 6 * 60 * 60 * 1000;// Check for expired alerts every 6 hours
 // Run purgeExpiredAlerts now and then every AUTO_DELETE_INTERVAL_MS (call once the DB is connected)
 let autoDeleteTimer = null;
 const startAutoDelete = () => {
