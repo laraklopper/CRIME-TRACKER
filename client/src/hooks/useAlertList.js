@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { alertRequest, PAGE_SIZES } from '../util/alertUtil'
+import { alertRequest, PAGE_SIZES, EMPTY_ALERT_FILTERS } from '../util/alertUtil'
 
 /*Hook that loads one page of alerts from an alerts list endpoint
-(e.g. '/alerts/fetchPending' or '/alerts/fetchVerified') and keeps the paging state.
+(e.g. '/alerts/fetchPending' or '/alerts/fetchVerified') and keeps the paging and filter state.
 Used by ManageAlerts.js and Alerts.js to feed AlertVerification.js*/
 export default function useAlertList(endpoint, setError) {
     const [alerts, setAlerts] = useState([])
@@ -11,6 +11,7 @@ export default function useAlertList(endpoint, setError) {
     const [totalPages, setTotalPages] = useState(1)
     const [total, setTotal] = useState(0)
     const [loading, setLoading] = useState(false)
+    const [filters, setFilters] = useState(EMPTY_ALERT_FILTERS)// { category, severity } from FilterAlerts.js
     const [reloadKey, setReloadKey] = useState(0)// Bump to re-fetch the current page
 
     useEffect(() => {
@@ -18,7 +19,11 @@ export default function useAlertList(endpoint, setError) {
         const load = async () => {
             setLoading(true)
             try {
-                const data = await alertRequest(`${endpoint}?page=${page}&limit=${pageSize}`, { signal: controller.signal })
+                // Only send the filters that are set
+                const params = new URLSearchParams({ page: String(page), limit: String(pageSize) })
+                if (filters.category) params.set('category', filters.category)
+                if (filters.severity) params.set('severity', filters.severity)
+                const data = await alertRequest(`${endpoint}?${params}`, { signal: controller.signal })
                 setAlerts(data.alerts || [])
                 setTotalPages(data.totalPages || 1)
                 setTotal(data.total || 0)
@@ -33,7 +38,7 @@ export default function useAlertList(endpoint, setError) {
         }
         load()
         return () => controller.abort()
-    }, [endpoint, page, pageSize, reloadKey, setError])
+    }, [endpoint, page, pageSize, filters, reloadKey, setError])
 
     const reload = useCallback(() => setReloadKey((k) => k + 1), [])
 
@@ -43,5 +48,11 @@ export default function useAlertList(endpoint, setError) {
         setPage(1)
     }, [])
 
-    return { alerts, page, pageSize, totalPages, total, loading, setPage, changePageSize, reload }
+    // Applying (or clearing) filters goes back to page 1
+    const applyFilters = useCallback((next) => {
+        setFilters({ ...EMPTY_ALERT_FILTERS, ...next })
+        setPage(1)
+    }, [])
+
+    return { alerts, page, pageSize, totalPages, total, loading, filters, setPage, changePageSize, applyFilters, reload }
 }

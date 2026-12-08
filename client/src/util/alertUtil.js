@@ -18,6 +18,7 @@ export const MAX_MEDIA_MB = 5;// Max size per photo, must match MAX_MEDIA_BYTES 
 export const ACCEPTED_MEDIA = 'image/jpeg,image/png,image/webp';
 export const API_URL = 'http://localhost:3001';
 export const PAGE_SIZES = [10, 20, 50];// Options for the "per page" select (server caps at 50)
+export const EMPTY_ALERT_FILTERS = Object.freeze({ category: '', severity: '' });// FilterAlerts.js / useAlertList.js ('' = all)
 export const OTHER_CATEGORY_SLUG = 'other';// Slug of the 'Other' category (server/seedData/categories.js)
 export const MAX_CATEGORY_NAME = 60;// Must match name maxlength in server/models/categorySchema.js
 
@@ -49,6 +50,47 @@ export const alertRequest = async (path, { method = 'GET', signal, body } = {}) 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || `Request failed (${response.status}).`);
     return data;
+}
+
+// Export formats for ExportAlerts.js (must match EXPORT_FORMATS in server/routes/alertRoutes.js)
+export const EXPORT_FORMATS = [
+    { value: 'csv', label: 'CSV (.csv)' },
+    { value: 'xlsx', label: 'EXCEL (.xlsx)' },
+];
+
+/*Download a file from the alerts API with the user's token, e.g. alertDownload('/alerts/export?format=csv').
+Saves it with the server's file name (Content-Disposition) or fallbackName.
+Throws an Error with the server message if the request fails*/
+export const alertDownload = async (path, fallbackName = 'download', { signal } = {}) => {
+    const token = localStorage.getItem('token');
+    if (!token) throw new Error('User is not authenticated. Please log in again.');
+    let response;
+    try {
+        response = await fetch(`${API_URL}${path}`, {
+            mode: 'cors',
+            headers: { 'Authorization': `Bearer ${token}` },
+            signal
+        });
+    } catch (error) {
+        if (error.name === 'AbortError') throw error;
+        throw new Error('Unable to reach the server. Please try again.');
+    }
+    if (!response.ok) {
+        const data = await response.json().catch(() => ({}));// Errors are sent as JSON
+        throw new Error(data.message || `Download failed (${response.status}).`);
+    }
+    const disposition = response.headers.get('Content-Disposition') || '';
+    const fileName = disposition.match(/filename="?([^";]+)"?/)?.[1] || fallbackName;
+    // Save the file through a temporary link
+    const url = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    return fileName;
 }
 
 // Today's date as YYYY-MM-DD in local time (used as the default and max date)

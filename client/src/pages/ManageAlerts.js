@@ -92,6 +92,8 @@ export default function ManageAlerts(//Export default ManageAlerts.js component
           pageSize={list.pageSize}
           onPageChange={list.setPage}
           onPageSizeChange={list.changePageSize}
+          filters={list.filters}
+          onFilterChange={list.applyFilters}
           onVerify={verifyAlert}
           onDelete={deleteAlert}
           currentUser={currentUser}

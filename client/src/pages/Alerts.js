@@ -110,6 +110,8 @@ export default function Alerts(
         pageSize={list.pageSize}
         onPageChange={list.setPage}
         onPageSizeChange={list.changePageSize}
+        filters={list.filters}
+        onFilterChange={list.applyFilters}
         userIsAdmin={userIsAdmin}
         onDelete={userIsAdmin ? deleteAlert : undefined}
         onConfirm={confirmAlert}
@@ -143,6 +145,8 @@ export default function Alerts(
               <Col xs={12} md={10} id='exportFormCol2'>
                 <ExportAlerts
                   setError={setError}
+                  filters={list.filters}
+                  status='verified'
                 />
               </Col>
               <Col id='exportFormCol3'/>

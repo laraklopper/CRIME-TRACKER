@@ -35,6 +35,8 @@ export default function AlertVerification({
     pageSize = PAGE_SIZES[0],
     onPageChange,// (newPage) => void
     onPageSizeChange,// (newSize) => void
+    filters,// { category, severity } currently applied (useAlertList.js)
+    onFilterChange,// (filters) => void, from FilterAlerts.js
     userIsAdmin = false,// true if the logged in user is an admin (DELETE on verified alerts)
     onVerify,// async (id) => boolean, admin only
     onDelete,// async (id) => boolean, admin only
@@ -46,7 +48,18 @@ export default function AlertVerification({
     const [busy, setBusy] = useState(false)// true while verify/delete is running
     const selectedAlert = alerts.find((alrt) => alrt._id === selectedId) || null
     const isAdmin = mode === 'admin'
-    const colCount = isAdmin ? 7 : 6
+    // The public list (Alerts.js) only holds verified alerts, so confirmation columns only show there
+    const isVerifiedList = !isAdmin
+    // # / TITLE / CATEGORY / SEVERITY / DATE / VIEW, + REPORTED BY (admin), + CONFIRMATIONS / CONFIRMED BY YOU (verified)
+    const colCount = 6 + (isAdmin ? 1 : 0) + (isVerifiedList ? 2 : 0)
+    const isVerified = (alrt) => alrt.alertVerification?.status === 'verified'
+
+    // Confirmation status for the logged in user (confirmedByMe / isOwnAlert come from toPublicJSON)
+    const confirmationStatus = (alrt) => {
+        if (!isVerified(alrt)) return '-'
+        if (alrt.isOwnAlert) return 'YOUR ALERT'
+        return alrt.confirmedByMe ? 'YES' : 'NO'
+    }
 
     const toggleFilter = () => setFilter((prev) => !prev)
     // Close the panal if the selected alert is no longer in the list (verified, deleted or page changed)
@@ -107,7 +120,11 @@ export default function AlertVerification({
             <Row id='filterRow'>
             <Col id='filterCol1'/>
                 <Col id='filterCol2' xs={12} md={10}>
-                        <FilterAlerts/>
+                        <FilterAlerts
+                        filters={filters}
+                        onApply={onFilterChange}
+                        disabled={loading}
+                        />
                 </Col>
                 <Col id='filterCol3'/>
             </Row>
@@ -124,16 +141,16 @@ export default function AlertVerification({
                         <th className='mainTableHead' colSpan={colCount}>{title}</th>
                     </tr>
                     <tr>
-                        <th>#</th>
-                        <th>TITLE</th>
-                        <th>CATEGORY</th>
-                        <th>SEVERITY</th>
-                        {isAdmin && <th>REPORTED BY</th>}
+                        <th scope='col'>#</th>
+                        <th scope='col'>TITLE</th>
+                        <th scope='col'>CATEGORY</th>
+                        <th scope='col'>SEVERITY</th>
+                        {isAdmin && <th scope='col'>REPORTED BY</th>}
+                        <th scope='col'>DATE REPORTED</th>
                         {/* Only show on verified list */}
-                        <th>CONFIRMATION</th>
-                        <th>DATE REPORTED</th>
-                        <th>CONFIRMAITIONS</th>
-                        <th>{/*VIEW BUTTON*/}</th>
+                        {isVerifiedList && <th scope='col'>CONFIRMATIONS</th>}
+                        {isVerifiedList && <th scope='col'>CONFIRMED BY YOU</th>}
+                        <th scope='col'>VIEW</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -148,11 +165,10 @@ export default function AlertVerification({
                         <td>{alrt.category?.name || '-'}</td>
                         <td>{alrt.severity?.toUpperCase()}</td>
                         {isAdmin && <td>{alrt.reportedBy?.username || '-'}</td>}
-                        
-                        
                         <td>{dateDisplay(alrt.createdAt)}</td>
-                        {/* only  show confirmations on verified list */}
-                        <td>confirmation count</td>
+                        {/* Only show confirmations on verified list */}
+                        {isVerifiedList && <td>{isVerified(alrt) ? (alrt.confirmationCount ?? 0) : '-'}</td>}
+                        {isVerifiedList && <td>{confirmationStatus(alrt)}</td>}
                         <td>
                             <div className='btnDiv'>
                                 <Button

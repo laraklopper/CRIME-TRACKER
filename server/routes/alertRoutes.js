@@ -5,6 +5,8 @@ mounted at /alerts by app.js
 - PATCH : alerts/categories/:id/active - activate/deactivate a category (admin only)
 - GET : alerts/fetchPending?page&limit - fetch unverified alerts (admin only, used by ManageAlerts.js)
 - GET : alerts/fetchVerified?page&limit - fetch verified alerts (used by Alerts.js)
+  (fetchPending / fetchVerified also accept &category=<id>&severity=<severity> from FilterAlerts.js)
+- GET : alerts/export?format=csv|xlsx&status&category&severity - download filtered alerts (admin only, used by ExportAlerts.js)
 - POST : alerts/report - add a new alert/report an alert
 - PATCH : alerts/verify/:id - admin verification to verify an alert
 - PATCH : alerts/confirm/:id - a user confirms a verified alert (once per user, not their own)
@@ -21,6 +23,8 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const multer = require('multer');
 const sharp = require('sharp');
+const { stringify: stringifyCsv } = require('csv-stringify/sync');
+const XLSX = require('xlsx');
 // IMPORT SCHEMAS:
 const Alert = require('../models/alertSchema')
 const Category = require('../models/categorySchema')
@@ -152,6 +156,17 @@ const readPaging = (query) => {
     return { page, limit };
 };
 
+/*Helper to read the optional ?category and ?severity filters from the query string (FilterAlerts.js).
+Invalid values are ignored, so only a valid ObjectId / SEVERITIES value is added to the Mongo filter*/
+const readFilters = (query) => {
+    const filters = {};
+    const category = readString(query.category);
+    const severity = readString(query.severity);
+    if (category && mongoose.isValidObjectId(category)) filters.category = category;
+    if (SEVERITIES.includes(severity)) filters.severity = severity;
+    return filters;
+};
+
 /*Helper to fetch one page of alerts with the given filter.
 Returns { alerts, page, totalPages, total } with each alert passed through toPublicJSON(viewer)*/
 const fetchAlertPage = async (filter, { page, limit }, viewer) => {
@@ -228,12 +243,13 @@ router.get('/categories/all', checkJwtToken, requireAdmin, async (req, res) => {
     }
 })
 
-/* GET /alerts/fetchPending?page=1&limit=10  (admin only)
+/* GET /alerts/fetchPending?page=1&limit=10[&category=<id>][&severity=<severity>]  (admin only)
 Returns the unverified (pending) alerts for ManageAlerts.js.
 Admins can see the reporter even on anonymous alerts*/
 router.get('/fetchPending', checkJwtToken, requireAdmin, async (req, res) => {
     try {
-        const result = await fetchAlertPage({ 'alertVerification.status': 'pending' }, readPaging(req.query), req.user);
+        const filter = { ...readFilters(req.query), 'alertVerification.status': 'pending' };
+        const result = await fetchAlertPage(filter, readPaging(req.query), req.user);
         return res.status(200).json({ success: true, ...result });
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, GET /fetchPending]', error.message);
@@ -241,16 +257,108 @@ router.get('/fetchPending', checkJwtToken, requireAdmin, async (req, res) => {
     }
 })
 
-/* GET /alerts/fetchVerified?page=1&limit=10
+/* GET /alerts/fetchVerified?page=1&limit=10[&category=<id>][&severity=<severity>]
 Returns the verified alerts for Alerts.js.
 Anonymous alerts have reportedBy removed by toPublicJSON (unless the viewer is admin or the reporter)*/
 router.get('/fetchVerified', checkJwtToken, async (req, res) => {
     try {
-        const result = await fetchAlertPage({ 'alertVerification.status': 'verified' }, readPaging(req.query), req.user);
+        const filter = { ...readFilters(req.query), 'alertVerification.status': 'verified' };
+        const result = await fetchAlertPage(filter, readPaging(req.query), req.user);
         return res.status(200).json({ success: true, ...result });
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, GET /fetchVerified]', error.message);
         return res.status(500).json({ success: false, message: 'Error fetching verified alerts.' });
+    }
+})
+
+const EXPORT_FORMATS = ['csv', 'xlsx'];// Must match the options in client/src/components/ExportAlerts.js
+const EXPORT_STATUSES = ['verified', 'pending'];
+const MAX_EXPORT_ROWS = 5000;// Stops one export from loading the whole collection into memory
+
+// Format a date as 'YYYY-MM-DD HH:mm' (UTC) for the export, or '' if missing
+const exportDate = (d) => (d ? new Date(d).toISOString().slice(0, 16).replace('T', ' ') : '');
+
+/*Stop spreadsheet formula injection: Excel/Sheets run cells that start with = + - @ (or tab/CR)
+as formulas, so a user typed title like '=HYPERLINK(...)' is prefixed with ' and shown as text*/
+const safeCell = (value) => {
+    if (typeof value !== 'string') return value;
+    return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+};
+
+// One spreadsheet row per alert (admin export, so the reporter is shown even on anonymous alerts)
+const toExportRow = (alert) => {
+    const [lng, lat] = alert.location?.coordinates || [];
+    const row = {
+        'Title': alert.title,
+        'Description': alert.description,
+        'Category': alert.category?.name || '',
+        'Severity': alert.severity,
+        'Address': alert.address || '',
+        'Latitude': lat ?? '',
+        'Longitude': lng ?? '',
+        'Incident Date': exportDate(alert.alertDate),
+        'Reported By': alert.reportedBy?.username || '',
+        'Anonymous': alert.isAnonymous ? 'Yes' : 'No',
+        'Date Reported': exportDate(alert.createdAt),
+        'Status': alert.alertVerification?.status || '',
+        'Verified By': alert.alertVerification?.verifiedBy?.username
+            || (alert.alertVerification?.status === 'verified' ? 'Automatic' : ''),
+        'Verified On': exportDate(alert.alertVerification?.date),
+        'Confirmations': alert.confirmationCount || 0,
+        'Photos': (alert.media || []).length,
+    };
+    return Object.fromEntries(Object.entries(row).map(([key, value]) => [key, safeCell(value)]));
+};
+
+/* GET /alerts/export?format=csv|xlsx[&status=verified|pending][&category=<id>][&severity=<severity>]  (admin only)
+Downloads the alerts that match the same filters as the alerts table (FilterAlerts.js), newest first.
+Used by ExportAlerts.js. Capped at MAX_EXPORT_ROWS alerts*/
+router.get('/export', checkJwtToken, requireAdmin, async (req, res) => {
+    try {
+        const format = readString(req.query.format).toLowerCase();
+        const status = readString(req.query.status) || 'verified';
+        if (!EXPORT_FORMATS.includes(format)) {
+            return res.status(400).json({ success: false, message: 'Please select a valid export format (CSV or Excel).' });
+        }
+        if (!EXPORT_STATUSES.includes(status)) {
+            return res.status(400).json({ success: false, message: 'Invalid alert status.' });
+        }
+        const filter = { ...readFilters(req.query), 'alertVerification.status': status };
+        const alerts = await Alert.find(filter)
+            .sort({ createdAt: -1 })
+            .limit(MAX_EXPORT_ROWS)
+            .populate('category', 'name')
+            .populate('reportedBy', 'username')
+            .populate('alertVerification.verifiedBy', 'username')
+            .lean();
+        if (!alerts.length) {
+            return res.status(404).json({ success: false, message: 'No alerts match the selected filters.' });
+        }
+        const rows = alerts.map(toExportRow);
+        const fileName = `${status}-alerts-${new Date().toISOString().slice(0, 10)}.${format}`;
+
+        let body;
+        if (format === 'csv') {
+            // BOM so Excel opens the UTF-8 CSV with the correct characters
+            body = '﻿' + stringifyCsv(rows, { header: true });
+            res.type('text/csv; charset=utf-8');
+        } else {
+            const sheet = XLSX.utils.json_to_sheet(rows);
+            const book = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(book, sheet, 'Alerts');
+            body = XLSX.write(book, { type: 'buffer', bookType: 'xlsx' });
+            res.type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        }
+        res.set({
+            'Content-Disposition': `attachment; filename="${fileName}"`,
+            'Access-Control-Expose-Headers': 'Content-Disposition',// Let the client read the file name
+            'Cache-Control': 'no-store',
+        });
+        console.log(`[SUCCESS: alertRoutes.js, GET /export] ${alerts.length} ${status} alert(s) exported as ${format} by ${req.user.username}`);
+        return res.status(200).send(body);
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, GET /export]', error.message);
+        return res.status(500).json({ success: false, message: 'Error exporting alerts.' });
     }
 })
 
