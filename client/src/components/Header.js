@@ -58,6 +58,9 @@ export default function Header(
                                         <NavLink to={'/manageAlerts'} className='refLink'>MANAGE ALERTS</NavLink>
                                     </li>
                                     <li className='linkItem'>
+                                        <NavLink to={'/zones'} className='refLink'>MANAGE ZONES</NavLink>
+                                    </li>
+                                    <li className='linkItem'>
                                         <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
                                     </li>
                                 </div>

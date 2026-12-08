@@ -30,6 +30,7 @@ import Users from './pages/Users';
 //IMPORT ICONS FROM LUCIDE-REACT:
 import { Bug } from 'lucide-react';
 import { MAIN_USER_DATA } from './util/userUtil';
+import AlertZones from './pages/AlertZones';
 
 //========MAIN APP FUNCTION========
 export default function App() {//export default App.js function component
@@ -145,6 +146,11 @@ export default function App() {//export default App.js function component
               <Route path='/manageAlerts' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
                   <ManageAlerts currentUser={currentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
+                </ProtectedAdminRoute>
+              }/>
+              <Route path='/zones' element={
+                <ProtectedAdminRoute currentUser={currentUser}>
+                  <AlertZones/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={
