@@ -3,6 +3,7 @@
 import React, { useCallback, useState } from 'react'
 // IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Alert.css'
+import '../css/componentCSS/AlertList.css'
 import '../css/pagesCSS/PageSetup.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
