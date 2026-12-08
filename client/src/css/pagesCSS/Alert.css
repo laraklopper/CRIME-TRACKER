@@ -43,43 +43,8 @@ LAYOUT
     background-color: #9E9E9E;;
 }
 /* BOOTSTRAP */
-/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
-#filterAlertsPanal{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-     background-color: #6c757d;
-    margin: 0px;
-    padding: 10px 5px;
-    gap: 5px;
-}
-#toggleFilterRow,
-#filterRow{
-    margin: 0px;
-    padding: 0px;
-    width: 100%;
-}
-#toggleFilterCol1,
-#toggleFilterCol3,
-#filterCol1,
-#filterCol3{
-    margin: 0px;
-    padding: 0px;
-}
-#toggleFilterCol2,
-#filterCol2{
-    margin: 0px;
-    padding: 0px;
-    display: flex;
-    justify-content: center;
-}
-/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
-#toggleFilterStack{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-    border-bottom: #404040 solid 2px;
-}
+
+
 /* TEXT */
 .alertHeadSpan{
     display: flex;
@@ -135,13 +100,15 @@ LAYOUT
     align-items: flex-start;
     
 }
-
+#usersLinkRow,
 #toggleExportRow,
 #alertLinkRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
 }
+#usersLinkCol1,
+#usersLinkCol3,
 #toggleExportCol1,
 #toggleExportCol3,
 #alertLinkCol1,
@@ -172,14 +139,11 @@ LAYOUT
     padding: 0px;
 }
 /* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
-#toggleFilterBtn,
-#toggleCategoryBtn,
-#toggleExportBtn,
-#deleteAlertBtn{
+#toggleExportBtn{
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 130px;
+    width: 250px;
     height: 40px;
     color: #000;
     font-family: "Fira Mono", monospace;
@@ -189,26 +153,12 @@ LAYOUT
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
-#toggleFilterBtn{
-    width: 180px;
-}
-#toggleExportBtn,
-#toggleCategoryBtn{
-    width: 250px;
-    text-transform: uppercase;
-}
-#toggleExportBtn:hover,
-#toggleCategoryBtn:hover,
-#deleteAlertBtn:hover{
+#toggleExportBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
 }
-#toggleCategoryBtn:active,
-#toggleFilterBtn:active,
 #toggleExportBtn:active,
-#toggleExportBtn[aria-pressed = "true"],
-#toggleFilterBtn[aria-pressed = "true"],
-#toggleCategoryBtn[aria-pressed="true"]{
+#toggleExportBtn[aria-pressed = "true"]{
 color: #E8F0F6;
     background-color: #323A42;
     text-decoration: underline;

@@ -1,9 +1,22 @@
+/* LoggedOut.css
+Login.js
+Registration.css
+*/
+/* ============
+LOGIN:Login.js
+===========*/
+/* ==============
+SECTION 1
+============*/
 #loginSection{
     margin: 0px;
     padding: 0px;
     width: 100%;
     background-color: #7d9157;
 } 
+/* -------------------------
+LAYOUT
+----------*/
 #loginPanal{
     display: flex;
     justify-content: center;
@@ -31,15 +44,21 @@
     display: flex;
     justify-content: center;
 }
-/* REGISTRATION PAGE
-Register.js*/
-/* SECTION 1 */
+/*=============
+ REGISTRATION PAGE: Register.js
+ ==========*/
+/* ============
+SECTION 1: Registration form
+====================*/
 #regisSection{
     margin: 0px;
     padding: 0px;
     width: 100%;
     background-color: #7d9157;
 }
+/* -----------------
+LAYOUT
+----------------*/
 #regisPanal{
     display: flex;
     padding: 10px 5px;

@@ -1,3 +1,4 @@
+/* ALERTS TABLE */
 .alertsTableWrapper{
     display: flex;
     flex-direction: column;
@@ -5,23 +6,14 @@
     margin: 0px;
     padding: 0px;
 }
-
-#deleteAlertBtn{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 130px;
-    height: 40px;
-    color: #000;
-    font-family: "Fira Mono", monospace;
-    font-weight: 700;
-    color: #000;
-    gap: 5px;
-    border: solid 2px #323A42;
-    letter-spacing: 2px;
+#alertVerifyTable{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: solid #383838 2px;
+    background-color: #9ca3ab;
 }
-/* BOOTSTRAP */
-/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+
 #filterAlertsPanal{
     display: flex;
     flex-direction: column;
@@ -31,6 +23,9 @@
     padding: 10px 5px;
     gap: 5px;
 }
+/* BOOTSTRAP */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+
 #toggleFilterRow,
 #filterRow{
     margin: 0px;
@@ -51,12 +46,41 @@
     display: flex;
     justify-content: center;
 }
+
 /* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
 #toggleFilterStack{
     width: 100%;
     margin: 0px;
     padding: 0px;
     border-bottom: #404040 solid 2px;
+}
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack */
+#alertsDetailsStack{
+    display: flex;
+    align-items: flex-start;
+    margin: 0px;
+    padding: 10px;
+}
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
+#toggleFilterBtn,
+#deleteAlertBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    gap: 5px;
+    border: solid 2px #323A42;
+    letter-spacing: 2px;
+}
+#toggleFilterBtn:hover,
+#deleteAlertBtn:hover{
+    background-color: #323A42;
+    color: #E8F0F6;
 }
 #toggleFilterBtn:active,
 #toggleFilterBtn[aria-pressed = "true"]{

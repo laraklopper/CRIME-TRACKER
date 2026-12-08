@@ -1,4 +1,5 @@
-/* ManageAlert.js */
+/* AdminAlerts.css
+ManageAlert.js */
 /* =======================
 SECTION 1: Unverified alerts list + link to (Verified) Alerts Page
 ==========*/
@@ -20,6 +21,18 @@ LAYOUT
     width: 100%;
     margin: 0px;
     padding: 5px;
+}
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+#alertLinkRow {
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#alertLinkCol1,
+#alertLinkCol3{
+    margin: 0px;
+    padding: 0px;
 }
 /*===========
  SECTION 2: CATEGORIES LIST 
@@ -68,7 +81,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-/* BUTTON */
+/* BUTTONS : https://react-bootstrap.netlify.app/docs/components/buttons*/
 #toggleCategoryBtn{
     display: flex;
     align-items: center;
