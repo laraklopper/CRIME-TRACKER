@@ -10,9 +10,11 @@ const Alerts = require('../models/alertSchema')
 const {checkJwtToken} = require('./middleware')
 
 
+// COLOUNMS: TITLE, CATEGORY, SEVERITY, DATE , CONFIRMATIONS
+
 const router = express.Router()
 
-router.get('/', checkJwtToken, async (req, res) => {
+router.get('/verifiedAlerts/csv', checkJwtToken, async (req, res) => {
     try {
         
     } catch (error) {
@@ -20,4 +22,11 @@ router.get('/', checkJwtToken, async (req, res) => {
     }
 })
 
+router.get('/verifiedAlerts/elxc', checkJwtToken, async (req,res) => {
+    try {
+        
+    } catch (error) {
+        
+    }
+})
 module.exports = router
