@@ -1,24 +1,28 @@
+// Profile.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/PageSetup.css'
 import '../css/pagesCSS/Profile.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
+// IMPORT CUSTOMS COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import EditProfile from '../components/EditProfile';
 import EditPassword from '../components/EditPassword';
 import UserProfile from '../components/UserProfile';
-import {
-  initialEditProfileData,
-  buildEditProfilePayload,
-  validateEditProfilePayload
-} from '../util/formUtil';
-import { UserKey } from 'lucide-react';
 import UserConsentList from '../components/UserConsentList';
+// IMPORT UTILITY FUNCTIONS
+import { initialEditProfileData, buildEditProfilePayload, validateEditProfilePayload } from '../util/formUtil';
+// IMPORT ICONS FROM LUCIDE REACT
+import { UserKey } from 'lucide-react';
 
-export default function Profile(
-  {
+//====MAIN PROFILE FUNCTION COMPONENT========
+export default function Profile(//Export default Profile.js function component
+  {//PROPS PASSED FROM PARENT COMPONENT (App.js)
     loggedIn,
     currentUser,
     setCurrentUser,
@@ -26,6 +30,7 @@ export default function Profile(
     logout
   }
 ) {
+  //========STATE VARIABLES==============
   const [editProfileData, setEditProfileData] = useState(() => initialEditProfileData(currentUser))
   const [changePswd, setChangePswd] = useState(false)
   const [updateProfile, setUpdateProfile] = useState(false)
