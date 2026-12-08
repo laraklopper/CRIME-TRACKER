@@ -44,7 +44,7 @@ LAYOUT
     background-color: #9E9E9E;;
 }
 /* BOOTSTRAP */
-/* GRID */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #alertHeadRow,
 #alertBodyRow{
     width: 100%;
@@ -61,7 +61,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-/* STACK */
+/* STACK: https://react-bootstrap.netlify.app/docs/layout/stack/ */
 #alertHeadStack{
     display: flex;
     align-items: center;
