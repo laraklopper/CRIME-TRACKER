@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const { pointSchema} = require('../util/schemaUtil');
 const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
 
 const zoneSchema = new mongoose.Schema({
@@ -27,13 +26,6 @@ const zoneSchema = new mongoose.Schema({
         type: Boolean,
         default: true,
     },
-   },
-//    ======NESTED ZONE LOCATION DETAILS OBJECT==============
-    locationDetails :{
-    location: {
-        type: pointSchema,
-        required: true
-    },
     // Field for city or town
     city: {
         type: String,
@@ -42,8 +34,7 @@ const zoneSchema = new mongoose.Schema({
         minlength: [2, 'City or town name must be at least 2 characters long'],
         maxlength: [50, 'City or town name cannot exceed 50 characters'],
     },
-   
-    },
+   },
     //Field for user responsible for zone
      zoneManager :{
      type: mongoose.SchemaTypes.ObjectId,

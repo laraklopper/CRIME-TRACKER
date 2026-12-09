@@ -12,11 +12,8 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
           zoneDetails: {
             zoneType: '',
           description: '',
+          city: '',
           isPublic: true,
-          },
-          locationDetails:{
-            location: '',
-            city: '',
           },
           zoneManager: '',
           isActive: true,

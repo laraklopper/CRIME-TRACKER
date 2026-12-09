@@ -3,7 +3,7 @@ import '../css/componentCSS/AddZoneForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import {Asterisk, LocateFixed, MapPinPlus, RotateCcw} from 'lucide-react'
+import {Asterisk, MapPinPlus, RotateCcw} from 'lucide-react'
 import { ZONE_TYPES } from '../util/alertUtil';
 export default function AddZoneForm(
     {
@@ -14,39 +14,7 @@ export default function AddZoneForm(
         submitting
     }
 ) {
-const [locating, setLocating] = useState(false)// true while the browser looks up the location
-    const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
-
-    
-    // Function to fill in the latitude and longitude from the browser's location
-    const fillMyLocation = () => {
-        if (!navigator.geolocation) {
-            setLocationMsg('Location is not supported by this browser. Enter the coordinates manually.')
-            return
-        }
-        setLocating(true)
-        setLocationMsg('Finding your location...')
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                setNewZoneData((prev) => ({
-                    ...prev,
-                    latitude: position.coords.latitude.toFixed(6),
-                    longitude: position.coords.longitude.toFixed(6)
-                }))
-                setLocationMsg('Location added.')
-                setLocating(false)
-            },
-            (error) => {
-                console.error('[ERROR: ReportForm.js, fillMyLocation]', error.message)
-                setLocationMsg(error.code === error.PERMISSION_DENIED
-                    ? 'Location permission denied. Enter the coordinates manually.'
-                    : 'Unable to find your location. Enter the coordinates manually.')
-                setLocating(false)
-            },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-        )
-    }
-
+const [showCityMsg, setShowCityMsg] = useState(false)
   const handleSubmit = (event) => {
     event.preventDefault()
     addZone()
@@ -186,54 +154,7 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
       <div className="p-2 ms-auto"/>
       <div className="p-2"/>
     </Stack>
-            </fieldset>
-            {/* GROUP 3 : LOCATION (coordinates) + City*/}
-            <fieldset id='addZoneGroup3'>
-              <legend>ZONE LOCATION</legend>
-              {/* STACK 4 */}
-              <Stack direction="horizontal" gap={3} id='addZoneStack4'>
-      <div className="p-2" id='zoneLatitudeBlock'>
-      <label className='addZoneLabel'>LATITUDE:</label>
-      <div className='formInputDiv'>
-        <input
-        className='input'
-        id='zoneLocationInput'
-        required
-          name=''
-          // value={}
-          onChange={handleInputChange}
-        />
-        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-      </div>
-      </div>
-      <div className="p-2" id='zoneLongitudeBlock'>
-        <label className='addZoneLabel'>LONGITUDE:</label>
-        <div className='formInputDiv'>
-        <input
-        className='input'
-        id='zoneLocationInput'
-        required
-          name=''
-          // value={}
-          onChange={handleInputChange}
-        />
-        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-      </div>
-      </div>
-      <div className="p-2 ms-auto" id='findLocateBtnBlock'>
-        <Button
-        variant='secondary'
-        type='button'
-        onClick={fillMyLocation}
-        id='useLocationBtn'
-        // ARIA ATTRIBUTES:
-        >
-          <LocateFixed/> USE MY LOCATION
-        </Button>
-      </div>
-    </Stack>
-    {/* STACK 5 */}
-<Stack direction="horizontal" gap={3} id='addZoneStack5'>
+    <Stack direction="horizontal" gap={3} id='addZoneStack4'>
       <div className="p-2" id='zoneCityInputBlock'>
         <label className='addZoneLabel' htmlFor='zoneCityInput'>CITY/TOWN:</label>
         <div className='formInputDiv'>
@@ -242,9 +163,11 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
             id='zoneCityInput'
             required
             placeholder='CITY/TOWN'
-            name='locationDetails.city'
-            value={newZoneData.locationDetails.city}
+            name='zoneDetail.city'
+            value={newZoneData.zoneDetails.city}
             onChange={handleInputChange}
+            onFocus={() => setShowCityMsg(true)}
+            onBlur={() => setShowCityMsg(false)}
             // ARIA ATTRIBUTES:
             aria-required='true'
           />
@@ -252,16 +175,19 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
         </div>
       </div>
       <div className="p-2 ms-auto"/>
-      <div className="p-2">
+      {showCityMsg&& (
+ <div className="p-2">
         <p className='inputMsg'>CITY OR TOWN IS REQUIRED FOR ZONE MANAGER SELECTION</p>
       </div>
+      )}
+     
     </Stack>
             </fieldset>
-            {/* GROUP 4 */}
-            <fieldset id='addZoneGroup4'>
+            {/* GROUP 3 : ZONE MANAGER + ZONE STATUS*/}
+            <fieldset id='addZoneGroup3'>
               <legend>ZONE MANAGER AND STATUS</legend>
               {/* STACK 6 */}
-               <Stack direction="horizontal" gap={3} id='addZoneStack6'>
+               <Stack direction="horizontal" gap={3} id='addZoneStack5'>
       <div className="p-2" id='zoneManagerInputBlock'>
         <label className='addZoneLabel'>ZONE MANAGER:</label>
         <div className='formInputDiv'>
@@ -270,6 +196,8 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
         name='zoneManager'
         value={newZoneData.zoneManager}
         onChange={handleInputChange}
+        onFocus={() => setShowCityMsg(true)}
+            onBlur={() => setShowCityMsg(false)}
         // disabled //Disable if no city/town input is shown
         >
         {/* MAP ALL USERS WHO LIVE IN THE CITY/TOWN */}
@@ -279,10 +207,14 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
         </div>
       </div>
       <div className="p-2 ms-auto"/>
-      <div className="p-2"/>
+       {showCityMsg&& (
+ <div className="p-2" aria-live='polite'>
+        <p className='inputMsg'>CITY OR TOWN IS REQUIRED FOR ZONE MANAGER SELECTION</p>
+      </div>
+      )}
     </Stack>
-    {/* STACK 7 */}
-     <Stack direction="horizontal" gap={3} id='addZoneStack7'>
+    {/* STACK 6 */}
+     <Stack direction="horizontal" gap={3} id='addZoneStack6'>
       <div className="p-2">
         <label className='addZoneLabel'>IS ACTIVE:</label>
         <input
@@ -302,8 +234,9 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
             </fieldset>
         </div>
         {/* =====END OF INPUT========= */}
-        <div id='addZoneGroup5'>
-            <Stack direction="horizontal" gap={3} id='addZoneStack8'>
+        <div id='addZoneGroup4'>
+        {/* STACK 7 */}
+            <Stack direction="horizontal" gap={3} id='addZoneStack7'>
                           <div className="p-2" id='requiredInfo'>
                         <p className='infoMsg' aria-live='polite' aria-hidden='true'>
                             <small><Asterisk color='#C22419' fontWeight={700} size={16} aria-hidden='true' focusable='false' />
