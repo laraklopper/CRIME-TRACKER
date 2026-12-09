@@ -8,6 +8,11 @@ const zoneSchema = new mongoose.Schema({
         trim: true,
         maxlength: 100 
     },
+    addedBy:{
+        type: mongoose.SchemaTypes.ObjectId,
+        ref: User,
+        required: true,
+    },
     zoneType: { 
         type: String, 
         enum: ZONE_TYPES, 
@@ -21,7 +26,10 @@ const zoneSchema = new mongoose.Schema({
     // Field for city or town
     city: {
         type: String,
-        required: [true, 'City or town is required']
+        required: [true, 'City or town is required'],
+        trim: true,
+        minlength: [2, 'City or town name must be at least 2 characters long'],
+        maxlength: [50, 'City or town name cannot exceed 50 characters'],
     },
      location: {
         type: pointSchema,
@@ -32,7 +40,7 @@ const zoneSchema = new mongoose.Schema({
         default:false
     },
     // admin user responsible for zone
-   manager :{
+   zoneManager :{
      type: mongoose.SchemaTypes.ObjectId,
      ref: 'User', // partners who verify alerts here
    },

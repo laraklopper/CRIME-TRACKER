@@ -1,0 +1,21 @@
+#addZoneForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    gap: 10px;
+    background-color: #A8AEB3;
+}
+#newZoneInput{
+    width: 80%;
+    background-color: #bfbfbf;
+}
+/* GROUP 1: Zone Name + Zone Manager */
+#addZoneGroup1{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+}
