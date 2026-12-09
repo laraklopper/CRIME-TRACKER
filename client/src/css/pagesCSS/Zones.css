@@ -7,3 +7,40 @@
     padding: 0px;
    background-color: #A7BCD1;   
 }
+/* --------------
+LAYOUT
+------------*/
+#zonesPanal{
+   display: flex;
+   margin: 0px;
+   padding: 5px 0px;
+   justify-content: center;
+   width: 100%;
+}
+/*====FORM PANAL========= */
+#addZonePanal{
+   width: 100%;
+   margin: 0px;
+   padding: 10px 5px;
+   display: flex;
+   background-color: #9E9E9E;;
+}
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+#AddZoneRow{
+   display: flex;
+   width: 100%;
+   margin: 0px;
+   padding: 0px;
+}
+#addZoneCol1,
+#addZoneCol2{
+   margin: 0px;
+   padding: 0px;
+}
+#addZoneCol2{
+   display: flex;
+   justify-content: center;
+   margin: 0px;
+   padding: 0px;
+}

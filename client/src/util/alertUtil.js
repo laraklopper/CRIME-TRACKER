@@ -21,7 +21,7 @@ export const PAGE_SIZES = [10, 20, 50];// Options for the "per page" select (ser
 export const EMPTY_ALERT_FILTERS = Object.freeze({ category: '', severity: '' });// FilterAlerts.js / useAlertList.js ('' = all)
 export const OTHER_CATEGORY_SLUG = 'other';// Slug of the 'Other' category (server/seedData/categories.js)
 export const MAX_CATEGORY_NAME = 60;// Must match name maxlength in server/models/categorySchema.js
-
+export const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
 // True if the category with this _id is the 'Other' category
 export const isOtherCategory = (categories, categoryId) =>
     categories.find((c) => c._id === categoryId)?.slug === OTHER_CATEGORY_SLUG;

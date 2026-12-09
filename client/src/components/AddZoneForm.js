@@ -1,17 +1,51 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../css/componentCSS/AddZoneForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import {Asterisk, LocateFixed} from 'lucide-react'
+import {Asterisk, LocateFixed, MapPinPlus, RotateCcw} from 'lucide-react'
+import { ZONE_TYPES } from '../util/alertUtil';
 export default function AddZoneForm(
     {
         currentUser,
         newZoneData,
         setNewZoneData,
-        addZone
+        addZone,
+        submitting
     }
 ) {
+const [locating, setLocating] = useState(false)// true while the browser looks up the location
+    const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
+
+    
+    // Function to fill in the latitude and longitude from the browser's location
+    const fillMyLocation = () => {
+        if (!navigator.geolocation) {
+            setLocationMsg('Location is not supported by this browser. Enter the coordinates manually.')
+            return
+        }
+        setLocating(true)
+        setLocationMsg('Finding your location...')
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                setNewZoneData((prev) => ({
+                    ...prev,
+                    latitude: position.coords.latitude.toFixed(6),
+                    longitude: position.coords.longitude.toFixed(6)
+                }))
+                setLocationMsg('Location added.')
+                setLocating(false)
+            },
+            (error) => {
+                console.error('[ERROR: ReportForm.js, fillMyLocation]', error.message)
+                setLocationMsg(error.code === error.PERMISSION_DENIED
+                    ? 'Location permission denied. Enter the coordinates manually.'
+                    : 'Unable to find your location. Enter the coordinates manually.')
+                setLocating(false)
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        )
+    }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -45,10 +79,11 @@ export default function AddZoneForm(
     }
     //========JSX RENDERING============
   return (
-    <form id='addZoneForm'>
+    <form id='addZoneForm' onSubmit={handleSubmit} aria-busy={submitting} aria-labelledby='formHeading'>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>ADD ZONE</h3>
         </div>
+        {/* ====FORM INPUT========= */}
         <div id='newZoneInput'>
         {/* GROUP 1: NAME + ADDED BY */}
             <fieldset id='addZoneGroup1'>
@@ -66,7 +101,7 @@ export default function AddZoneForm(
                 required
                 name='zoneName'
                 value={newZoneData.zoneName}
-                // onChange={}
+                onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
                 // aria-label=''
                 aria-required='true'
@@ -98,32 +133,28 @@ export default function AddZoneForm(
             <fieldset id='addZoneGroup2'>
             <legend>ZONE DETAILS</legend>
             {/* STACK 2 */}
-              <Stack gap={3} id='addZoneStack2'>
+              <Stack gap={3} direction="horizontal" id='addZoneStack2'>
               {/* ZONE TYPE */}
       <div className="p-2" id='addZoneTypeBlock'>
         <label className='addZoneLabel'>ZONE TYPE:</label>
         <div className='formInputDiv'>
           <select
           className='input'
-          name='zoneType'
-          value={newZoneData.zoneDetails}
+          name='zoneDetails.zoneType'
+          required
+          value={newZoneData.zoneDetails.zoneType}
+          onChange={handleInputChange}
+          // ARIA ATTRIBUTES:
+          aria-required='true'
           >
             <option value={''}>SELECT</option>
+            {ZONE_TYPES.map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
           </select>
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
-      <div className="p-2">
-        <label className='addZoneLabel' htmlFor='zonePublicStatusBox'>IS PUBLIC:</label>
-        <input
-          type='checkBox'
-          id='zonePublicStatusBox'
-          name='zoneDetails.isPublic'
-          checked={newZoneData.zoneDetails.isPublic}
-        />
-      </div>
-    </Stack>
-    {/* STACK 3 */}
-<Stack gap={3} id='addZoneStack3'>
       <div className="p-2" id='zoneDescriptionBlock'>
         <label className='addZoneLabel' htmlFor='zoneDescriptionInput'>DESCRIPTION:</label>
         <textarea
@@ -132,14 +163,31 @@ export default function AddZoneForm(
           placeholder='e.g. Farm'
           name='zoneDetails.description'
           value={newZoneData.zoneDetails.description}
-          // onChange={}
-          // ARIA ATTRIBUTES
+          onChange={handleInputChange}
+          // ARIA ATTRIBUTES:
         />
       </div>
+      <div className="p-2 ms-auto"></div>
+    </Stack>
+    {/* STACK 3 */}
+        <Stack direction="horizontal" gap={3} id='addZoneStack3'>
+       <div className="p-2" id='checkBoxZoneBlock'>
+        <label className='addZoneLabel' htmlFor='zonePublicStatusBox'>IS PUBLIC:</label>
+        <input
+          type='checkBox'
+          id='zonePublicStatusBox'
+          name='zoneDetails.isPublic'
+          checked={newZoneData.zoneDetails.isPublic}
+          onChange={handleInputChange}
+          // aria-checked={}
+          aria-required='false'
+        />
+      </div>
+      <div className="p-2 ms-auto"/>
       <div className="p-2"/>
     </Stack>
             </fieldset>
-            {/* GROUP 3 */}
+            {/* GROUP 3 : LOCATION (coordinates) + City*/}
             <fieldset id='addZoneGroup3'>
               <legend>ZONE LOCATION</legend>
               {/* STACK 4 */}
@@ -149,21 +197,21 @@ export default function AddZoneForm(
       <div className='formInputDiv'>
         <input
         className='input'
-        // id=''
+        id='zoneLocationInput'
         required
-          // name=''
+          name=''
           // value={}
-          // onChange={}
+          onChange={handleInputChange}
         />
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
       </div>
       </div>
-      <div className="p-2"></div>
-      <div className="p-2 ms-auto">
+      <div className="p-2  ms-auto"/>
+      <div className="p-2" id='findLocateBtnBlock'>
         <Button
         variant='secondary'
         type='button'
-        // onClick={}
+        onClick={fillMyLocation}
         id='useLocationBtn'
         // ARIA ATTRIBUTES:
         >
@@ -183,7 +231,7 @@ export default function AddZoneForm(
             placeholder='CITY/TOWN'
             name='locationDetails.city'
             value={newZoneData.locationDetails.city}
-            // onChange={}
+            onChange={handleInputChange}
             // ARIA ATTRIBUTES:
             aria-required='true'
           />
@@ -201,14 +249,17 @@ export default function AddZoneForm(
               <legend>ZONE MANAGER AND STATUS</legend>
               {/* STACK 6 */}
                <Stack direction="horizontal" gap={3} id='addZoneStack6'>
-      <div className="p-2">
+      <div className="p-2" id='zoneManagerInputBlock'>
         <label className='addZoneLabel'>ZONE MANAGER:</label>
         <div className='formInputDiv'>
         <select 
         className='input'
         name='zoneManager'
         value={newZoneData.zoneManager}
+        onChange={handleInputChange}
+        // disabled //Disable if no city/town input is shown
         >
+        {/* MAP ALL ADMIN USERS WHO LIVE IN THE CITY/TOWN */}
           <option value={''}>SELECT</option>
         </select>
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
@@ -237,8 +288,49 @@ export default function AddZoneForm(
     </Stack>
             </fieldset>
         </div>
-        <div>
-            
+        {/* =====END OF INPUT========= */}
+        <div id='addZoneGroup5'>
+            <Stack direction="horizontal" gap={3} id='addZoneStack8'>
+                          <div className="p-2" id='requiredInfo'>
+                        <p className='infoMsg' aria-live='polite' aria-hidden='true'>
+                            <small><Asterisk color='#C22419' fontWeight={700} size={16} aria-hidden='true' focusable='false' />
+                                Indicates required information
+                            </small>
+                        </p>
+                    </div>
+
+      <div className="p-2 ms-auto">
+        <Button
+        variant='light'
+        id='addZoneBtn'
+        type='submit'
+        disabled={submitting}
+        // ARIA ATTRIBUTES:
+        role='button'
+        aria-label={submitting ? 'Saving': 'Add Zone'}
+        aria-disabled={submitting}
+        >
+          {submitting ? (<>
+            Saving...
+          </>): (<>
+            <MapPinPlus aria-hidden='true' focusable='false'/> ADD ZONE
+          </>)}
+        </Button>
+      </div>
+      <div className="vr" />
+      <div className="p-2">
+        <Button
+        variant='danger'
+        id='clearFormBtn'
+        type='button'
+        // onClick={}
+        // disabled={}
+        // ARIA ATTRIBUTES:
+        >
+        <RotateCcw/> CLEAR FORM
+        </Button>
+      </div>
+    </Stack>
         </div>
     </form>
   )

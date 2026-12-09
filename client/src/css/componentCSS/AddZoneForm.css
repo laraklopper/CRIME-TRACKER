@@ -23,6 +23,7 @@
     background-color: #bfbfbf;
     gap: 10px;
     padding: 10px;
+    overflow-y: scroll;
 }
 /* GROUP 1: Zone Name + Added By(hidden) */
 #addZoneGroup1{
@@ -60,6 +61,7 @@
 /* GROUP 2: ZoneType + description + isPublic */
 #addZoneGroup2{
      display: flex;
+     flex-direction: column;
     width: 100%;
     padding: 0px;
     margin: 0px;
@@ -109,6 +111,25 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+#addZoneStack2{
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#addZoneStack3{
+    display: flex;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#zoneDescriptionBlock{
+    display: flex;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+}
 /* STACK 4 + 5: */
 #addZoneStack4,
 #addZoneStack5{
@@ -149,4 +170,55 @@
      text-transform: uppercase;
      font-weight: 700;
      letter-spacing: 2px;
+}
+#addZoneStack6{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#zoneManagerInputBlock{
+    display: flex;
+    align-items: center;
+}
+#addZoneGroup5{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#addZoneStack8{
+    width: 80%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: center;
+}
+/* BUTTON */
+#addZoneBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    height: 40px;
+    width: 180px;
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+    letter-spacing: 2px;
+    gap: 5px;
+    color: #000;
+    border: solid 2px #323A42;
+}
+#addZoneBtn:hover{
+    background-color: #323A42;
+    color: #E8F0F6;
+}
+#requiredInfo{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+
 }
