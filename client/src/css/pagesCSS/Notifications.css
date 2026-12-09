@@ -25,7 +25,40 @@
 #notifyCol2{
     display: flex;
     justify-content: center;
-    width: 100%;
+    
     margin: 0px;
     padding: 0px;
+}
+#verifyManagerPanal{
+    margin: 0px;
+    padding: 5px;
+    width: 100%;
+}
+#verifyManagerForm{
+    width: 80%;
+    margin: 0px;
+    padding: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 8px;
+    background-color: #A8AEB3;
+}
+/* BUTTON */
+#verifyManagerBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    height: 40px;
+    width: 180px;
+    font-weight: 700;
+    font-family: "Fira Mono", monospace;
+    letter-spacing: 2px;
+    gap: 5px;
+    color: #000;
+    border: solid 2px #323A42;
+}
+#verifyManagerBtn:hover{
+    background-color: #323A42;
+    color: #E8F0F6;
 }
