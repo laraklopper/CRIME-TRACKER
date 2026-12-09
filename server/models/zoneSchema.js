@@ -1,28 +1,36 @@
 const mongoose = require('mongoose');
 const { pointSchema} = require('../util/schemaUtil');
 const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
+
 const zoneSchema = new mongoose.Schema({
-    name: { 
+    zoneName: { 
         type: String, 
-        required: true, 
+        required: [true, 'Zone Name is required'], 
         trim: true,
-        maxlength: 100 
+        maxlength: [200, 'Zone Name cannot exceed 100 characters'],
     },
-    addedBy:{
-        type: mongoose.SchemaTypes.ObjectId,
-        ref: User,
-        required: true,
-    },
-    zoneType: { 
+    // =======NESTED ZONE DETAILS OBJECT========
+    zoneDetails:{
+     zoneType: { 
         type: String, 
-        enum: ZONE_TYPES, 
+        enum: ZONE_TYPES,
+        trim: true, 
         required: true, 
     },
      // optional
     description: {//Farm
         type: String,
-        maxlength: 100,
+        maxlength: [300, 'Zone Description cannot exceed 350 characters'],
+        trim: true,
     },
+    isPublic: {
+        type: Boolean,
+        default: true,
+    },
+    
+   },
+//    ======NESTED ZONE LOCATION OBJECT==============
+    zoneLocation:{
     // Field for city or town
     city: {
         type: String,
@@ -35,19 +43,23 @@ const zoneSchema = new mongoose.Schema({
         type: pointSchema,
         required: true
     },
-    isPublic: {
-        type: Boolean,
-        default:false
     },
-    // admin user responsible for zone
-   zoneManager :{
+    //Field for user responsible for zone
+     zoneManager :{
      type: mongoose.SchemaTypes.ObjectId,
-     ref: 'User', // partners who verify alerts here
+     ref: 'User', 
    },
-   isActive: {
+    isActive: {
     type: Boolean,
     default: true,
-   }
+   },
+   addedBy:{
+        type: mongoose.SchemaTypes.ObjectId,
+        ref: User,
+        required: true,
+    },
+}, {
+    timestamps: true
 });
 
 export default mongoose.default('Zone', zoneSchema)

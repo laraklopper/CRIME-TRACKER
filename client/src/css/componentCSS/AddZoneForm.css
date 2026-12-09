@@ -8,6 +8,14 @@
     gap: 10px;
     background-color: #A8AEB3;
 }
+.addZoneLabel{
+       font-weight: 700;
+    font-family: "Fira Mono", monospace;
+     font-weight: 700;
+  margin: 0px;
+  letter-spacing: 1px;
+  padding: 0px;
+}
 #newZoneInput{
     width: 80%;
     background-color: #bfbfbf;

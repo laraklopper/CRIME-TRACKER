@@ -29,8 +29,9 @@ export default function AddZoneForm(
             <fieldset id='addZoneGroup1'>
                    <Stack direction="horizontal" gap={3} id='addZoneStack1'>
       <div className="p-2">
-        <div className='formInputDiv'>
+        
             <label className='addZoneLabel' htmlFor='zoneNameInput'>ZONE NAME:</label>
+            <div className='formInputDiv'>
             <input
                 type='text'
                 className='input'
@@ -42,7 +43,7 @@ export default function AddZoneForm(
             />
         </div>
       </div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2 ms-auto"></div>
       <div className="p-2">
             <label>ADDED BY:</label>
           <div>  
