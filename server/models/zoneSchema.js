@@ -18,7 +18,7 @@ const zoneSchema = new mongoose.Schema({
         required: true, 
     },
      // optional
-    description: {//Farm
+    description: {// e.g Farm
         type: String,
         maxlength: [300, 'Zone Description cannot exceed 350 characters'],
         trim: true,
@@ -27,10 +27,13 @@ const zoneSchema = new mongoose.Schema({
         type: Boolean,
         default: true,
     },
-    
    },
 //    ======NESTED ZONE LOCATION OBJECT==============
     zoneLocation:{
+    location: {
+        type: pointSchema,
+        required: true
+    },
     // Field for city or town
     city: {
         type: String,
@@ -39,10 +42,7 @@ const zoneSchema = new mongoose.Schema({
         minlength: [2, 'City or town name must be at least 2 characters long'],
         maxlength: [50, 'City or town name cannot exceed 50 characters'],
     },
-     location: {
-        type: pointSchema,
-        required: true
-    },
+   
     },
     //Field for user responsible for zone
      zoneManager :{

@@ -25,7 +25,7 @@ export default function AddZoneForm(
             <h3 id='formHeading'>ADD ZONE</h3>
         </div>
         <div id='newZoneInput'>
-        {/* GROUP 1: NAME */}
+        {/* GROUP 1: NAME + ADDED BY */}
             <fieldset id='addZoneGroup1'>
                    <Stack direction="horizontal" gap={3} id='addZoneStack1'>
       <div className="p-2">

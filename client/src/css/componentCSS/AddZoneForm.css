@@ -20,10 +20,11 @@
     width: 80%;
     background-color: #bfbfbf;
 }
-/* GROUP 1: Zone Name + Zone Manager */
+/* GROUP 1: Zone Name + Added By(hidden) */
 #addZoneGroup1{
     display: flex;
     flex-direction: column;
     margin: 0px;
     padding: 0px;
 }
+/*  */
