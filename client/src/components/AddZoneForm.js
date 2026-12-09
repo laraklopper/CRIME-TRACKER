@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import '../css/componentCSS/AddZoneForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
@@ -6,25 +6,37 @@ import Button from 'react-bootstrap/Button';
 import {Asterisk, LocateFixed} from 'lucide-react'
 export default function AddZoneForm(
     {
-        currentUser
+        currentUser,
+        newZoneData,
+        setNewZoneData
     }
 ) {
-    const [newZoneData, setNewZoneData] = useState({
-        zoneName: '',
-        zoneDetails: {
-          zoneType: '',
-        description: '',
-        isPublic: true,
-        },
-        locationDetails:{
-          location: '',
-          city: '',
-        },
-        zoneManager: '',
-        isActive: true,
-        addedBy: currentUser.Username,
-    })
-    
+      //Function to handle input change
+    const handleInputChange = (event) => {
+        // Extract the properties from the event.target
+        const { name, value, type, checked } = event.target
+        // Determine the new value based on the input type
+        // If the input type is 'checkbox', use `checked`, otherwise use `value`
+        const fieldValue = type === 'checkbox' ? checked : value
+
+        // Handle nested fields like 'fullName.firstName'
+        if (name.includes('.')) {
+            const [parent, child] = name.split('.')
+            setNewZoneData((prev) => ({
+                ...prev,
+                [parent]: {
+                    ...prev[parent],
+                    [child]: fieldValue,
+                },
+            }))
+        } else {
+            // Handle non nested fields 
+            setNewZoneData((prev) => ({
+                ...prev,
+                [name]: fieldValue,
+            }))
+        }
+    }
     //========JSX RENDERING============
   return (
     <form id='addZoneForm'>

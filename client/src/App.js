@@ -150,7 +150,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/zones' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <AlertZones loggedIn={loggedIn} currentUser={currentUser}/>
+                  <AlertZones setError={setError} logout={logout} loggedIn={loggedIn} currentUser={currentUser}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='/manageUsers' element={
