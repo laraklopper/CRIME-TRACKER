@@ -67,31 +67,7 @@ export default function Home(//Export default Home.js function component
       <Row>
         <Col/>
         <Col md='10' xs='12'>
-          <div id='criticalAlertsWapper'>
-            <table>
-              <thead>
-                <tr>
-                  <th colSpan={5}>CRITICAL ALERTS</th>
-                </tr>
-                <tr>
-                  <th>#</th>
-                  <th>Title</th>
-                  <th>category</th>
-                  <th>Date Reported</th>
-                  <th>Confirmations</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>#</td>
-                  <td>title</td>
-                  <td>category</td>
-                  <td>Date Reported</td>
-                  <td>confirmations</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          
         </Col>
         <Col/>
       </Row>
