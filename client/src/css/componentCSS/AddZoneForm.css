@@ -139,7 +139,8 @@
     margin: 0px;
     padding: 0px;
 }
-#zoneLocationBlock,
+#zoneLatitudeBlock,
+#zoneLongitudeBlock,
 #zoneCityInputBlock{
     display: flex;
     align-items: baseline;

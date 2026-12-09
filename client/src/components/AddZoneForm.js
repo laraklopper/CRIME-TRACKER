@@ -192,8 +192,8 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
               <legend>ZONE LOCATION</legend>
               {/* STACK 4 */}
               <Stack direction="horizontal" gap={3} id='addZoneStack4'>
-      <div className="p-2" id='zoneLocationBlock'>
-      <label className='addZoneLabel'>LOCATION:</label>
+      <div className="p-2" id='zoneLatitudeBlock'>
+      <label className='addZoneLabel'>LATITUDE:</label>
       <div className='formInputDiv'>
         <input
         className='input'
@@ -206,8 +206,21 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
       </div>
       </div>
-      <div className="p-2  ms-auto"/>
-      <div className="p-2" id='findLocateBtnBlock'>
+      <div className="p-2" id='zoneLongitudeBlock'>
+        <label className='addZoneLabel'>LONGITUDE:</label>
+        <div className='formInputDiv'>
+        <input
+        className='input'
+        id='zoneLocationInput'
+        required
+          name=''
+          // value={}
+          onChange={handleInputChange}
+        />
+        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+      </div>
+      </div>
+      <div className="p-2 ms-auto" id='findLocateBtnBlock'>
         <Button
         variant='secondary'
         type='button'
