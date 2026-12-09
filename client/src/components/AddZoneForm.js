@@ -1,8 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../css/componentCSS/AddZoneForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
-import { useState } from 'react';
 
 export default function AddZoneForm(
     {
