@@ -1,20 +1,68 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import '../css/componentCSS/AddZoneForm.css'
 import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {Asterisk, MapPinPlus, RotateCcw} from 'lucide-react'
 import { ZONE_TYPES } from '../util/alertUtil';
+
+const MIN_CITY_LENGTH = 2;// Must match city minlength in server/models/zoneSchema.js
+const CITY_SEARCH_DELAY_MS = 400;// Wait for the user to stop typing before fetching zone managers
+
 export default function AddZoneForm(
     {
         currentUser,
         newZoneData,
         setNewZoneData,
         addZone,
+        clearForm,
         submitting
     }
 ) {
 const [showCityMsg, setShowCityMsg] = useState(false)
+const [managerOptions, setManagerOptions] = useState([])// Users living in the city/town
+const [loadingManagers, setLoadingManagers] = useState(false)
+
+const city = newZoneData.zoneDetails.city.trim()
+const cityEntered = city.length >= MIN_CITY_LENGTH
+
+  /*GET /zones/managerOptions?city=<city>
+  Fetch the users who live in the city/town once the user stops typing.
+  The AbortController cancels the previous request if the city changes again*/
+  useEffect(() => {
+    if (!cityEntered) {
+      setManagerOptions([])
+      return
+    }
+    const token = localStorage.getItem('token')
+    if (!token) return
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      setLoadingManagers(true)
+      try {
+        const response = await fetch(`http://localhost:3001/zones/managerOptions?city=${encodeURIComponent(city)}`, {
+          method: 'GET',
+          mode: 'cors',
+          headers: { 'Authorization': `Bearer ${token}` },
+          signal: controller.signal,
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data?.message || 'Error fetching zone managers')
+        setManagerOptions(Array.isArray(data.users) ? data.users : [])
+      } catch (error) {
+        if (error.name === 'AbortError') return
+        console.error('[ERROR: AddZoneForm.js, managerOptions]', error.message)
+        setManagerOptions([])
+      } finally {
+        if (!controller.signal.aborted) setLoadingManagers(false)
+      }
+    }, CITY_SEARCH_DELAY_MS)
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [city, cityEntered])
+
   const handleSubmit = (event) => {
     event.preventDefault()
     addZone()
@@ -36,6 +84,8 @@ const [showCityMsg, setShowCityMsg] = useState(false)
                     ...prev[parent],
                     [child]: fieldValue,
                 },
+                // The zone manager must live in the city/town, so clear it when the city changes
+                ...(name === 'zoneDetails.city' && { zoneManager: '' }),
             }))
         } else {
             // Handle non nested fields 
@@ -68,6 +118,7 @@ const [showCityMsg, setShowCityMsg] = useState(false)
                 placeholder='ZONE NAME'
                 required
                 name='zoneName'
+                maxLength={100}
                 value={newZoneData.zoneName}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
@@ -86,7 +137,7 @@ const [showCityMsg, setShowCityMsg] = useState(false)
             id='zoneAddedByInput'
             readOnly
             required
-            value={currentUser.username}
+            value={currentUser?.username || ''}
             // ARIA ATTRIBUTES:
             // aria-label=''
             aria-readonly='true'
@@ -104,10 +155,11 @@ const [showCityMsg, setShowCityMsg] = useState(false)
               <Stack gap={3} direction="horizontal" id='addZoneStack2'>
               {/* ZONE TYPE */}
       <div className="p-2" id='addZoneTypeBlock'>
-        <label className='addZoneLabel'>ZONE TYPE:</label>
+        <label className='addZoneLabel' htmlFor='zoneTypeInput'>ZONE TYPE:</label>
         <div className='formInputDiv'>
           <select
           className='input'
+          id='zoneTypeInput'
           name='zoneDetails.zoneType'
           required
           value={newZoneData.zoneDetails.zoneType}
@@ -130,6 +182,7 @@ const [showCityMsg, setShowCityMsg] = useState(false)
           id='zoneDescriptionInput'
           placeholder='e.g. Farm'
           name='zoneDetails.description'
+          maxLength={300}
           value={newZoneData.zoneDetails.description}
           onChange={handleInputChange}
           // ARIA ATTRIBUTES:
@@ -142,7 +195,7 @@ const [showCityMsg, setShowCityMsg] = useState(false)
        <div className="p-2" id='checkBoxZoneBlock'>
         <label className='addZoneLabel' htmlFor='zonePublicStatusBox'>IS PUBLIC:</label>
         <input
-          type='checkBox'
+          type='checkbox'
           id='zonePublicStatusBox'
           name='zoneDetails.isPublic'
           checked={newZoneData.zoneDetails.isPublic}
@@ -163,7 +216,9 @@ const [showCityMsg, setShowCityMsg] = useState(false)
             id='zoneCityInput'
             required
             placeholder='CITY/TOWN'
-            name='zoneDetail.city'
+            name='zoneDetails.city'
+            minLength={MIN_CITY_LENGTH}
+            maxLength={50}
             value={newZoneData.zoneDetails.city}
             onChange={handleInputChange}
             onFocus={() => setShowCityMsg(true)}
@@ -189,42 +244,46 @@ const [showCityMsg, setShowCityMsg] = useState(false)
               {/* STACK 6 */}
                <Stack direction="horizontal" gap={3} id='addZoneStack5'>
       <div className="p-2" id='zoneManagerInputBlock'>
-        <label className='addZoneLabel'>ZONE MANAGER:</label>
+        <label className='addZoneLabel' htmlFor='zoneManagerInput'>ZONE MANAGER:</label>
         <div className='formInputDiv'>
-        <select 
+        <select
         className='input'
+        id='zoneManagerInput'
         name='zoneManager'
         value={newZoneData.zoneManager}
         onChange={handleInputChange}
-        onFocus={() => setShowCityMsg(true)}
-            onBlur={() => setShowCityMsg(false)}
-        // disabled //Disable if no city/town input is shown
+        disabled={!cityEntered || loadingManagers || managerOptions.length === 0}//Disable until users in the city/town are found
+        // ARIA ATTRIBUTES:
+        aria-describedby='zoneManagerMsg'
         >
         {/* MAP ALL USERS WHO LIVE IN THE CITY/TOWN */}
-          <option value={''}>SELECT</option>
+          <option value={''}>{loadingManagers ? 'LOADING...' : 'SELECT'}</option>
+          {managerOptions.map((user) => (
+            <option key={user._id} value={user._id}>{user.username}</option>
+          ))}
         </select>
-        <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2 ms-auto"/>
-       {showCityMsg&& (
- <div className="p-2" aria-live='polite'>
-        <p className='inputMsg'>CITY OR TOWN IS REQUIRED FOR ZONE MANAGER SELECTION</p>
+      <div className="p-2" id='zoneManagerMsg' aria-live='polite'>
+        {!cityEntered ? (
+          <p className='inputMsg'>CITY OR TOWN IS REQUIRED FOR ZONE MANAGER SELECTION</p>
+        ) : !loadingManagers && managerOptions.length === 0 ? (
+          <p className='inputMsg'>NO USERS FOUND IN {city.toUpperCase()}</p>
+        ) : null}
       </div>
-      )}
     </Stack>
     {/* STACK 6 */}
      <Stack direction="horizontal" gap={3} id='addZoneStack6'>
       <div className="p-2">
-        <label className='addZoneLabel'>IS ACTIVE:</label>
+        <label className='addZoneLabel' htmlFor='zoneActiveStatusBox'>IS ACTIVE:</label>
         <input
           type='checkbox'
+          id='zoneActiveStatusBox'
           name='isActive'
           checked={newZoneData.isActive}
-          // onChange={}
+          onChange={handleInputChange}
           // ARIA ATTRIBUTES:
-          // aria-label=''
-          // aria-checked='true'
           aria-required='false'
         />
       </div>
@@ -269,11 +328,12 @@ const [showCityMsg, setShowCityMsg] = useState(false)
         variant='danger'
         id='clearFormBtn'
         type='button'
-        // onClick={}
-        // disabled={}
+        onClick={clearForm}
+        disabled={submitting}
         // ARIA ATTRIBUTES:
+        aria-disabled={submitting}
         >
-        <RotateCcw/> CLEAR FORM
+        <RotateCcw aria-hidden='true' focusable='false'/> CLEAR FORM
         </Button>
       </div>
     </Stack>

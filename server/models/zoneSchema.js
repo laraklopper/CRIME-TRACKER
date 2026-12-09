@@ -1,25 +1,25 @@
 const mongoose = require('mongoose');
-const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
+const ZONE_TYPES = ['Estate', 'Suburb', 'Rural', 'Other']// Must match ZONE_TYPES in client/src/util/alertUtil.js
 
 const zoneSchema = new mongoose.Schema({
-    zoneName: { 
-        type: String, 
-        required: [true, 'Zone Name is required'], 
+    zoneName: {
+        type: String,
+        required: [true, 'Zone Name is required'],
         trim: true,
-        maxlength: [200, 'Zone Name cannot exceed 100 characters'],
+        maxlength: [100, 'Zone Name cannot exceed 100 characters'],
     },
     // =======NESTED ZONE DETAILS OBJECT========
     zoneDetails:{
-     zoneType: { 
-        type: String, 
-        enum: ZONE_TYPES,
-        trim: true, 
-        required: true, 
+     zoneType: {
+        type: String,
+        enum: { values: ZONE_TYPES, message: 'Please select a valid zone type' },
+        trim: true,
+        required: [true, 'Zone type is required'],
     },
      // optional
     description: {// e.g Farm
         type: String,
-        maxlength: [300, 'Zone Description cannot exceed 350 characters'],
+        maxlength: [300, 'Zone Description cannot exceed 300 characters'],
         trim: true,
     },
     isPublic: {
@@ -35,22 +35,24 @@ const zoneSchema = new mongoose.Schema({
         maxlength: [50, 'City or town name cannot exceed 50 characters'],
     },
    },
-    //Field for user responsible for zone
+    //Field for user responsible for zone (optional, must live in zoneDetails.city)
      zoneManager :{
      type: mongoose.SchemaTypes.ObjectId,
-     ref: 'User', 
+     ref: 'User',
    },
     isActive: {
     type: Boolean,
     default: true,
    },
+   // Admin who added the zone (taken from the JWT in POST /zones/addZone)
    addedBy:{
         type: mongoose.SchemaTypes.ObjectId,
-        ref: User,
+        ref: 'User',
         required: true,
     },
 }, {
     timestamps: true
 });
 
-export default mongoose.default('Zone', zoneSchema)
+module.exports = mongoose.model('Zone', zoneSchema)
+module.exports.ZONE_TYPES = ZONE_TYPES
