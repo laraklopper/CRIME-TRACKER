@@ -10,6 +10,7 @@ const mongoose = require('mongoose');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes')
 const alertRoutes = require('./routes/alertRoutes')
+const zoneRoutes = require('./routes/zoneRoutes')
 const app = express()
 const port = process.env.PORT || 3001;
 
@@ -32,6 +33,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
 app.use('/auth', authRoutes)
 app.use('/users', userRoutes)
 app.use('/alerts', alertRoutes)
+app.use('/zones', zoneRoutes)
 
 mongoose.set('strictPopulate', false)
 //=============START THE SERVER=============
