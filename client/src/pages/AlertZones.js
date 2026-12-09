@@ -39,8 +39,16 @@ const response = await fetch (`http://localhost:3001/zone/addZone`, {
   body: JSON.stringify(newZoneData)
 })
 const data = await response.json().catch(() => ({}))// Safely parse JSON (avoid crash if server returns non-JSON)
-      
+if (!response.ok) {
+        const msg = data?.message || 'Error adding zone';// Use server-provided message if available, otherwise default message
+        console.error(msg);// Log the error message to the console for debugging
+        throw new Error(msg);// Throw an error to be caught in the catch block
+      }
+
+      alert('New zone successfully added');//Notify the user
         } catch (error) {
+          // console.error();
+          alert(error.message || 'Error adding zone');//Notify the user if an error occurs
           setError('Error saving account', error.message)// Set the error state to display the error in the UI
           
         }
@@ -57,6 +65,7 @@ const data = await response.json().catch(() => ({}))// Safely parse JSON (avoid 
             currentUser={currentUser}
             newZoneData={newZoneData}
             setNewZoneData={setNewZoneData}
+            addZone={addZone}
           />
         </Col>
         <Col id='addZoneCol3'/>

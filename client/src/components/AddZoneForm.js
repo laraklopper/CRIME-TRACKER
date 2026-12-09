@@ -8,9 +8,15 @@ export default function AddZoneForm(
     {
         currentUser,
         newZoneData,
-        setNewZoneData
+        setNewZoneData,
+        addZone
     }
 ) {
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    addZone()
+  }
       //Function to handle input change
     const handleInputChange = (event) => {
         // Extract the properties from the event.target
