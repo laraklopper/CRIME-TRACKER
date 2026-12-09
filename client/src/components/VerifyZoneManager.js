@@ -1,10 +1,13 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 /*Notification for user to verify/consent to being a zone manager*/
 export default function VerifyZoneManager() {
     
-
+    const verifyManager = useCallback (async () => {
+        
+    },[])
+// add window.confirm for verification
     const rejectVerification = () => {
          const reject = window.confirm(// Ask the user to confirm before clearing rejecting
             "Are you sure you want to reject?"
@@ -15,22 +18,14 @@ export default function VerifyZoneManager() {
     <Stack direction="horizontal" gap={3} id='verifyManagerStack'>
       <div className="p-2">
         <div className='formInputDiv'>
-             <label className='formLabel'>VERIFY ZONE MANAGER</label>
+             <label className='formLabel'>REGISTER AS ZONE {/*zoneName */} MANAGER</label>
         <input
             type='checkbox'
-            on
+            // checked={}
         />
         </div>
       </div>
-      <div className="p-2 ms-auto">      <Button
-      variant='success'
-      type='submit'
-      id='verifyManagerBtn'
-    //   disabled={}
-    // ARIA ATTRIBUTES:
-      >
-        ACCEPT
-      </Button></div>
+      <div className="p-2 ms-auto"/>
       <div className="vr" style={{width: '1.5px'}}/>
       <div className="p-2">
          <Button

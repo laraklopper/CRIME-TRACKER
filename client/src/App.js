@@ -131,7 +131,7 @@ export default function App() {//export default App.js function component
               }/>
               <Route path='/notify' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Notifications currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
+                  <Notifications currentUser={currentUser} setCurrentUser={setCurrentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/alerts' element={
