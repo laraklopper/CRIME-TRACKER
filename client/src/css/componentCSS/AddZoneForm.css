@@ -17,8 +17,12 @@
   padding: 0px;
 }
 #newZoneInput{
+    display: flex;
+    flex-direction: column;
     width: 80%;
     background-color: #bfbfbf;
+    gap: 10px;
+    padding: 10px;
 }
 /* GROUP 1: Zone Name + Added By(hidden) */
 #addZoneGroup1{
@@ -26,5 +30,123 @@
     flex-direction: column;
     margin: 0px;
     padding: 0px;
+    background-color: #999999;
+    border: #323A42 solid 2px;
 }
-/*  */
+#addZoneGroup1 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* STACK 1 */
+#addZoneStack1{
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#addZoneNameBlock,
+#zoneAddedByBlock{
+    display: flex;
+    align-items: center;
+}
+/* GROUP 2: ZoneType + description + isPublic */
+#addZoneGroup2{
+     display: flex;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#addZoneGroup2 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* STACK 2 */
+#addZoneTypeBlock{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+/* GROUP 3 */
+#addZoneGroup3{
+     display: flex;
+     flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#addZoneGroup3 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
+/* STACK 4 + 5: */
+#addZoneStack4,
+#addZoneStack5{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#zoneLocationBlock,
+#zoneCityInputBlock{
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* GROUP 4*/
+#addZoneGroup4{
+     display: flex;
+     flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#addZoneGroup4 > legend{
+        float: none;
+    width: auto;
+    font-size: 14px;
+    margin: 0px;
+    padding: 0px 5px;
+     font-family: "Fira Sans", sans-serif;
+     text-transform: uppercase;
+     font-weight: 700;
+     letter-spacing: 2px;
+}
