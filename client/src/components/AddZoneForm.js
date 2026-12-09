@@ -9,13 +9,19 @@ export default function AddZoneForm(
     }
 ) {
     const [newZoneData, setNewZoneData] = useState({
-        name: '',
-        addedBy: '',
-        zoneType: '',
+        zoneName: '',
+        zoneDetails: {
+          zoneType: '',
         description: '',
-        city: '',
-        location: '',
+        isPublic: true,
+        },
+        locationDetails:{
+          location: '',
+          city: '',
+        },
         zoneManager: '',
+        isActive: true,
+        addedBy: currentUser.Username,
     })
     
     //========JSX RENDERING============
@@ -45,7 +51,7 @@ export default function AddZoneForm(
       </div>
       <div className="p-2 ms-auto"></div>
       <div className="p-2">
-            <label>ADDED BY:</label>
+            <label className='addZoneLabel'>ADDED BY:</label>
           <div>  
           <input className='input'
             readOnly

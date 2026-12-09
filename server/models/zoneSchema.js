@@ -28,8 +28,8 @@ const zoneSchema = new mongoose.Schema({
         default: true,
     },
    },
-//    ======NESTED ZONE LOCATION OBJECT==============
-    zoneLocation:{
+//    ======NESTED ZONE LOCATION DETAILS OBJECT==============
+    locationDetails :{
     location: {
         type: pointSchema,
         required: true
