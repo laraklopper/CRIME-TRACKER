@@ -259,7 +259,7 @@ const [locating, setLocating] = useState(false)// true while the browser looks u
         onChange={handleInputChange}
         // disabled //Disable if no city/town input is shown
         >
-        {/* MAP ALL ADMIN USERS WHO LIVE IN THE CITY/TOWN */}
+        {/* MAP ALL USERS WHO LIVE IN THE CITY/TOWN */}
           <option value={''}>SELECT</option>
         </select>
         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
