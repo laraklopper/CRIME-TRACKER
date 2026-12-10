@@ -102,19 +102,6 @@ SECTION 2
     margin: 0px;
     padding: 0px;
 }
-#verifyManagerPanal{
-    margin: 0px;
-    padding: 5px;
-    width: 100%;
-}
-#verifyManagerForm{
-    width: 80%;
-    margin: 0px;
-    padding: 0px;
-    border: #323A42 solid 2px;
-    border-radius: 8px;
-    background-color: #A8AEB3;
-}
 
 /* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #verifyManagerBtn,

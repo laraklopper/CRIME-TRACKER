@@ -1,23 +1,31 @@
+// Notifications.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Notifications.css'
 import '../css/pagesCSS/PageSetup.css'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import '../css/componentCSS/NotificationsList.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
+// IMPORT CUSTOM COMPONENTS
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 import VerifyZoneManager from '../components/VerifyZoneManager'
 import AdminRegisForm from '../components/AdminRegisForm'
 import AlertVerification from '../components/AlertVerification'
+import ExportAlerts from '../components/ExportAlerts'
+// IMPORT REACT-ROUTER-DOM COMPONENTS:
+import { NavLink } from 'react-router-dom'
 // IMPORT HOOKS
 import useAlertList from '../hooks/useAlertList'
-import ExportAlerts from '../components/ExportAlerts'
-import { NavLink } from 'react-router-dom'
 // IMPORT UTILITY FUNCTIONS
 const {alertRequest} = require('../util/alertUtil')
 
-export default function Notifications(
-    {
+//=====MAIN NOTIFICATIONS COMPONENT==========
+export default function Notifications(//Export default Notifications.js component
+    {//PROPS PASSED FROM PARENT COMPONENT (App.js)
         loggedIn,
         currentUser,
         logout,
@@ -97,7 +105,7 @@ return (
             <div id='verifyManagerPanal'>
                 <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
-                    <Col xs={6} id='notifyCol2'>  
+                    <Col xs={12} md='10' id='notifyCol2'>  
                     {/* NOTIFICATIONS */}
                     {/* ACCEPT ZONE MANAGER FORM */}
                     <VerifyZoneManager/>
@@ -143,14 +151,16 @@ return (
             variant='light'
             id='toggleAlertsBtn'
             onClick={toggleAlerts}
+            aria-label={viewAlerts ? 'Hide Alerts' : 'Show Alerts'}
             aria-pressed={viewAlerts}
+            aria-expanded={viewAlerts}
+            aria-controls='alertsDataPanal'
             >
               {viewAlerts ? 'Hide Alerts' : 'Show Alerts'}
             </Button>
         </Col>
         <Col id='toggleAlertsCol3'/>
       </Row>
-       
               <div id='alertsContainer' role='region'>
                 {viewAlerts && (
                   <div id='alertsDataPanal'>
