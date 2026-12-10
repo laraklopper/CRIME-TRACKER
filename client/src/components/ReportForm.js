@@ -4,7 +4,7 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Asterisk, Cctv, LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
-import { SEVERITIES, MAX_MEDIA, MAX_MEDIA_MB, ACCEPTED_MEDIA, MAX_CATEGORY_NAME, todayISO, isOtherCategory } from '../util/alertUtil';
+import { SEVERITIES, MAX_MEDIA, MAX_MEDIA_MB, ACCEPTED_MEDIA, MAX_CATEGORY_NAME, MIN_CITY_NAME, MAX_CITY_NAME, todayISO, isOtherCategory, isZoneInCity } from '../util/alertUtil';
 
 // Red asterisk shown next to required inputs
 const RequiredMark = () => (
@@ -18,6 +18,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
         setAlertData,
         resetAlertForm,
         categories = [],
+        zones = [],
         currentUser,
         addAlert,
         loadingAlert
@@ -27,6 +28,10 @@ export default function ReportForm(//Export default ReportForm.js function compo
     const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
     const mediaInputRef = useRef(null)
     const showOtherCategory = isOtherCategory(categories, alertData.category)// true when 'Other' is selected
+    // Zones for the ZONE select: only zones in the typed CITY/TOWN (every zone while it is empty)
+    const zoneOptions = alertData.city.trim()
+        ? zones.filter((zone) => isZoneInCity(zone, alertData.city))
+        : zones
 
     // The file input can't be controlled, so clear it when the form's media list is emptied
     useEffect(() => {
@@ -62,6 +67,30 @@ export default function ReportForm(//Export default ReportForm.js function compo
             category: categoryId,
             otherCategory: isOtherCategory(categories, categoryId) ? prev.otherCategory : '',
             severity: prev.severity || selected?.defaultSeverity || ''
+        }))
+    }
+
+    // Function to handle CITY/TOWN changes. Clears the ZONE if it is not in the new city/town
+    const handleCityChange = (event) => {
+        const city = event.target.value
+        setAlertData((prev) => {
+            const selectedZone = zones.find((z) => z._id === prev.zone)
+            return {
+                ...prev,
+                city,
+                zone: selectedZone && isZoneInCity(selectedZone, city) ? prev.zone : ''
+            }
+        })
+    }
+
+    // Function to handle ZONE changes. Fills in CITY/TOWN from the selected zone
+    const handleZoneChange = (event) => {
+        const zoneId = event.target.value
+        const selectedZone = zones.find((z) => z._id === zoneId)
+        setAlertData((prev) => ({
+            ...prev,
+            zone: zoneId,
+            city: selectedZone?.zoneDetails?.city || prev.city
         }))
     }
 
@@ -287,48 +316,59 @@ export default function ReportForm(//Export default ReportForm.js function compo
                                 />
                             </div>
                         </div>
+                        {/* ZONE (optional): value={alertData.zone}
+                        Only zones in the typed CITY/TOWN are listed. Picking a zone fills in CITY/TOWN */}
                         <div className="p-2 " id='reportZoneBlock'>
-                            <label className='reportLabel'>ZONE:</label>
+                            <label className='reportLabel' htmlFor='reportZoneInput'>ZONE:</label>
                             <div className='formInputDiv'>
                                 <select
-                                className='input'
-                                // id=''
-                                // name=''
-                                // value={}
-                                aria-required='false'
+                                    className='input'
+                                    id='reportZoneInput'
+                                    name='zone'
+                                    value={alertData.zone}
+                                    onChange={handleZoneChange}
+                                    // ARIA ATTRIBUTES:
+                                    aria-required='false'
                                 >
-                                    <option value={''}>SELECT</option>
+                                    <option value={''}>{zoneOptions.length ? 'SELECT' : 'NO ZONES'}</option>
+                                    {zoneOptions.map((zone) => (
+                                        <option key={zone._id} value={zone._id}>
+                                            {zone.zoneName} ({zone.zoneDetails?.city})
+                                        </option>
+                                    ))}
                                 </select>
-
                             </div>
                         </div>
                         <div className="p-2 ms-auto">
                            <p className='inputMsg'>OPTIONAL LOCATION DETAILS</p>
                         </div>
                     </Stack>
-                        <Stack direction="horizontal" gap={3} id='reportFormStack4'>
-      <div className="p-2" id='reportCityBlock'>
-        <label className='reportLabel'>CITY/TOWN:</label>
-        <div className='formInputDiv'>
-            <input
-            className='input'
-            id='reportCityInput'
-            required
-            placeholder='CITY/TOWN'
-            // name=''
-            // value={}
-            // onChange={}
-            aria-label='city or town input'
-            aria-required='true'
-            />
-            <RequiredMark/>
-        </div>
-      </div>
-      <div className="p-2 ms-auto"></div>
-      <div className="p-2">
-        
-      </div>
-    </Stack>
+                    {/* STACK 4 */}
+                    <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+                        {/* CITY/TOWN: value={alertData.city} */}
+                        <div className="p-2" id='reportCityBlock'>
+                            <label className='reportLabel' htmlFor='reportCityInput'>CITY/TOWN:</label>
+                            <div className='formInputDiv'>
+                                <input
+                                    className='input'
+                                    id='reportCityInput'
+                                    required
+                                    placeholder='CITY/TOWN'
+                                    name='city'
+                                    minLength={MIN_CITY_NAME}
+                                    maxLength={MAX_CITY_NAME}
+                                    value={alertData.city}
+                                    onChange={handleCityChange}
+                                    // ARIA ATTRIBUTES:
+                                    aria-label='city or town input'
+                                    aria-required='true'
+                                />
+                                <RequiredMark />
+                            </div>
+                        </div>
+                        <div className="p-2 ms-auto"></div>
+                        <div className="p-2"></div>
+                    </Stack>
                     {/* STACK 5 */}
                     <Stack direction="horizontal" gap={3} id='reportFormStackCoords'>
                         <div className="p-2" id='reportLatitudeBlock'>

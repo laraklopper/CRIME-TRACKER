@@ -6,7 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
-import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory } from '../util/alertUtil';
+import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory, alertRequest } from '../util/alertUtil';
 import AlertsMsg from '../components/AlertsMsg';
 import { FileLock } from 'lucide-react';
 
@@ -21,6 +21,7 @@ export default function Report(
   const [alertData, setAlertData] = useState(newAlertBody)// Form data with today's date filled in
   const [loadingAlert, setLoadingAlert] = useState(false)//loading state
   const [categories, setCategories] = useState([])// Categories for the CATEGORY select
+  const [zones, setZones] = useState([])// Active zones for the ZONE select
 
 //=========REQUESTS/CALLBACKS====================
   /*Fetch the active categories from GET /alerts/categories
@@ -52,6 +53,25 @@ export default function Report(
       }
     }
     fetchCategories()
+    return () => controller.abort()
+  }, [setError])
+
+  /*Fetch the zones from GET /zones/fetchZones for the optional ZONE select.
+  Admins receive every zone, so only active zones are kept*/
+  useEffect(() => {
+    const controller = new AbortController()
+    const fetchZones = async () => {
+      if (!localStorage.getItem('token')) return
+      try {
+        const data = await alertRequest('/zones/fetchZones', { signal: controller.signal })
+        setZones((Array.isArray(data.zones) ? data.zones : []).filter((zone) => zone.isActive !== false))
+      } catch (error) {
+        if (error.name === 'AbortError') return// Component unmounted
+        setError?.(error.message)
+        console.error('[ERROR: Report.js, fetchZones]', error.message)
+      }
+    }
+    fetchZones()
     return () => controller.abort()
   }, [setError])
 
@@ -152,6 +172,7 @@ export default function Report(
               setAlertData={setAlertData}
               resetAlertForm={resetAlertForm}
               categories={categories}
+              zones={zones}
               loadingAlert={loadingAlert}
               addAlert={addAlert}
             />

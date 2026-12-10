@@ -5,6 +5,8 @@ export const ALERT_BODY = {
     otherCategory: '',// Name typed in IF OTHER (only sent when the 'Other' category is selected)
     severity: '',
     location: '',// Optional readable location (street, suburb, landmark)
+    zone: '',// Optional Zone _id (from GET /zones/fetchZones)
+    city: '',// City or town where it happened
     latitude: '',
     longitude: '',
     anonymous: false,
@@ -22,6 +24,11 @@ export const EMPTY_ALERT_FILTERS = Object.freeze({ category: '', severity: '' })
 export const OTHER_CATEGORY_SLUG = 'other';// Slug of the 'Other' category (server/seedData/categories.js)
 export const MAX_CATEGORY_NAME = 60;// Must match name maxlength in server/models/categorySchema.js
 export const ZONE_TYPES =['Estate', 'Suburb', 'Rural', 'Other']
+export const MIN_CITY_NAME = 2;// Must match city minlength in server/models/alertSchema.js
+export const MAX_CITY_NAME = 50;// Must match city maxlength in server/models/alertSchema.js
+// True if the zone is in the given city/town (case-insensitive)
+export const isZoneInCity = (zone, city) =>
+    (zone?.zoneDetails?.city || '').trim().toLowerCase() === (city || '').trim().toLowerCase();
 // True if the category with this _id is the 'Other' category
 export const isOtherCategory = (categories, categoryId) =>
     categories.find((c) => c._id === categoryId)?.slug === OTHER_CATEGORY_SLUG;
@@ -114,6 +121,10 @@ export const validateAlertData = (data, { isOther = false } = {}) => {
     if (isOther && !data.otherCategory.trim()) return 'Please specify the category in IF OTHER.';
     if (isOther && data.otherCategory.trim().length > MAX_CATEGORY_NAME) return `IF OTHER cannot exceed ${MAX_CATEGORY_NAME} characters.`;
     if (!SEVERITIES.includes(data.severity)) return 'Please select a severity.';
+    const city = data.city.trim();
+    if (!city) return 'City or town is required.';
+    if (city.length < MIN_CITY_NAME) return `City or town name must be at least ${MIN_CITY_NAME} characters long.`;
+    if (city.length > MAX_CITY_NAME) return `City or town name cannot exceed ${MAX_CITY_NAME} characters.`;
     const lat = Number(data.latitude);
     const lng = Number(data.longitude);
     if (data.latitude === '' || data.longitude === '' || !Number.isFinite(lat) || !Number.isFinite(lng)
@@ -136,6 +147,8 @@ export const buildAlertFormData = (data) => {
     if (data.otherCategory.trim()) formData.append('otherCategory', data.otherCategory.trim());// Cleared by ReportForm.js unless 'Other' is selected
     formData.append('severity', data.severity);
     formData.append('address', data.location.trim());
+    formData.append('city', data.city.trim());
+    if (data.zone) formData.append('zone', data.zone);// Optional, only sent when a zone is selected
     formData.append('latitude', String(data.latitude));
     formData.append('longitude', String(data.longitude));
     formData.append('date', data.date);

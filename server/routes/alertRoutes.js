@@ -29,6 +29,7 @@ const XLSX = require('xlsx');
 // IMPORT SCHEMAS:
 const Alert = require('../models/alertSchema')
 const Category = require('../models/categorySchema')
+const Zone = require('../models/zoneSchema')
 const User = require('../models/userSchema')
 // IMPORT MIDDLEWARE
 const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
@@ -433,7 +434,9 @@ router.get('/export', checkJwtToken, requireAdmin, async (req, res) => {
 ────────────────────────────────────────────────────────────────────────────────*/
 /* POST /alerts/report  (multipart/form-data)
 Fields: title, description, category (Category _id), otherCategory (required when category is 'Other'), severity,
-        latitude, longitude, address (optional), date (YYYY-MM-DD), anonymous ('true'/'false'), media (0-5 image files)
+        latitude, longitude, address (optional), city (city/town, required), zone (Zone _id, optional),
+        date (YYYY-MM-DD), anonymous ('true'/'false'), media (0-5 image files)
+- zone: must be an active zone in the same city/town as the alert
 - checkJwtToken: user must be logged in. reportedBy is taken from the JWT, never from the body.
 - otherCategory: matched to an existing category by slug, or added as a new inactive category
   (hidden from the CATEGORY select until an admin sets isActive) and linked to the alert.
@@ -450,6 +453,8 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         const otherCategory = readString(body.otherCategory).replace(/\s+/g, ' ');// Collapse repeated spaces
         const severity = readString(body.severity);
         const address = readString(body.address);
+        const city = readString(body.city).replace(/\s+/g, ' ');// Collapse repeated spaces
+        const zone = readString(body.zone);
         const latitude = Number(body.latitude);
         const longitude = Number(body.longitude);
         const alertDate = new Date(readString(body.date));
@@ -461,6 +466,9 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         else if (!description) validationError = 'Description is required.';
         else if (!mongoose.isValidObjectId(category)) validationError = 'Please select a valid category.';
         else if (!SEVERITIES.includes(severity)) validationError = 'Please select a valid severity.';
+        else if (!city) validationError = 'City or town is required.';
+        else if (city.length < 2 || city.length > 50) validationError = 'City or town name must be between 2 and 50 characters.';
+        else if (zone && !mongoose.isValidObjectId(zone)) validationError = 'Please select a valid zone.';
         else if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || !isLngLat([longitude, latitude]))
             validationError = 'A valid latitude and longitude is required.';
         else if (Number.isNaN(alertDate.getTime())) validationError = 'A valid date is required.';
@@ -474,9 +482,20 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
         // Check that the category exists and is active
         const selectedCategory = await Category.findOne({ _id: category, isActive: true }).select('slug');
         if (!selectedCategory) {
-            console.error('');
-            
+            console.error('[ERROR: alertRoutes.js, POST /report] Category not found or inactive');
             return res.status(400).json({ success: false, message: 'Please select a valid category.' });
+        }
+
+        // Optional zone: must exist, be active and be in the same city/town (case-insensitive)
+        if (zone) {
+            const selectedZone = await Zone.findOne({ _id: zone, isActive: true }).select('zoneDetails.city').lean();
+            if (!selectedZone) {
+                console.error('[ERROR: alertRoutes.js, POST /report] Zone not found or inactive');
+                return res.status(400).json({ success: false, message: 'Please select a valid zone.' });
+            }
+            if ((selectedZone.zoneDetails?.city || '').toLowerCase() !== city.toLowerCase()) {
+                return res.status(400).json({ success: false, message: 'The selected zone is not in this city or town.' });
+            }
         }
 
         // 'Other' needs the IF OTHER name (same limits as name in categorySchema.js)
@@ -533,6 +552,8 @@ router.post('/report', generalRateLimiter, checkJwtToken, uploadMedia, async (re
             severity,
             location: { type: 'Point', coordinates: [longitude, latitude] },// GeoJSON is [lng, lat]
             address: address || undefined,
+            city,
+            zone: zone || undefined,
             alertDate,
             reportedBy: user._id,
             isAnonymous,
