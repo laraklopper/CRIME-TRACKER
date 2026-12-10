@@ -103,6 +103,12 @@ export default function AlertPanal({
             <p className='detailValue'>{dateDisplay(alert.alertDate)}</p>
         </span>
       </div>
+       <div className="p-2">
+<span className='detailSpan'>
+    <p className='detailLabel'>CITY/TOWN:</p>
+    <p className='detailValue'></p>
+</span>
+      </div>
       <div className="p-2">
          <span className='detailSpan'>
             <p className='detailLabel'>LOCATION:</p>
@@ -111,6 +117,7 @@ export default function AlertPanal({
             </p>
         </span>
       </div>
+     
       {isAdmin && (
       <div className="p-2">
       <span className='detailSpan'>
@@ -140,6 +147,12 @@ export default function AlertPanal({
          <span className='detailSpan'>
             <p className='detailLabel'>ADDRESS:</p>
             <p className='detailValue'>{alert.address || '-'}</p>
+        </span>
+      </div>
+      <div className="p-2">
+        <span className='detailSpan'>
+            <p className='detailLabel'>ZONE:</p>
+            <p className='detailValue'></p>
         </span>
       </div>
       {/* Only verified alerts can be confirmed by users */}
