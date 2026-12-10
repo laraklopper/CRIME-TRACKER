@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
-const ZONE_TYPES = ['Estate', 'Suburb', 'Rural', 'Other']// Must match ZONE_TYPES in client/src/util/alertUtil.js
-
+const {ZONE_TYPES} = require('../util/schemaUtil')
 const zoneSchema = new mongoose.Schema({
+    // Field for Zone Name
     zoneName: {
         type: String,
         required: [true, 'Zone Name is required'],
@@ -10,18 +10,20 @@ const zoneSchema = new mongoose.Schema({
     },
     // =======NESTED ZONE DETAILS OBJECT========
     zoneDetails:{
+        // Field for Zone Type
      zoneType: {
         type: String,
         enum: { values: ZONE_TYPES, message: 'Please select a valid zone type' },
         trim: true,
         required: [true, 'Zone type is required'],
     },
-     // optional
+     // optional field for zone description
     description: {// e.g Farm
         type: String,
         maxlength: [300, 'Zone Description cannot exceed 300 characters'],
         trim: true,
     },
+    //Boolean value to mark zone as public
     isPublic: {
         type: Boolean,
         default: true,
@@ -46,6 +48,7 @@ const zoneSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
    },
+   //Boolean value to mark zone as active
     isActive: {
     type: Boolean,
     default: true,
@@ -61,4 +64,4 @@ const zoneSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model('Zone', zoneSchema)
-module.exports.ZONE_TYPES = ZONE_TYPES
+

@@ -4,6 +4,8 @@ const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
 const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
 const MAX_MEDIA = 5; // photos per alert
 const MAX_MEDIA_BYTES = 5 * 1024 * 1024; // 5MB per photo
+const ZONE_TYPES = ['Estate', 'Suburb', 'Rural', 'Other']// Must match ZONE_TYPES in client/src/util/alertUtil.js
+
 // One day in milliseconds (used to calculate the expiry date)
 const DAY_MS = 24 * 60 * 60 * 1000;
 const isLngLat = ([lng, lat] = []) =>
@@ -64,6 +66,7 @@ module.exports = {
   MAX_MEDIA,
   MAX_MEDIA_BYTES,
   DAY_MS,
+  ZONE_TYPES,
   isLngLat,
   pointSchema,
   polygonSchema

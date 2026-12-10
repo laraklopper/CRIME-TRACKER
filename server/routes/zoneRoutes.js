@@ -12,7 +12,7 @@ const mongoose = require('mongoose');
 // IMPORT SCHEMAS:
 const Zone = require('../models/zoneSchema')
 const User = require('../models/userSchema')
-const { ZONE_TYPES } = require('../models/zoneSchema')
+const {ZONE_TYPES} = require('../util/schemaUtil')
 // IMPORT MIDDLEWARE
 const { checkJwtToken, requireAdmin, generalRateLimiter } = require('./middleware')
 const router = express.Router()// Create a new router object using Express
