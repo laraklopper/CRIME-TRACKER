@@ -18,7 +18,7 @@ export default function Notifications(
 ) {
 const [verifyManager, setVerifyManager] = useState(false)
 
-const zoneVerification = () => setVerifyManager((prev) => !prev)
+// const zoneVerification = () => setVerifyManager((prev) => !prev)
 const showAdminForm = currentUser?.adminOfferAvailable === true
 return (
     <div id='pageContainer'>
