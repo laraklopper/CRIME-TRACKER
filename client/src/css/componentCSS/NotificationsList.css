@@ -3,6 +3,45 @@
     padding: 5px;
     width: 100%;
 }
+/* ZONE MANAGER REQUEST NOTIFICATION (Notifications.js) */
+#managerNotification{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0px;
+    padding: 10px 5px;
+    border-left: solid 6px #cca635;
+    background-color: #9E9E9E;
+}
+.notificationTitle{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0px;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: underline;
+}
+.notificationBadge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0px 6px;
+    border-radius: 13px;
+    background-color: #D60000;
+    color: #fff;
+    text-decoration: none;
+}
+#managerNotificationMsg,
+#noNotificationsMsg{
+    margin: 0px;
+    text-align: center;
+}
 /* STACK: https://react-bootstrap.netlify.app/docs/layout/stack */
 #verifyManagerForm{
     display: flex;

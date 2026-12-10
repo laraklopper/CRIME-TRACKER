@@ -127,25 +127,42 @@ return (
         - ZONE MANAGER VERIFICTION
         - NOTIFY USER IF THEY HAVE BEEN BANNED */}
             <div id='verifyManagerPanal'>
-                {nextManagerRequest && (
                 <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
                     <Col xs={12} md='10' id='notifyCol2'>
                     {/* NOTIFICATIONS */}
-                    {/* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */}
-                    <VerifyZoneManager
-                      key={nextManagerRequest._id}
-                      zone={nextManagerRequest}
-                      onAnswered={handleManagerAnswered}
-                      setError={setError}
-                    />
-                    {managerRequests.length > 1 && (
-                      <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
+                    {nextManagerRequest ? (
+                      /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
+                      <div id='managerNotification' role='region' aria-labelledby='managerNotificationTitle'>
+                        <p id='managerNotificationTitle' className='notificationTitle'>
+                          ZONE MANAGER REQUEST
+                          <span className='notificationBadge' aria-label={`${managerRequests.length} pending`}>
+                            {managerRequests.length}
+                          </span>
+                        </p>
+                        <p className='infoText' id='managerNotificationMsg'>
+                          {nextManagerRequest.addedBy?.username
+                            ? `${nextManagerRequest.addedBy.username} has asked you `
+                            : 'An admin has asked you '}
+                          to manage the {nextManagerRequest.zoneDetails?.zoneType?.toLowerCase() || ''} zone {nextManagerRequest.zoneName}
+                          {nextManagerRequest.zoneDetails?.city ? ` in ${nextManagerRequest.zoneDetails.city}` : ''}.
+                        </p>
+                        <VerifyZoneManager
+                          key={nextManagerRequest._id}
+                          zone={nextManagerRequest}
+                          onAnswered={handleManagerAnswered}
+                          setError={setError}
+                        />
+                        {managerRequests.length > 1 && (
+                          <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
+                        )}
+                      </div>
+                    ) : (
+                      <p className='infoText' id='noNotificationsMsg'>NO NEW ZONE MANAGER REQUESTS</p>
                     )}
                     </Col>
                     <Col id='notifyCol3'/>
                 </Row>
-                )}
                 {/* ADMIN NOTIFICATIONS
                 - UNVERIFIED ALERTS
                 - ADMIN REGISTRATION FORM*/}

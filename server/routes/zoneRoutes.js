@@ -83,7 +83,8 @@ Returns { success, zones } for zones where the logged in user is the zoneManager
 but has not accepted yet (oldest request first). addedBy is populated with the username*/
 router.get('/managerRequests', checkJwtToken, async (req, res) => {
     try {
-        const zones = await Zone.find({ zoneManager: req.user.userId, managerVerified: false })
+        // $ne: true also matches zones created before managerVerified was added (field missing)
+        const zones = await Zone.find({ zoneManager: req.user.userId, managerVerified: { $ne: true } })
             .select('zoneName zoneDetails.city zoneDetails.zoneType addedBy createdAt')
             .sort({ createdAt: 1 })
             .populate('addedBy', 'username')
@@ -202,7 +203,7 @@ const answerManagerRequest = (action) => async (req, res) => {
             ? { $set: { managerVerified: true } }
             : { $unset: { zoneManager: '' }, $set: { managerVerified: false } };
         const zone = await Zone.findOneAndUpdate(
-            { _id: id, zoneManager: req.user.userId, managerVerified: false },
+            { _id: id, zoneManager: req.user.userId, managerVerified: { $ne: true } },
             update,
             { new: true }
         ).populate([
