@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback} from 'react'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 /*Notification for user to verify/consent to being a zone manager*/
@@ -25,7 +25,15 @@ export default function VerifyZoneManager() {
         />
         </div>
       </div>
-      <div className="p-2 ms-auto"/>
+      <div className="p-2 ms-auto">
+        <Button
+        variant='light'
+        id='verifyManagerBtn'
+        type='submit'
+        >
+          ACCEPT
+        </Button>
+      </div>
       <div className="vr" style={{width: '1.5px'}}/>
       <div className="p-2">
          <Button
