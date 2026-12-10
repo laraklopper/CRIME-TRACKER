@@ -1,12 +1,21 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Notifications.css'
 import '../css/pagesCSS/PageSetup.css'
+import '../css/pagesCSS/Alert.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 import VerifyZoneManager from '../components/VerifyZoneManager'
 import AdminRegisForm from '../components/AdminRegisForm'
+import AlertVerification from '../components/AlertVerification'
+// IMPORT HOOKS
+import useAlertList from '../hooks/useAlertList'
+import ExportAlerts from '../components/ExportAlerts'
+// IMPORT UTILITY FUNCTIONS
+const {alertRequest} = require('../util/alertUtil')
+
 export default function Notifications(
     {
         loggedIn,
@@ -16,12 +25,69 @@ export default function Notifications(
         setCurrentUser
     }
 ) {
-const [verifyManager, setVerifyManager] = useState(false)
-
+// const [verifyManager, setVerifyManager] = useState(false)
+const [viewAlerts, setViewAlerts] = useState(false)
+const [showExport , setShowExport] = useState(false)
 // const zoneVerification = () => setVerifyManager((prev) => !prev)
+const toggleAlerts = () => setViewAlerts((prev) => !prev)
+const toggleExportForm = () => setShowExport((prev) => !prev)
+const userIsAdmin = Boolean(currentUser?.admin)
+
+// Verified alerts from GET /alerts/fetchVerified (read-only for non-admin users)
+const list = useAlertList('/alerts/fetchVerified', setError)
+const { reload } = list
 const showAdminForm = currentUser?.adminOfferAvailable === true
+// =============REQUESTS/USECALLBACKS===============
+
+// DELETE /alerts/delete/:id after a confirm (admin only). Returns true if the alert was deleted
+  const deleteAlert = useCallback(async (id) => {
+    if (!window.confirm('Are you sure you want to delete this alert? This cannot be undone.')) return false
+    try {
+      const data = await alertRequest(`/alerts/delete/${id}`, { method: 'DELETE' })
+      alert(data.message || 'Alert deleted.')
+      reload()
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, deleteAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
+
+  // PATCH /alerts/confirm/:id (any logged in user, once per alert). Returns true if confirmed
+  const confirmAlert = useCallback(async (id) => {
+    try {
+      await alertRequest(`/alerts/confirm/${id}`, { method: 'PATCH' })
+      reload()// Refresh confirmationCount and confirmedByMe
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, confirmAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
+
+  // PATCH /alerts/unconfirm/:id (removes the user's own confirmation). Returns true if removed
+  const unconfirmAlert = useCallback(async (id) => {
+    try {
+      await alertRequest(`/alerts/unconfirm/${id}`, { method: 'PATCH' })
+      reload()// Refresh confirmationCount and confirmedByMe
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Alerts.js, unconfirmAlert]', error.message)
+      return false
+    }
+  }, [reload, setError])
+//==================================
 return (
-    <div id='pageContainer'>
+    <div id='pageContainer' role='main' aria-labelledby='pageTitle'>
+     {/* ----------Screen Reader Heading------------ */}
+    <p className='visually-hidden' id='pageTitle'>NOTIFICATIONS PAGE</p>
+    {/* Render the Header component with 'NOTIFACTIONS' as the heading */}
         <Header heading={'NOTIFICATIONS'} loggedIn={loggedIn} currentUser={currentUser}/>
         <section id='notificationSec1'>
         <div id='notificationsPanal'>
@@ -50,9 +116,9 @@ return (
       - has been a user for 3 months (1 day during development) */}
   {showAdminForm && (
  <div id='adminRegisPanal'>
- <section  id='homeSection2'>
+
         <Row id='adminRegisRow'>
-          <Col md={12} id='adminRegisCol'>
+          <Col md={8} id='adminRegisCol'>
             <div id='adminRegisDiv'>
               <AdminRegisForm
                 setCurrentUser={setCurrentUser}
@@ -61,11 +127,88 @@ return (
             </div>
           </Col>
         </Row>
-         </section>
       </div>
       )}
             </div>
         </div>
+        </section>
+        {/* ================
+        ============= */}
+        <section id='notificationSec2'>
+        <div id='alertsListPanal'>
+        <Row id='toggleAlertsRow'>
+        <Col id='toggleAlertsCol1'/>
+        <Col xs={5} id='toggleAlertsCol2'>
+            <Button
+            variant='light'
+            id='toggleAlertsBtn'
+            onClick={toggleAlerts}
+            aria-pressed={viewAlerts}
+            >
+              {viewAlerts ? 'Hide Alerts' : 'Show Alerts'}
+            </Button>
+        </Col>
+        <Col id='toggleAlertsCol3'/>
+      </Row>
+        </div>
+              <div id='alertsContainer' role='region'>
+                {viewAlerts && (
+                  <AlertVerification
+                      mode='public'
+        title='VERIFIED ALERTS'
+        alerts={list.alerts}
+        loading={list.loading}
+        page={list.page}
+        totalPages={list.totalPages}
+        total={list.total}
+        pageSize={list.pageSize}
+        onPageChange={list.setPage}
+        onPageSizeChange={list.changePageSize}
+        filters={list.filters}
+        onFilterChange={list.applyFilters}
+        userIsAdmin={userIsAdmin}
+        onDelete={userIsAdmin ? deleteAlert : undefined}
+        onConfirm={confirmAlert}
+        onUnconfirm={unconfirmAlert}
+        currentUser={currentUser}
+                  />
+                )}
+                  {userIsAdmin && (
+                          <Row id='toggleExportRow'>
+                        <Col id='toggleExportCol1'/>
+                        <Col xs={5} id='toggleExportCol2'>
+                          <Button
+                          variant='light'
+                          id='toggleExportBtn'
+                          onClick={toggleExportForm}
+                          // ARIA-ATTRIBUTES:
+                          aria-label={showExport ? 'Hide Form' : 'Export Alerts'}
+                          aria-pressed={showExport}
+                          aria-expanded={showExport}
+                          aria-controls='exportFormPanal'
+                          >
+                            {showExport ? 'Hide Form' : 'Export Alerts'}
+                          </Button>
+                        </Col>
+                        <Col id='toggleExportCol3'/>
+                      </Row>
+                        )}
+                        {showExport && (
+                          <div id='exportFormPanal'>
+                             <Row id='exportFormRow'>
+              <Col id='exportFormCol1'/>
+              <Col xs={12} md={10} id='exportFormCol2'>
+                <ExportAlerts
+                setError={setError}
+                filters={list.filters}
+                status='verified'/>
+              </Col>
+                <Col id='exportFormCol3'/>
+            </Row>
+                          </div>
+                        )}
+              </div>
+  
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

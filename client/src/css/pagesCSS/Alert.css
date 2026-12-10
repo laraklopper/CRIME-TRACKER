@@ -37,7 +37,6 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-
 #usersLinkCol1,
 #usersLinkCol3,
 #toggleExportCol1,
@@ -67,6 +66,7 @@ LAYOUT
     padding: 0px;
 }
 /* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
+#toggleAlertsBtn,
 #toggleExportBtn{
     display: flex;
     align-items: center;
@@ -82,11 +82,14 @@ LAYOUT
     border: solid 2px #323A42;
     letter-spacing: 2px;
 }
+#toggleAlertsBtn:hover,
 #toggleExportBtn:hover{
      color: #E8F0F6;
     background-color: #323A42;
 }
+#toggleAlertsBtn:active,
 #toggleExportBtn:active,
+#toggleAlertsBtn[aria-pressed = "true"],
 #toggleExportBtn[aria-pressed = "true"]{
 color: #E8F0F6;
     background-color: #323A42;

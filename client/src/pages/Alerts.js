@@ -1,4 +1,5 @@
-// Alert.js
+/*Alert.js: move all code to Notifications page */ 
+
 //IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
 // IMPORT CSS STYLESHEETS
@@ -10,23 +11,17 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-// IMPORT CUSTOM COMPONENTS
-import Header from '../components/Header'
-import Footer from '../components/Footer'
 import AlertVerification from '../components/AlertVerification'
 import useAlertList from '../hooks/useAlertList'
 // IMPORT UTILITY FUNCTIONS
 import { alertRequest } from '../util/alertUtil'
-import { ShieldExclamationPoint } from 'lucide-react'
 import ExportAlerts from '../components/ExportAlerts';
 import { NavLink } from 'react-router-dom';
 
-//====MAIN ALERT FUNCTION COMPONENT========
+//Alerts Function component
 export default function Alerts(
-   {//PROPS PASSED FROM PARENT COMPONENT (App.js)
-    loggedIn,
+   {//PROPS PASSED FROM PARENT COMPONENT (Notifications.js)
     currentUser,
-    logout,
     setError
   }
 ) {
@@ -84,24 +79,8 @@ export default function Alerts(
   }, [reload, setError])
 
   return (
-    <div id='pageContainer' role='main' aria-labelledby='pageTitle'>
-    {/* ----------Screen Reader Heading------------ */}
-    <p className='visually-hidden' id='pageTitle'>Main alerts page</p>
-    {/* ============HEADER================== */}
-    {/* Render the Header.js component with 'ALERTS' as the heading */}
-      <Header heading={'ALERTS'} currentUser={currentUser} loggedIn={loggedIn}/>
-      {/* EVENT ANIMATION */}
-      <Row id='eventRow' role='presentation'>
-        <Col id='eventCol'>
-          <div className='eventBar'>
-            <div className='eventTrack'>
-              <ShieldExclamationPoint aria-hidden='true' style={{fill: 'orange'}} focusable='false' className='eventSlide' size={32} color='#000'/>
-            </div>
-          </div>
-        </Col>
-      </Row>
-      {/* SECTION 1 */}
-      <section id='alertsSec1'>
+    <div id='alertsContainer' role='main' aria-labelledby='pageTitle'>
+ 
         <AlertVerification
         mode='public'
         title='VERIFIED ALERTS'
@@ -170,8 +149,6 @@ export default function Alerts(
         </Col>
         <Col id='usersLinkCol3'/>
       </Row>
-      </section>
-      <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
 }

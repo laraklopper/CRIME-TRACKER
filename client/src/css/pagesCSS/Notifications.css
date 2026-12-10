@@ -12,6 +12,8 @@
     padding: 0px;
     width: 100%;
 }
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #notifyRow1{
     width: 100%;
     margin: 0px;
@@ -24,11 +26,25 @@
 }
 #notifyCol2{
     display: flex;
-    justify-content: center;
-    
+    justify-content: center;   
     margin: 0px;
     padding: 0px;
 }
+/* =================
+SECTION 2
+===========*/
+#notificationSec2{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    background-color: #6b839b;
+    width: 100%;
+}
+/* BOOTSTRAP LAYOUT */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
+
+
 #verifyManagerPanal{
     margin: 0px;
     padding: 5px;
@@ -42,23 +58,52 @@
     border-radius: 8px;
     background-color: #A8AEB3;
 }
-/* BUTTON */
-#verifyManagerBtn{
+/* SECTION */
+#alertsListPanal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+/* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
+#verifyManagerBtn,
+#toggleAlertsBtn,
+#toggleExportBtn{
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0px;
-    padding: 0px;
+    width: 250px;
     height: 40px;
-    width: 180px;
-    font-weight: 700;
-    font-family: "Fira Mono", monospace;
-    letter-spacing: 2px;
-    gap: 5px;
     color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    color: #000;
+    text-transform: uppercase;
+    gap: 5px;
     border: solid 2px #323A42;
+    letter-spacing: 2px;
 }
-#verifyManagerBtn:hover{
+#verifyManagerBtn{
+    width: 180px;
+}
+#toggleAlertsBtn:hover,
+#toggleExportBtn:hover{
+     color: #E8F0F6;
+    background-color: #323A42;
+}
+#toggleAlertsBtn:active,
+#toggleExportBtn:active,
+#toggleAlertsBtn[aria-pressed = "true"],
+#toggleExportBtn[aria-pressed = "true"]{
+color: #E8F0F6;
+    background-color: #323A42;
+    text-decoration: underline;
+}
+#verifyManagerBtn:hover,
+#toggleAlertsBtn:hover,
+#toggleExportBtn:hover{
     background-color: #323A42;
     color: #E8F0F6;
 }
