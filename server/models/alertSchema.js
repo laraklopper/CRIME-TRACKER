@@ -85,7 +85,7 @@ const alertSchema = new mongoose.Schema({
       // Reject dates in the future
       validate: {
         validator: (d) => d <= new Date(),
-        message: 'occurredAt cannot be in the future' },
+        message: 'alert date cannot be in the future' },
     },
     //Field for User who reported the alert
     reportedBy: {
@@ -142,9 +142,10 @@ const alertSchema = new mongoose.Schema({
             default: 'pending', // only 'verified' is broadcast
     },
     },
-    // expiresAt: {
-    //     type: Date
-    // }, // drops off the live feed — NOT a TTL delete
+    //Date the alert drops off the live feed (set by the pre('validate') hook) — NOT a TTL delete
+    expiresAt: {
+        type: Date
+    },
   },
   // Adds createdAt and updatedAt fields automatically
   { timestamps: true }
@@ -157,15 +158,15 @@ const alertSchema = new mongoose.Schema({
 // Before validation: if no expiry date is set, give the alert a default
 // expiry of ALERT_LIVE_DAYS after the incident date.
 alertSchema.pre('validate', function () {
-  if (!this.expiresAt && this.occurredAt) {
-    this.expiresAt = new Date(this.occurredAt.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
+  if (!this.expiresAt && this.alertDate) {
+    this.expiresAt = new Date(this.alertDate.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
   }
 });
 // ---------- Query helpers ----------
 // Chainable filter for alerts that should show on the live feed:
-// verified, not hidden and not yet expired. Usage: Alert.find().live()
+// verified and not yet expired. Usage: Alert.find().live()
 alertSchema.query.live = function () {
-  return this.where({ status: 'verified', isHidden: false, expiresAt: { $gt: new Date() } }); // Alert.find().live()
+  return this.where({ 'alertVerification.status': 'verified', expiresAt: { $gt: new Date() } }); // Alert.find().live()
 };
 
 // ---------- Methods ----------
