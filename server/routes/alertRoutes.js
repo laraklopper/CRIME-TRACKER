@@ -6,6 +6,7 @@ mounted at /alerts by app.js
 - GET : alerts/fetchPending?page&limit - fetch unverified alerts (admin only, used by ManageAlerts.js)
 - GET : alerts/fetchVerified?page&limit - fetch verified alerts (used by Alerts.js)
   (fetchPending / fetchVerified also accept &category=<id>&severity=<severity> from FilterAlerts.js)
+- GET : alerts/notifications - new verified alerts in the user's city (+ pending alerts / new categories for admins, used by Notifications.js)
 - GET : alerts/export?format=csv|xlsx&status&category&severity - download filtered alerts (admin only, used by ExportAlerts.js)
 - POST : alerts/report - add a new alert/report an alert
 - PATCH : alerts/verify/:id - admin verification to verify an alert
@@ -267,6 +268,72 @@ router.get('/fetchVerified', checkJwtToken, async (req, res) => {
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, GET /fetchVerified]', error.message);
         return res.status(500).json({ success: false, message: 'Error fetching verified alerts.' });
+    }
+})
+
+const NOTIFY_ALERT_DAYS = 7;// Verified alerts newer than this are shown as new alerts on Notifications.js
+const NOTIFY_CATEGORY_DAYS = 30;// Inactive categories newer than this are shown to admins as new categories
+const MAX_NOTIFY_ALERTS = 10;// Most city alerts listed on Notifications.js (cityAlertCount has the full count)
+
+// Escape a string so it can be used as a literal inside a RegExp (e.g. a city name with '.' or '(')
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/* GET /alerts/notifications  (any logged in user, used by Notifications.js)
+Returns { success, city, cityAlerts, cityAlertCount, admin } where:
+- cityAlerts: up to MAX_NOTIFY_ALERTS alerts verified in the last NOTIFY_ALERT_DAYS whose address
+  mentions the user's city (alerts have no city field, so the readable address is matched).
+  The user's own alerts are left out. cityAlertCount is the total number that matched.
+- admin: null for non-admin users, otherwise
+  { pendingAlerts: number of unverified alerts, newCategories: inactive categories added in the
+    last NOTIFY_CATEGORY_DAYS (e.g. from IF OTHER on POST /report) that are waiting for review }*/
+router.get('/notifications', checkJwtToken, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select('admin ban address.city');
+        if (!user) {
+            console.error('[ERROR: alertRoutes.js, GET /notifications] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+
+        const city = (user.address?.city || '').trim();
+        let cityAlerts = [];
+        let cityAlertCount = 0;
+        if (city) {
+            const filter = {
+                'alertVerification.status': 'verified',
+                'alertVerification.date': { $gte: new Date(Date.now() - NOTIFY_ALERT_DAYS * DAY_MS) },
+                reportedBy: { $ne: user._id },
+                address: { $regex: escapeRegex(city), $options: 'i' },
+            };
+            [cityAlerts, cityAlertCount] = await Promise.all([
+                Alert.find(filter)
+                    .select('title severity address alertDate alertVerification.date category')
+                    .sort({ 'alertVerification.date': -1 })// Newest first
+                    .limit(MAX_NOTIFY_ALERTS)
+                    .populate('category', 'name')
+                    .lean(),
+                Alert.countDocuments(filter),
+            ]);
+        }
+
+        let admin = null;
+        if (user.admin === true && !user.isCurrentlyBanned) {
+            const [pendingAlerts, newCategories] = await Promise.all([
+                Alert.countDocuments({ 'alertVerification.status': 'pending' }),
+                Category.find({
+                    isActive: false,
+                    createdAt: { $gte: new Date(Date.now() - NOTIFY_CATEGORY_DAYS * DAY_MS) },
+                })
+                    .select('name createdAt')
+                    .sort({ createdAt: -1 })
+                    .lean(),
+            ]);
+            admin = { pendingAlerts, newCategories };
+        }
+
+        return res.status(200).json({ success: true, city, cityAlerts, cityAlertCount, admin });
+    } catch (error) {
+        console.error('[ERROR: alertRoutes.js, GET /notifications]', error.message);
+        return res.status(500).json({ success: false, message: 'Error fetching notifications.' });
     }
 })
 

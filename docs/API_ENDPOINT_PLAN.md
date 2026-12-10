@@ -77,6 +77,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 | `PATCH` | `/alerts/categories/:id/active` | Activate/deactivate a category. Body: `{ isActive: true \| false }`. The `Other` category cannot be deactivated | JWT + admin |
 | `GET` | `/alerts/fetchPending?page&limit` | Fetch unverified (pending) alerts, paginated (limit max 50). Used by `ManageAlerts.js` | JWT + admin |
 | `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
+| `GET` | `/alerts/notifications` | New verified alerts in the user's city, plus unverified alert count and new categories for admins (see [5.2](#52-notifications)). Used by `Notifications.js` | JWT |
 | `POST` | `/alerts/report` | Add a new alert/report an alert. Automatically verified if the reporter's reputation is high enough (see [5.1](#51-router-notes)) |JWT |
 | `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
 | `PATCH` | `/alerts/confirm/:id` | Confirm a verified alert (once per user, not your own alert). Returns `{ success, message, confirmationCount }` | JWT |
@@ -140,6 +141,7 @@ The router is mounted at **`/alerts`** by [`app.js`](../server/app.js).
 | `PATCH` | `/alerts/categories/:id/active` | Activate/deactivate a category. Body: `{ isActive: true \| false }`. The `Other` category cannot be deactivated | JWT + admin |
 | `GET` | `/alerts/fetchPending?page&limit` | Fetch unverified (pending) alerts, paginated (limit max 50). Used by `ManageAlerts.js` | JWT + admin |
 | `GET` | `/alerts/fetchVerified?page&limit` | Fetch verified alerts, paginated (limit max 50). Reporter hidden on anonymous alerts. Used by `Alerts.js` | JWT |
+| `GET` | `/alerts/notifications` | New verified alerts in the user's city, plus unverified alert count and new categories for admins (see [5.2](#52-notifications)). Used by `Notifications.js` | JWT |
 | `POST` | `/alerts/report` | Add a new alert/report an alert. Automatically verified if the reporter's reputation is high enough (see [5.1](#51-router-notes)) |JWT |
 | `PATCH` | `/alerts/verify/:id` | Admin verification of a pending alert |JWT + admin |
 | `PATCH` | `/alerts/confirm/:id` | Confirm a verified alert (once per user, not your own alert). Returns `{ success, message, confirmationCount }` | JWT |
@@ -181,6 +183,49 @@ Days are counted from when the alert was reported (`createdAt`), see `AUTO_DELET
 
 - The alert's photos are removed from `uploads/alerts` along with the alert.
 - Auto deleted alerts are **not** counted as rejected: the reporter's `rejectedAlerts` and `reputation` are not changed (only an admin `DELETE /alerts/delete/:id` on a pending alert counts as a rejection).
+
+### 5.2. NOTIFICATIONS
+
+`GET /alerts/notifications` is loaded by `loadNotifications()` in [Notifications.js](../client/src/pages/Notifications.js), together with `GET /zones/managerRequests`.
+
+**RESPONSE:**
+
+```json
+{
+  "success": true,
+  "city": "Paarl",
+  "cityAlerts": [
+    {
+      "_id": "...",
+      "title": "...",
+      "severity": "high",
+      "address": "...",
+      "alertDate": "...",
+      "category": { "_id": "...", "name": "Burglary" },
+      "alertVerification": { "date": "..." }
+    }
+  ],
+  "cityAlertCount": 1,
+  "admin": { "pendingAlerts": 3, "newCategories": [{ "_id": "...", "name": "...", "createdAt": "..." }] }
+}
+```
+
+| FIELD | DESCRIPTION |
+|---|---|
+| `city` | The logged-in user's `address.city` |
+| `cityAlerts` | Up to `MAX_NOTIFY_ALERTS` (10) alerts verified in the last `NOTIFY_ALERT_DAYS` (7) days whose `address` contains the user's city (case-insensitive), newest verification first. The user's own alerts are left out |
+| `cityAlertCount` | Total number of alerts that match (can be more than `cityAlerts.length`) |
+| `admin` | `null` for non-admin (or banned) users. For admins: `pendingAlerts` = number of unverified alerts, `newCategories` = inactive categories added in the last `NOTIFY_CATEGORY_DAYS` (30) days (e.g. from IF OTHER on `POST /alerts/report`) that are waiting for review |
+
+- Alerts have no city field, so the city is matched against the readable `address` the reporter typed. Alerts without an address, or with an address that does not mention the city, are not included.
+- The city name is escaped before it is used in the regex, so characters such as `.` or `(` are matched literally.
+- The banned user notice on `Notifications.js` does not use this endpoint; it is read from `currentUser.ban` / `currentUser.isCurrentlyBanned` (`GET /users/me`).
+
+| STATUS | WHEN |
+|---|---|
+| `200` | Notifications sent |
+| `404` | User not found |
+| `500` | Server error |
  
 ## 6. ZONE ROUTES
 

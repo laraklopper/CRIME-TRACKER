@@ -149,6 +149,67 @@ VERIFICATION PANAL
     color: #fff;
     text-decoration: none;
 }
+/* BAN / CITY ALERT NOTIFICATIONS (Notifications.js) */
+.notificationBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: 0px;
+    padding: 10px 5px;
+    background-color: #9E9E9E;
+}
+#banNotification{
+    border-left: solid 6px #D60000;
+}
+#cityNotification{
+    border-left: solid 6px #cca635;
+}
+.notificationBlock .infoText{
+    margin: 0px;
+    text-align: center;
+}
+.cityAlertList{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    margin: 0px;
+    padding: 0px 10px;
+    list-style: none;
+}
+.cityAlertItem{
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    letter-spacing: 1px;
+}
+.cityAlertText{
+    font-weight: 500;
+}
+.severityTag{
+    flex-shrink: 0;
+    min-width: 80px;
+    padding: 0px 6px;
+    border-radius: 6px;
+    text-align: center;
+    font-family: "Fira Mono", monospace;
+    font-size: 0.8rem;
+    color: #fff;
+    background-color: #323A42;
+}
+.severity-low{ background-color: #2E7D32; }
+.severity-medium{ background-color: #8a6d00; }
+.severity-high{ background-color: #C25100; }
+.severity-critical{ background-color: #D60000; }
+.notifyBtn{
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: #323A42 solid 2px;
+}
+
 #managerNotificationMsg,
 #noNotificationsMsg{
     margin: 0px;
