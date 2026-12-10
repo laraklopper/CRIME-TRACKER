@@ -21,6 +21,7 @@ import ExportAlerts from '../components/ExportAlerts'
 import { NavLink } from 'react-router-dom'
 // IMPORT HOOKS
 import useAlertList from '../hooks/useAlertList'
+import { BellRing } from 'lucide-react';
 // IMPORT UTILITY FUNCTIONS
 const {alertRequest, alertDownload} = require('../util/alertUtil')
 
@@ -140,6 +141,15 @@ return (
     <p className='visually-hidden' id='pageTitle'>NOTIFICATIONS PAGE</p>
     {/* Render the Header component with 'NOTIFACTIONS' as the heading */}
         <Header heading={'NOTIFICATIONS'} loggedIn={loggedIn} currentUser={currentUser}/>
+        <Row id='eventRow'>
+          <Col id='eventCol'>
+            <div className='eventBar'>
+              <div className='eventTrack'>
+                <BellRing className='eventSlide' fill='#E0BF00' color='#000' aria-hidden='true' focusable='false'/>
+              </div>
+            </div>
+          </Col>
+        </Row>
         <section id='notificationSec1'>
         <div id='notificationsPanal'>
         {/* NOTIFICATIONS:
