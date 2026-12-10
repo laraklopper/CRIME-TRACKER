@@ -67,6 +67,17 @@ const alertSchema = new mongoose.Schema({
         trim: true,
         maxlength: 200
     },
+    zone:{
+      type: mongoose.SchemaTypes.ObjectId,
+      ref: 'Zone',
+    },
+    city: {
+      type: String,
+      trim: true,
+      required: [true, 'City or Town is required'],
+      minlength: [2, 'City or town name must be at least 2 characters long'],
+      maxlength: [50, 'City or town name cannot exceed 50 characters'],
+    },
     // Field for alert date (when the incident happened, not when it was reported)
     alertDate: {
       type: Date,
