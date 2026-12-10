@@ -45,9 +45,6 @@ export default function Header(
                                     <NavLink to={'/notify'} className='refLink'>NOTIFICATIONS</NavLink>
                                 </li>
                                 <li className='linkItem'>
-                                    <NavLink to={'/alerts'} className='refLink'>ALERTS</NavLink>
-                                </li>
-                                <li className='linkItem'>
                                     <NavLink to={'/report'} className='refLink'>REPORT</NavLink>
                                 </li>
                                 <li className='linkItem'>

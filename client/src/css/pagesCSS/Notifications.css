@@ -6,6 +6,9 @@
     padding: 0px;
    background-color: #A7BCD1;
 }
+/* ---------------
+LAYOUT:
+-------------*/
 #notificationPanal{
     display: flex;
     margin: 0px;
@@ -41,10 +44,47 @@ SECTION 2
     background-color: #6b839b;
     width: 100%;
 }
+#alertsContainer{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+}
+#alertsDataPanal,
+#alertsListPanal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 8px 5px;
+    gap: 10px;
+}
 /* BOOTSTRAP LAYOUT */
 /* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
-
-
+#toggleAlertsRow,
+#usersLinkRow,
+#toggleExportRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleAlertsCol2,
+#exportFormCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#toggleAlertsCol1,
+#toggleAlertsCol3,
+#usersLinkCol1,
+#usersLinkCol3,
+#toggleExportCol1,
+#toggleExportCol3{
+    margin: 0px;
+    padding: 0px;
+}
 #verifyManagerPanal{
     margin: 0px;
     padding: 5px;
@@ -58,15 +98,7 @@ SECTION 2
     border-radius: 8px;
     background-color: #A8AEB3;
 }
-/* SECTION */
-#alertsListPanal{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
+
 /* BUTTONS: https://react-bootstrap.netlify.app/docs/components/buttons */
 #verifyManagerBtn,
 #toggleAlertsBtn,

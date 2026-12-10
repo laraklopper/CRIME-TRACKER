@@ -1,5 +1,13 @@
 /* Alert.css
 AlertS.js*/
+#alertsDataPanal{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
+    width: 100%;
+}
 /*================
  SECTION 1: Verified alertsList + Admin only exportlist form + Link to Profile Page 
  ==================*/

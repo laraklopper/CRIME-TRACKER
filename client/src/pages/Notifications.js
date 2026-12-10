@@ -13,6 +13,7 @@ import AlertVerification from '../components/AlertVerification'
 // IMPORT HOOKS
 import useAlertList from '../hooks/useAlertList'
 import ExportAlerts from '../components/ExportAlerts'
+import { NavLink } from 'react-router-dom'
 // IMPORT UTILITY FUNCTIONS
 const {alertRequest} = require('../util/alertUtil')
 
@@ -150,9 +151,10 @@ return (
         </Col>
         <Col id='toggleAlertsCol3'/>
       </Row>
-        </div>
+       
               <div id='alertsContainer' role='region'>
                 {viewAlerts && (
+                  <div id='alertsDataPanal'>
                   <AlertVerification
                       mode='public'
         title='VERIFIED ALERTS'
@@ -172,6 +174,17 @@ return (
         onUnconfirm={unconfirmAlert}
         currentUser={currentUser}
                   />
+                  <Row id='usersLinkRow'>
+                    <Col id='usersLinkCol1'/>
+                 <Col xs={6} id='usersLinkCol2'>
+                  <span className='linkSpan'>
+                    <p>CONTACT OTHER USERS FOR INFORMATION:</p>
+                    <NavLink to={'/profile'} className='pageLink'>PROFILE</NavLink>
+                  </span>
+                 </Col>
+                 <Col id='usersLinkCol3'/>
+                  </Row>
+                  </div>
                 )}
                   {userIsAdmin && (
                           <Row id='toggleExportRow'>
@@ -208,7 +221,7 @@ return (
                           </div>
                         )}
               </div>
-  
+   </div>
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

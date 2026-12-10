@@ -21,8 +21,9 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 // IMPORT PRIVATE PAGES:
 import Home from './pages/Home';
-import Alerts from './pages/Alerts';
 import Report from './pages/Report';
+import AlertZones from './pages/AlertZones';
+import Notifications from './pages/Notifications';
 import Profile from './pages/Profile';
 // IMPORT ADMIN PAGES:
 import ManageAlerts from './pages/ManageAlerts';
@@ -30,8 +31,7 @@ import Users from './pages/Users';
 //IMPORT ICONS FROM LUCIDE-REACT:
 import { Bug } from 'lucide-react';
 import { MAIN_USER_DATA } from './util/userUtil';
-import AlertZones from './pages/AlertZones';
-import Notifications from './pages/Notifications';
+
 
 //========MAIN APP FUNCTION========
 export default function App() {//export default App.js function component
@@ -132,11 +132,6 @@ export default function App() {//export default App.js function component
               <Route path='/notify' element={
                 <ProtectedUserRoute currentUser={currentUser}>
                   <Notifications currentUser={currentUser} setCurrentUser={setCurrentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
-                </ProtectedUserRoute>
-              }/>
-              <Route path='/alerts' element={
-                <ProtectedUserRoute currentUser={currentUser}>
-                  <Alerts currentUser={currentUser} loggedIn={loggedIn} logout={logout} setError={setError}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/report' element={
