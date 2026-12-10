@@ -9,7 +9,7 @@ Users.js
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: silver;
+    background-color: #697e41;
 }
 /* LAYOUT */
 #usersDiv{

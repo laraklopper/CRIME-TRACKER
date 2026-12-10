@@ -8,7 +8,7 @@ Footer.js */
     margin: 0px;
     padding: 0px;
     width: 100%;
-    background-color: #06677A;
+    background-color: #787878;
 }
 /* ------------------
 LAYOUT
@@ -83,11 +83,12 @@ LAYOUT
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     margin: 0px;
-    padding: 0px;
+    padding: 10px;
     width: 100%;
     list-style-type: none;
+    background-color: #c0c0c0;
 }
 .footerClockSpan{
     display: flex;
@@ -96,6 +97,7 @@ LAYOUT
     margin: 0px;
     padding: 0px;
     width: 100%;
+    gap: 5px;
 }
 #dateItem,
 #timeItem{
@@ -103,6 +105,7 @@ LAYOUT
     background-color: transparent;
     margin: 0px;
     padding: 0px;
+    border: none;
 }
 /* Clock Text */
 .clockText{
