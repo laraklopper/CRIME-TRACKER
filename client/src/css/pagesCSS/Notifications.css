@@ -54,6 +54,7 @@ SECTION 2
     margin: 0px;
     padding: 0px;
     gap: 10px;
+    width: 100%;
 }
 #exportFormPanal{
     display: flex;
@@ -82,6 +83,8 @@ SECTION 2
     margin: 0px;
     padding: 0px;
 }
+
+#usersLinkCol2,
 #toggleAlertsCol2,
 #exportFormCol2{
     display: flex;

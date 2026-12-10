@@ -8,6 +8,23 @@
     gap: 10px;
 }
 /* Links: NavLink */
+.linkSpan{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+.linkSpan p{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Fira Mono", monospace;
+    text-decoration: underline #323A42;
+  font-weight: 700;
+  margin: 0px;
+  padding: 0px;
+  letter-spacing: 2px;
+}
 .pageLink{
     display: flex;
     letter-spacing: 2px;
