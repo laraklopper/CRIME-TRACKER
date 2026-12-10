@@ -194,3 +194,36 @@ mounted at /zones by app.js
 
 ## 7. EXPORT ROUTES
 
+The export route is part of the alerts router, mounted at **`/alerts`** by [`app.js`](../server/app.js).
+**ROUTER:** *[alertRoutes.js](../server/routes/alertRoutes.js)*
+
+| METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
+|--------|----------|------|---|
+| `GET` | `/alerts/export?format&status&category&severity` | Download the alerts that match the filters as a CSV or Excel file, newest first. Used by `ExportAlerts.js` on `Notifications.js` | JWT + admin (`requireAdmin`) |
+
+### 7.1. QUERY PARAMETERS
+
+| PARAMETER | VALUES | REQUIRED |
+|---|---|---|
+| `format` | `csv` or `xlsx` | Yes |
+| `status` | `verified` (default) or `pending` | No |
+| `category` | Category `_id` | No (ignored if not a valid id) |
+| `severity` | `low`, `medium`, `high` or `critical` | No (ignored if not a valid severity) |
+
+### 7.2. ROUTER NOTES
+
+- The request is sent by `exportAlerts(format)` in [Notifications.js](../client/src/pages/Notifications.js). It adds the filters applied to the alerts table (`FilterAlerts.js`), so the whole filtered list is exported, not just the current page. [ExportAlerts.js](../client/src/components/ExportAlerts.js) is only the form (format select and EXPORT button) and calls it through its `onExport` prop.
+- The file is downloaded with `alertDownload()` in [alertUtil.js](../client/src/util/alertUtil.js), which sends the JWT and saves the file using the name from the `Content-Disposition` header (`<status>-alerts-YYYY-MM-DD.<format>`).
+- `EXPORT_FORMATS` in [alertUtil.js](../client/src/util/alertUtil.js) must match `EXPORT_FORMATS` in [alertRoutes.js](../server/routes/alertRoutes.js).
+- At most `MAX_EXPORT_ROWS` (5000) alerts are exported at a time.
+- The export is for admins only, so the reporter's username is included even on anonymous alerts.
+- Cells starting with `=`, `+`, `-` or `@` are prefixed with `'` to stop spreadsheet formula injection.
+- CSV files start with a UTF-8 BOM so Excel shows special characters correctly.
+
+| STATUS | WHEN |
+|---|---|
+| `200` | The file is sent |
+| `400` | Invalid `format` or `status` |
+| `404` | No alerts match the filters |
+| `500` | Server error |
+

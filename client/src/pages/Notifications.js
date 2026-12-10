@@ -22,7 +22,7 @@ import { NavLink } from 'react-router-dom'
 // IMPORT HOOKS
 import useAlertList from '../hooks/useAlertList'
 // IMPORT UTILITY FUNCTIONS
-const {alertRequest} = require('../util/alertUtil')
+const {alertRequest, alertDownload} = require('../util/alertUtil')
 
 //=====MAIN NOTIFICATIONS COMPONENT==========
 export default function Notifications(//Export default Notifications.js component
@@ -43,7 +43,7 @@ const userIsAdmin = Boolean(currentUser?.admin)
 
 // Verified alerts from GET /alerts/fetchVerified (read-only for non-admin users)
 const list = useAlertList('/alerts/fetchVerified', setError)
-const { reload } = list
+const { reload, filters } = list
 const showAdminForm = currentUser?.adminOfferAvailable === true
 // =============REQUESTS/USECALLBACKS===============
 
@@ -115,6 +115,24 @@ const showAdminForm = currentUser?.adminOfferAvailable === true
       return false
     }
   }, [reload, setError])
+
+  /*GET /alerts/export?format=csv|xlsx&status=verified[&category][&severity] (admin only).
+  Downloads the verified alerts that match the filters applied to the table, not just the current page.
+  Returns true if the file was downloaded*/
+  const exportAlerts = useCallback(async (format) => {
+    try {
+      const params = new URLSearchParams({ format, status: 'verified' })
+      if (filters.category) params.set('category', filters.category)
+      if (filters.severity) params.set('severity', filters.severity)
+      await alertDownload(`/alerts/export?${params}`, `verified-alerts.${format}`)
+      return true
+    } catch (error) {
+      setError?.(error.message)
+      alert(error.message)
+      console.error('[ERROR: Notifications.js, exportAlerts]', error.message)
+      return false
+    }
+  }, [filters, setError])
 //==================================
 return (
     <div id='pageContainer' role='main' aria-labelledby='pageTitle'>
@@ -299,8 +317,8 @@ return (
               <Col id='exportFormCol1'/>
               <Col xs={12} md={10} id='exportFormCol2'>
                 <ExportAlerts
-                setError={setError}
-                filters={list.filters}
+                onExport={exportAlerts}
+                filters={filters}
                 status='verified'/>
               </Col>
                 <Col id='exportFormCol3'/>

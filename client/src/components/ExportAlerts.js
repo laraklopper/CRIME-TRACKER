@@ -8,15 +8,16 @@ import '../css/componentCSS/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // IMPORT UTILITY FUNCTIONS
-import { alertDownload, EXPORT_FORMATS, EMPTY_ALERT_FILTERS } from '../util/alertUtil';
+import { EXPORT_FORMATS, EMPTY_ALERT_FILTERS } from '../util/alertUtil';
 
-/*Admin only form to download alerts as CSV or Excel (GET /alerts/export).
-Exports the alerts that match the filters applied to the table (FilterAlerts.js), not just the current page*/
+/*Admin only form to download alerts as CSV or Excel.
+The request (GET /alerts/export) is sent by the parent's onExport, which exports the alerts
+that match the filters applied to the table (FilterAlerts.js), not just the current page*/
 export default function ExportAlerts(
-  {//PROPS PASSED FROM PARENT COMPONENT (Alerts.js)
-    setError,
-    filters = EMPTY_ALERT_FILTERS,// { category, severity } applied to the alerts table
-    status = 'verified'// 'verified' | 'pending'
+  {//PROPS PASSED FROM PARENT COMPONENT (Notifications.js)
+    onExport,// async (format) => true if the file was downloaded
+    filters = EMPTY_ALERT_FILTERS,// { category, severity } applied to the alerts table (for the scope text)
+    status = 'verified'// 'verified' | 'pending' (for the scope text)
   }
 ) {
   const [format, setFormat] = useState('')
@@ -24,24 +25,17 @@ export default function ExportAlerts(
 
   const isFiltered = Boolean(filters.category || filters.severity)
 
-  // GET /alerts/export with the format, status and current filters, then save the file
+  // Hand the chosen format to the parent's export request
   const exportAlerts = useCallback(async (e) => {
     e.preventDefault()
-    if (!format) return
+    if (!format || !onExport) return
     setExporting(true)
     try {
-      const params = new URLSearchParams({ format, status })
-      if (filters.category) params.set('category', filters.category)
-      if (filters.severity) params.set('severity', filters.severity)
-      await alertDownload(`/alerts/export?${params}`, `${status}-alerts.${format}`)
-    } catch (error) {
-      setError?.(error.message)
-      alert(error.message)
-      console.error('[ERROR: ExportAlerts.js, exportAlerts]', error.message)
+      await onExport(format)
     } finally {
       setExporting(false)
     }
-  }, [format, status, filters, setError])
+  }, [format, onExport])
 
   return (
     <form id='exportForm' onSubmit={exportAlerts} aria-labelledby='exportFormTitle' aria-busy={exporting}>
