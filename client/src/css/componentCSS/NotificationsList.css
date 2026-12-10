@@ -1,9 +1,19 @@
+#notificationsPanal{
+    display: flex;
+    flex-direction: column;
+        align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #notificationsListPanal{
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 5px;
-    width: 100%;
+    margin: 0px;
+    padding: 10px;
+    width: 80%;
 }
 #verifyManagerPanal{
     margin: 0px;

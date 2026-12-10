@@ -8,6 +8,7 @@ import '../css/componentCSS/NotificationsList.css'
 // IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
@@ -127,14 +128,15 @@ return (
         - ZONE MANAGER VERIFICTION
         - NOTIFY USER IF THEY HAVE BEEN BANNED */}
             <div id='notificationsListPanal'>
-                <Row id='notifyRow1'>
+                <Stack gap={3} id='notificationsStack'>
+      <div className="p-2" id='notifyHeadBlock'>
+        <h4 id='listHeading'>NOTIFICATIONS</h4>
+      </div>
+      <div className="p-2" id='notifyUserBlock'>
+        <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
-                    <Col xs={12} md='10' id='notifyCol2'>
-                    {/* NOTIFICATIONS */}
-                    <h4 id='listHeading'>NOTIFICATIONS</h4>
+                    <Col xs={12} md={8} id='notifyCol2'>
                     <ul>
-
-                    
                     {nextManagerRequest && (
                       /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
                       <li>
@@ -165,36 +167,51 @@ return (
                       </div>
                       </li>
                     )}
+                    <li>
+                      <p>NOTIFY USER IF THE USER IS BANNED</p>
+                    </li>
                     </ul>
                     {/*  */}
                     </Col>
                     <Col id='notifyCol3'/>
                 </Row>
-                
-                {/* ADMIN NOTIFICATIONS
-                - UNVERIFIED ALERTS
+      </div>
+      <div className="p-2" id='notifyAdminBlock'>
+         {/* ADMIN NOTIFICATIONS
+                - STATE IF THERE ARE UNVERIFIED ALERTS
                 - ADMIN REGISTRATION FORM*/}
-                   {/* TOGGLE THE ADMIN REGISTRATION FORM based on the requirements 
-      for admin registration: 
-      - the user is not an admin, has not used the one-time offer, 
-      - is a property OWNER
-      - is ADMIN_MIN_AGE (21) or older, 
-      - is not banned 
-      - has been a user for 3 months (1 day during development) */}
+                   
+    <Row id='adminNotificationsRow'>
+    <Col id='adminNotifyCol1'/>
+    <Col xs={12} md={8} id='adminNotifyCol2'>
+  <ul>
+    <li>
+      <span>
+        <p>NOTIFY USER IF THERE ARE NEW UNVERIFIED ALERTS</p>
+      </span>
+    </li>
+    {/* TOGGLE THE ADMIN REGISTRATION FORM*/}
   {showAdminForm && (
- <div id='adminRegisPanal'>
-        <Row id='adminRegisRow'>
-          <Col md={8} id='adminRegisCol'>
+    <li id='adminRegisPanal'>
             <div id='adminRegisDiv'>
               <AdminRegisForm
                 setCurrentUser={setCurrentUser}
                 setError={setError}
               />
-            </div>
-          </Col>
-        </Row>
       </div>
+         </li>
       )}
+      </ul>
+      </Col>
+      <Col/>
+    </Row>
+  
+      </div>
+    </Stack>
+        
+                
+                
+               
             </div>
         </div>
         </section>

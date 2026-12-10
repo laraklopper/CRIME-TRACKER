@@ -96,6 +96,14 @@ The router is mounted at **`/auth`** by [`app.js`](../server/app.js).
 | `PATCH` | `/auth/declineAdmin` | Decline the one-time admin offer. Returns a new token and user | JWT (`checkJwtToken`) |
 | `PATCH` | `/auth/clearAdmin` | Remove admin status from the logged-in user (the offer is not offered again). Returns a new token and user | JWT (`checkJwtToken`) |
 
+### 3.1. ROUTER NOTES
+
+**FOR ADMIN REGISTRATION *`/auth/setAdmin`* THE FOLLOWING REQUIREMENTS ARE REQUIRED:**
+- The user is not an admin, has not used the one-time offer, 
+- is a property OWNER
+- is ADMIN_MIN_AGE (21) or older, 
+- is not banned; and 
+- has been a user for 3 months (1 day during development) 
 
 
 ## 4. USER ROUTES
@@ -116,10 +124,11 @@ The router is mounted at **`/users`** by [`app.js`](../server/app.js).
 
 ### 4.1. ROUTER NOTES
 
-A user profile can only be removed by the user to who the profile/account belongs to, an admin user can, however, ban a user from making reports if the user if, for example unreliable and makes false reports. The default length for the ban is 14days or an admin user can specify how long the user is banned
+A user profile can only be removed by the user to who the profile/account belongs to, an admin user can, however, ban a user from making reports if the user if, for example unreliable and makes false reports. The default length for the ban is 14 days or an admin user can specify how long the user is banned
 
 
 ## 5. ALERT ROUTES
+
 
 The router is mounted at **`/alerts`** by [`app.js`](../server/app.js). 
 **ROUTER:** *[alertRoutes.js](../server/routes/alertRoutes.js)*
@@ -172,3 +181,16 @@ Days are counted from when the alert was reported (`createdAt`), see `AUTO_DELET
 
 - The alert's photos are removed from `uploads/alerts` along with the alert.
 - Auto deleted alerts are **not** counted as rejected: the reporter's `rejectedAlerts` and `reputation` are not changed (only an admin `DELETE /alerts/delete/:id` on a pending alert counts as a rejection).
+ 
+## 6. ZONE ROUTES
+
+mounted at /zones by app.js
+- GET : zones/fetchZones - fetch zones (admin: every zone, other users: active public zones)
+- GET : zones/managerOptions?city=<city> - users living in the city/town who can manage a zone (admin only, used by AddZoneForm.js)
+- GET : zones/managerRequests - zones the logged in user has been asked to manage and has not accepted yet (used by Notifications.js)
+- POST : zones/addZone - add a new zone (admin only, used by AlertZones.js)
+- PATCH : zones/acceptManager/:id - the requested user accepts being the zone manager (used by VerifyZoneManager.js)
+- PATCH : zones/rejectManager/:id - the requested user rejects being the zone manager (used by VerifyZoneManager.js)
+
+## 7. EXPORT ROUTES
+
