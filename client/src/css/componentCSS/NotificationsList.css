@@ -22,6 +22,7 @@
     flex-direction: column;
     align-items: flex-start;
     width: 100%;
+    gap: 10px;
 }
 #notificationListItem{
     display: flex;
@@ -37,6 +38,8 @@
 }
 .listText{
     text-decoration: underline;
+    margin: 0px;
+    padding: 0px;
 }
 /* ZONE MANAGER REQUEST NOTIFICATION (Notifications.js) */
 #managerNotification{
@@ -71,17 +74,25 @@
     justify-content: center;
 }
 .notifyListItem{
+    background-color: #b8b2b2;
     font-family: 'Fira Sans', sans-serif;
-    padding: 0px;
+    font-weight: 600;
+    padding: 5px;
+    border-radius: 8px;
     letter-spacing: 2px;
     margin: 0px;
+    width: 100%;
+    border: #323A42 solid;
 }
+.listItemBlock,
 .listItemSpan{
     margin: 0px;
     padding: 0px;
     display: flex;
     align-items: baseline;
+    justify-content: space-between;
     gap: 5px;
+
 }
 .pageLink a{
     text-decoration: none;

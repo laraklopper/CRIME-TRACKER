@@ -147,7 +147,7 @@ return (
                                       {nextManagerRequest && (
                                         /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
                                         <li className='notifyListItem'>
-                                        <div id='managerNotification' role='region' aria-labelledby='managerNotificationTitle'>
+                                        <div id='managerNotification' className='listItemBlock' role='region' aria-labelledby='managerNotificationTitle'>
                                           <p id='managerNotificationTitle' className='notificationTitle'>
                                             ZONE MANAGER REQUEST
                                             <span className='notificationBadge' aria-label={`${managerRequests.length} pending`}>
