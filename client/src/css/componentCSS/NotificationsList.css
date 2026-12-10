@@ -1,4 +1,4 @@
-#notificationsPanal{
+/* #notificationsPanal{
     display: flex;
     flex-direction: column;
         align-items: center;
@@ -6,19 +6,37 @@
     width: 100%;
     margin: 0px;
     padding: 0px;
-}
+} */
 #notificationsListPanal{
     display: flex;
-    flex-direction: column;
+    /* flex-direction: column; */
+    justify-content: center;
     gap: 5px;
     margin: 0px;
     padding: 10px;
+    width: 100%;
+    align-items: center;
+}
+.notificationList{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     width: 80%;
+}
+#notificationListItem{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
 }
 #verifyManagerPanal{
     margin: 0px;
     padding: 5px;
     width: 100%;
+}
+.listText{
+    text-decoration: underline;
 }
 /* ZONE MANAGER REQUEST NOTIFICATION (Notifications.js) */
 #managerNotification{
@@ -31,6 +49,40 @@
     padding: 10px 5px;
     border-left: solid 6px #cca635;
     background-color: #9E9E9E;
+}
+#listHeading{
+    font-family: "Fira Sans", sans-serif;
+    text-decoration: underline;
+    text-align: center;
+    margin: 0px;
+    padding: 0px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+#notifyHeadBlock{
+    display: flex;
+    justify-content: center;
+}
+.notifyListItem{
+    font-family: 'Fira Sans', sans-serif;
+    padding: 0px;
+    letter-spacing: 2px;
+    margin: 0px;
+}
+.listItemSpan{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+#notifyUserBlock,
+#notifyAdminBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0px;
+    width:90%;
 }
 .notificationTitle{
     display: flex;

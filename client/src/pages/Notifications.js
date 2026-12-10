@@ -127,93 +127,85 @@ return (
         {/* NOTIFICATIONS:
         - ZONE MANAGER VERIFICTION
         - NOTIFY USER IF THEY HAVE BEEN BANNED */}
-            <div id='notificationsListPanal'>
-                <Stack gap={3} id='notificationsStack'>
-      <div className="p-2" id='notifyHeadBlock'>
-        <h4 id='listHeading'>NOTIFICATIONS</h4>
-      </div>
-      <div className="p-2" id='notifyUserBlock'>
-        <Row id='notifyRow1'>
+               <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
                     <Col xs={12} md={8} id='notifyCol2'>
-                    <ul>
-                    {nextManagerRequest && (
-                      /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
-                      <li>
-                      <div id='managerNotification' role='region' aria-labelledby='managerNotificationTitle'>
-                        <p id='managerNotificationTitle' className='notificationTitle'>
-                          ZONE MANAGER REQUEST
-                          <span className='notificationBadge' aria-label={`${managerRequests.length} pending`}>
-                            {managerRequests.length}
-                          </span>
-                        </p>
-                        <p className='infoText' id='managerNotificationMsg'>
-                          {nextManagerRequest.addedBy?.username
-                            ? `${nextManagerRequest.addedBy.username} has asked you `
-                            : 'An admin has asked you '}
-                          to manage the {nextManagerRequest.zoneDetails?.zoneType?.toLowerCase() || ''} zone {nextManagerRequest.zoneName}
-                          {nextManagerRequest.zoneDetails?.city ? ` in ${nextManagerRequest.zoneDetails.city}` : ''}.
-                        </p>
-                        <VerifyZoneManager
-                          key={nextManagerRequest._id}
-                          zone={nextManagerRequest}
-                          onAnswered={handleManagerAnswered}
-                          setError={setError}
-                        />
-                        {managerRequests.length > 1 && (
-                          <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
-                        )}
-                        
+                    <div id='notificationsListPanal'>
+                      <Stack gap={3} id='notificationsStack'>
+                        <div className="p-2" id='notifyHeadBlock'>
+                          <h4 id='listHeading'>NOTIFICATIONS</h4>
+                        </div>
+                        <div id='notifyUserBlock'>
+                                      <ul className='notificationList'>
+                                      {nextManagerRequest && (
+                                        /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
+                                        <li className='notifyListItem'>
+                                        <div id='managerNotification' role='region' aria-labelledby='managerNotificationTitle'>
+                                          <p id='managerNotificationTitle' className='notificationTitle'>
+                                            ZONE MANAGER REQUEST
+                                            <span className='notificationBadge' aria-label={`${managerRequests.length} pending`}>
+                                              {managerRequests.length}
+                                            </span>
+                                          </p>
+                                          <p className='infoText' id='managerNotificationMsg'>
+                                            {nextManagerRequest.addedBy?.username
+                                              ? `${nextManagerRequest.addedBy.username} has asked you `
+                                              : 'An admin has asked you '}
+                                            to manage the {nextManagerRequest.zoneDetails?.zoneType?.toLowerCase() || ''} zone {nextManagerRequest.zoneName}
+                                            {nextManagerRequest.zoneDetails?.city ? ` in ${nextManagerRequest.zoneDetails.city}` : ''}.
+                                          </p>
+                                          <VerifyZoneManager
+                                            key={nextManagerRequest._id}
+                                            zone={nextManagerRequest}
+                                            onAnswered={handleManagerAnswered}
+                                            setError={setError}
+                                          />
+                                          {managerRequests.length > 1 && (
+                                            <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
+                                          )}
+                                          
+                                        </div>
+                                        </li>
+                                      )}
+                                      <li className='notifyListItem'>
+                                        <p className='listText'>NOTIFY USER IF THE USER IS BANNED</p>
+                                      </li>
+                                      </ul>
+                                      {/*  */}
+                                  
+                        </div>
+                        <div id='notifyAdminBlock'>
+                      {/* ADMIN NOTIFICATIONS
+                      - STATE IF THERE ARE UNVERIFIED ALERTS
+                      - ADMIN REGISTRATION FORM*/}
+                     <ul className='notificationList'>
+                <li className='notifyListItem'>
+                  <span className='listItemSpan'>
+                    <p className='listText'>NOTIFY  ADMIN USER IF THERE ARE NEW UNVERIFIED ALERTS</p>
+                    <NavLink to={'/manageAlerts'} className='pageLink' id='listLink'>MANAGE ALERTS</NavLink>
+                  </span>
+                </li>
+          {/* TOGGLE THE ADMIN REGISTRATION FORM*/}
+        {showAdminForm && (
+          <li id='adminRegisPanal' className='notifyListItem'>
+                  <div id='adminRegisDiv'>
+                    <AdminRegisForm
+                      setCurrentUser={setCurrentUser}
+                      setError={setError}
+                    />
+            </div>
+              </li>
+            )}
+            </ul>
+        
+            </div>
+                      </Stack>
                       </div>
-                      </li>
-                    )}
-                    <li>
-                      <p>NOTIFY USER IF THE USER IS BANNED</p>
-                    </li>
-                    </ul>
-                    {/*  */}
                     </Col>
                     <Col id='notifyCol3'/>
-                </Row>
-      </div>
-      <div className="p-2" id='notifyAdminBlock'>
-         {/* ADMIN NOTIFICATIONS
-                - STATE IF THERE ARE UNVERIFIED ALERTS
-                - ADMIN REGISTRATION FORM*/}
-                   
-    <Row id='adminNotificationsRow'>
-    <Col id='adminNotifyCol1'/>
-    <Col xs={12} md={8} id='adminNotifyCol2'>
-  <ul>
-    <li>
-      <span>
-        <p>NOTIFY USER IF THERE ARE NEW UNVERIFIED ALERTS</p>
-      </span>
-    </li>
-    {/* TOGGLE THE ADMIN REGISTRATION FORM*/}
-  {showAdminForm && (
-    <li id='adminRegisPanal'>
-            <div id='adminRegisDiv'>
-              <AdminRegisForm
-                setCurrentUser={setCurrentUser}
-                setError={setError}
-              />
-      </div>
-         </li>
-      )}
-      </ul>
-      </Col>
-      <Col/>
-    </Row>
-  
-      </div>
-    </Stack>
-        
-                
-                
-               
-            </div>
+                </Row>      
         </div>
+        
         </section>
         {/* ================
         ============= */}
