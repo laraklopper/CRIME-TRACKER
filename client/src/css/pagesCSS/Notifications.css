@@ -1,3 +1,8 @@
+/*Notifications.css 
+Notifications.js */
+/* ===================
+SECTION 1:
+=============*/
 #notificationSec1{
          display: flex;
     flex-direction: column;
@@ -22,11 +27,14 @@ LAYOUT:
     margin: 0px;
     padding: 0px;
 }
+#toggleExportCol1,
+#toggleExportCol3,
 #notifyCol1,
 #notifyCol3{
     margin: 0px;
     padding: 0px;
 }
+#toggleExportCol2,
 #notifyCol2{
     display: flex;
     justify-content: center;   
@@ -49,6 +57,15 @@ SECTION 2
     flex-direction: column;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
+}
+#exportFormPanal{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 10px 0px;
+    width: 100%;
+    background-color: #9E9E9E;
 }
 #alertsDataPanal,
 #alertsListPanal{

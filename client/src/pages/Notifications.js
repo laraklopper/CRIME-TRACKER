@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Notifications.css'
 import '../css/pagesCSS/PageSetup.css'
-import '../css/pagesCSS/Alert.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
