@@ -10,7 +10,6 @@ import Col from 'react-bootstrap/Col';
 // IMPORT CUSTOM COMPONENTS
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import AdminRegisForm from '../components/AdminRegisForm';
 import { DoorClosedLocked } from 'lucide-react';
 
 
@@ -25,12 +24,6 @@ export default function Home(//Export default Home.js function component
   }
 ) {
 
-    /* Display/render AdminRegisForm.js only if the server reports the offer as available:
-    the user is not an admin, has not used the one-time offer, is a property OWNER,
-    is ADMIN_MIN_AGE (21) or older, is not banned and has been a user for 3 months
-    (1 day during development). The rules live in server/models/userSchema.js
-    (adminOfferAvailable), so the client and server cannot disagree */
-    const showAdminForm = currentUser?.adminOfferAvailable === true
 
     //==============JSX RENDERING===============
   return (
@@ -73,32 +66,6 @@ export default function Home(//Export default Home.js function component
       </Row>
       </div>
       </section>
-      <div>
-      {/* TOGGLE THE ADMIN REGISTRATION FORM based on the requirements 
-      for admin registration: 
-      - the user is not an admin, has not used the one-time offer, 
-      - is a property OWNER
-      - is ADMIN_MIN_AGE (21) or older, 
-      - is not banned 
-      - has been a user for 3 months (1 day during development) */}
-  {showAdminForm && (
- <div id='adminRegisPanal'>
- <section  id='homeSection2'>
-        <Row id='adminRegisRow'>
-          <Col md={12} id='adminRegisCol'>
-            <div id='adminRegisDiv'>
-              <AdminRegisForm
-                setCurrentUser={setCurrentUser}
-                setError={setError}
-              />
-            </div>
-          </Col>
-        </Row>
-         </section>
-      </div>
-      )}
-      </div>
-        
       {/* ========FOOTER============= */}
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
