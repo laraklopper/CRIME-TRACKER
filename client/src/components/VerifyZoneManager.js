@@ -59,10 +59,7 @@ export default function VerifyZoneManager({
     if (!zone) return null
     const acceptDisabled = !consent || submitting
   return (
-    <form id='verifyManagerForm' onSubmit={handleSubmit}
-    aria-labelledby='verifyManagerLabel'
-    aria-busy={submitting}
-    >
+    <form id='verifyManagerForm' onSubmit={handleSubmit} aria-labelledby='verifyManagerLabel' aria-busy={submitting}>
   <Stack direction="horizontal" gap={3} id='verifyManagerStack'>
       <div className="p-2">
         <div className='formInputDiv'>

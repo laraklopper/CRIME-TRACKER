@@ -131,8 +131,13 @@ return (
                     <Col id='notifyCol1'/>
                     <Col xs={12} md='10' id='notifyCol2'>
                     {/* NOTIFICATIONS */}
-                    {nextManagerRequest ? (
+                    <h4 id='listHeading'>NOTIFICATIONS</h4>
+                    <ul>
+
+                    
+                    {nextManagerRequest && (
                       /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
+                      <li>
                       <div id='managerNotification' role='region' aria-labelledby='managerNotificationTitle'>
                         <p id='managerNotificationTitle' className='notificationTitle'>
                           ZONE MANAGER REQUEST
@@ -156,10 +161,12 @@ return (
                         {managerRequests.length > 1 && (
                           <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
                         )}
+                        
                       </div>
-                    ) : (
-                      <p className='infoText' id='noNotificationsMsg'>NO NEW ZONE MANAGER REQUESTS</p>
+                      </li>
                     )}
+                    </ul>
+                    {/*  */}
                     </Col>
                     <Col id='notifyCol3'/>
                 </Row>

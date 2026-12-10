@@ -41,6 +41,15 @@ LAYOUT:
     margin: 0px;
     padding: 0px;
 }
+#listHeading{
+    font-family: "Fira Sans", sans-serif;
+    text-decoration: underline;
+    text-align: center;
+    margin: 0px;
+    padding: 0px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
 /* =================
 SECTION 2
 ===========*/
