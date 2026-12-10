@@ -71,7 +71,7 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
         <section id='manageZoneSec1'>
             <div id='zonesPanal'>
               <Row id='AddZoneRow'>
-                <Col id='addZoneCol1'/>
+                <Col id='addZoneCol1' xs={0}/>
                 <Col xs={12} md={8} id='addZoneCol2'>
                   <div id='addZonePanal'>
                     <AddZoneForm
@@ -84,7 +84,7 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
                     />
                   </div>
                 </Col>
-                <Col id='addZoneCol3'/>
+                <Col id='addZoneCol3' xs={0}/>
               </Row>
             </div>
             <div id='zonesListPanal'>

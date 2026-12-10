@@ -93,8 +93,8 @@ export default function Login(//Export the default Login function component
         </Row>
         <section id='loginSection'>
            <Row id='loginRow'>
-        <Col id='loginCol1'/>
-        <Col id='loginCol2' xs={5}>
+        <Col id='loginCol1' xs={0}/>
+        <Col id='loginCol2' xs={12}>
           <div id='loginPanal'>
             <LoginForm
               setUserData={setUserData}
@@ -104,7 +104,7 @@ export default function Login(//Export the default Login function component
             />
           </div>
         </Col>
-        <Col id='loginCol3'/>
+        <Col id='loginCol3' xs={0}/>
       </Row>
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>

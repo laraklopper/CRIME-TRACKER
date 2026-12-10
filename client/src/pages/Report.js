@@ -143,7 +143,7 @@ export default function Report(
       <section id='reportSection1'>
       <div id='addReportPanal'>
    <Row id='addReportRow'>
-   <Col id='addReportCol1'/>
+   <Col id='addReportCol1' xs={0}/>
         <Col id='addReportCol2' md='10'>
           <div id='addReportBlock'>
             <ReportForm
@@ -157,7 +157,7 @@ export default function Report(
             />
           </div>
         </Col>
-        <Col id='addReportCol3'/>
+        <Col id='addReportCol3' xs={0}/>
       </Row>
       <Row id='alertFormRow'>
         <Col id='alertFormCol1'/>
