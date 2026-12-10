@@ -11,6 +11,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { DoorClosedLocked } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
 
 //====MAIN HOME FUNCTION COMPONENT========
@@ -57,12 +58,12 @@ export default function Home(//Export default Home.js function component
         </Col>
         <Col id='welcomeCol3'/>
       </Row>
-      <Row>
-        <Col/>
-        <Col md='10' xs='12'>
-          
+      <Row id='linkRow'>
+        <Col xs={0} id='linkRow1'/>
+        <Col md={6} xs={6} id='linkRow2'>
+          <NavLink to={'/report'} className='pageLink'>REPORT</NavLink>
         </Col>
-        <Col/>
+        <Col xs={0} id='linkRow3'/>
       </Row>
       </div>
       </section>

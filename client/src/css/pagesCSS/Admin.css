@@ -77,3 +77,27 @@ Users.js
     padding: 10px 5px;
     background-color: #4D5359;
 }
+/* BUTTONS : https://react-bootstrap.netlify.app/docs/components/buttons*/
+#toggleUserDataBtn{
+   display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 200px;
+    gap: 5px;
+     font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  border: solid 2px #323A42;
+  color: #000;
+  text-transform: uppercase;
+}
+#toggleUserDataBtn:hover{
+  background-color: #323A42;
+    color: #E8F0F6;
+}
+#toggleUserDataBtn:active,
+#toggleUserDataBtn[aria-pressed = true]{
+  background-color: #323A42;
+    color: #E8F0F6;
+    text-decoration: underline;
+}
