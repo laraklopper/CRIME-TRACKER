@@ -126,7 +126,7 @@ return (
         {/* NOTIFICATIONS:
         - ZONE MANAGER VERIFICTION
         - NOTIFY USER IF THEY HAVE BEEN BANNED */}
-            <div id='verifyManagerPanal'>
+            <div id='notificationsListPanal'>
                 <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
                     <Col xs={12} md='10' id='notifyCol2'>
@@ -170,6 +170,7 @@ return (
                     </Col>
                     <Col id='notifyCol3'/>
                 </Row>
+                
                 {/* ADMIN NOTIFICATIONS
                 - UNVERIFIED ALERTS
                 - ADMIN REGISTRATION FORM*/}
@@ -182,7 +183,6 @@ return (
       - has been a user for 3 months (1 day during development) */}
   {showAdminForm && (
  <div id='adminRegisPanal'>
-
         <Row id='adminRegisRow'>
           <Col md={8} id='adminRegisCol'>
             <div id='adminRegisDiv'>
