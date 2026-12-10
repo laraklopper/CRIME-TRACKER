@@ -126,7 +126,8 @@ return (
         <div id='notificationsPanal'>
         {/* NOTIFICATIONS:
         - ZONE MANAGER VERIFICTION
-        - NOTIFY USER IF THEY HAVE BEEN BANNED */}
+        - NOTIFY USER IF THEY HAVE BEEN BANNED 
+        - NOTIFY IF THERE IS A NEW ALERT IN THEIR CITY*/}
                <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
                     <Col xs={12} md={8} id='notifyCol2'>
@@ -137,6 +138,12 @@ return (
                         </div>
                         <div id='notifyUserBlock'>
                                       <ul className='notificationList'>
+                                      <li className='notifyListItem'>
+                                        <p className='listText'>NOTIFY IF THERE IS A NEW ALERT IN THEIR CITY</p>
+                                      </li>
+                                       <li className='notifyListItem'>
+                                        <p className='listText'>NOTIFY USER IF THE USER IS BANNED</p>
+                                      </li>
                                       {nextManagerRequest && (
                                         /* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */
                                         <li className='notifyListItem'>
@@ -167,9 +174,7 @@ return (
                                         </div>
                                         </li>
                                       )}
-                                      <li className='notifyListItem'>
-                                        <p className='listText'>NOTIFY USER IF THE USER IS BANNED</p>
-                                      </li>
+                                     
                                       </ul>
                                       {/*  */}
                                   
@@ -181,7 +186,13 @@ return (
                      <ul className='notificationList'>
                 <li className='notifyListItem'>
                   <span className='listItemSpan'>
-                    <p className='listText'>NOTIFY  ADMIN USER IF THERE ARE NEW UNVERIFIED ALERTS</p>
+                    <p className='listText'>NOTIFY ADMIN USER IF THERE ARE NEW UNVERIFIED ALERTS</p>
+                    <NavLink to={'/manageAlerts'} className='pageLink' id='listLink1'>MANAGE ALERTS</NavLink>
+                  </span>
+                </li>
+                 <li className='notifyListItem'>
+                  <span className='listItemSpan'>
+                    <p className='listText'>NOTIFY ADMIN USER IF THERE IS A NEW ALERT CATEGORY</p>
                     <NavLink to={'/manageAlerts'} className='pageLink' id='listLink'>MANAGE ALERTS</NavLink>
                   </span>
                 </li>
