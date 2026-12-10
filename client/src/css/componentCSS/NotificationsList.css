@@ -4,15 +4,22 @@
     width: 100%;
 }
 /* STACK: https://react-bootstrap.netlify.app/docs/layout/stack */
+#verifyManagerForm{
+    display: flex;
+    border: #323A42 solid 2px;
+    border-radius: 8px;
+    background-color: #A8AEB3;
+    width: 70%;
+    margin: 0px;
+    padding: 0px;
+}
 #verifyManagerStack{
-    width: 80%;
+    width: 100%;
     margin: 0px;
     padding: 0px;
     display: flex;
     align-items: center;
-    border: #323A42 solid 2px;
-    border-radius: 8px;
-    background-color: #A8AEB3;
+    
 }
 /* ADMIN REGIS FORM */
 #adminRegisForm{

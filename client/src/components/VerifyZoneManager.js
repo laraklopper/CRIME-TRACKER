@@ -12,10 +12,26 @@ export default function VerifyZoneManager() {
          const reject = window.confirm(// Ask the user to confirm before clearing rejecting
             "Are you sure you want to reject?"
         );
+        if(!reject) return
         
     }
+    const handleSubmit = (event) => {
+      event.preventDefault()
+      const accept = window.confirm(
+        "Are you sure you want to register as zone manager?"
+      )
+      if (!accept) {
+        return
+      } else {
+        verifyManager()
+      }      
+    }
   return (
-    <Stack direction="horizontal" gap={3} id='verifyManagerStack'>
+    <form id='verifyManagerForm' onSubmit={handleSubmit} 
+    // aria-labelledby=''
+    // aria-busy={}
+    >
+  <Stack direction="horizontal" gap={3} id='verifyManagerStack'>
       <div className="p-2">
         <div className='formInputDiv'>
              <label className='formLabel'>REGISTER AS ZONE {/*zoneName */} MANAGER</label>
@@ -40,12 +56,15 @@ export default function VerifyZoneManager() {
         variant='warning'
         id='clearFormBtn'
         type='button'
+        onClick={rejectVerification}
         // ARIA ATTRIBUTES:
         >
             REJECT
         </Button>
       </div>
     </Stack>
+    </form>
+  
     
   )
 }
