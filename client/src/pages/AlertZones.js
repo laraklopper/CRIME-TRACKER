@@ -1,9 +1,10 @@
 import React, { useCallback, useState } from 'react'
 import '../css/pagesCSS/Zones.css'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
+import Header from '../components/Header'
+import Footer from '../components/Footer'
 import AddZoneForm from '../components/AddZoneForm';
 import ZonesList from '../components/ZonesList';
 
@@ -22,9 +23,11 @@ const EMPTY_ZONE = {
 
 export default function AlertZones({loggedIn, currentUser, logout, setError}) {
   const [newZoneData, setNewZoneData] = useState(EMPTY_ZONE)
+  const [showZones, setShowZones] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [zonesReloadKey, setZonesReloadKey] = useState(0)// Increased after a zone is added to reload ZonesList
 
+  const toggleZones = () => setShowZones((prev) => !prev)
   // Reset the form to its empty values
   const clearForm = useCallback(() => setNewZoneData(EMPTY_ZONE), [])
 
@@ -87,7 +90,33 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
                 <Col id='addZoneCol3' xs={0}/>
               </Row>
             </div>
-            <div id='zonesListPanal'>
+            
+        </section>
+        
+        <section id='manageZoneSec2'>
+         <Row id='toggleZonesRow'>
+        <Col xs={0} id='toggleZonesCol1'/>
+        <Col xs={5} id='toggleZonesCol2'>
+        <div id='toggleZonesBlock'>
+ <Button
+          variant='light'
+          onClick={toggleZones}
+          id='toggleZonesBtn'
+          type='button'
+          // ARIA ATTRIBUTES:
+          aria-pressed={showZones}
+          aria-expanded={showZones}
+          aria-label={showZones ? 'Hide Zones' : 'Show Zones'}
+          >
+          {showZones ? 'HIDE ZONES' : 'SHOW ZONES'}
+          </Button>
+        </div>
+         
+        </Col>
+        <Col xs={0} id='toggleZonesCol3'/>
+      </Row>
+      {showZones && (
+<div id='zonesListPanal'>
               <Row id='zonesListRow'>
                 <Col id='zonesListCol1'/>
                 <Col xs={12} md={10} id='zonesListCol2'>
@@ -96,6 +125,8 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
                 <Col id='zonesListCol3'/>
               </Row>
             </div>
+      )}
+          
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
