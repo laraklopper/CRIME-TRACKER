@@ -11,13 +11,18 @@ ReportForm.js
     padding: 10px 5px;
     background-color: #A8AEB3;
 }
+#reportFormHeadStack{
+    width: 100%;
+    display: flex;
+    margin: 0px;
+}
 /* -----INPUT---------------- */
 /* LAYOUT */
 #reportFormInput{
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 80%;
+    width: 90%;
     margin: 0px;
     padding: 10px;
     gap: 10px;
@@ -98,12 +103,18 @@ ReportForm.js
      letter-spacing: 2px;
 }
 /* STACK 3: https://react-bootstrap.netlify.app/docs/layout/stack */
-#reportFormStack3{
+#reportFormStack3,
+#reportFormStack4{
     display: flex;
     width: 100%;
     margin: 0px;
     padding: 0px;
 }
+#reportCityBlock{
+    display: flex;
+    align-items: baseline;
+}
+#reportZoneBlock,
 #reportLocationBlock{
     display: flex;
     align-items: center;
@@ -116,6 +127,11 @@ ReportForm.js
     width: 100%;
     margin: 0px;
     padding: 0px;
+}
+#geoLocationBlock{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 #reportLatitudeBlock,
 #reportLongitudeBlock{
@@ -157,6 +173,14 @@ ReportForm.js
      letter-spacing: 2px;
 }
 /* STACK 1: https://react-bootstrap.netlify.app/docs/layout/stack */
+#reportFormStack7{
+    display: flex;
+    
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #reportedByBlock,
 #reportedDateBlock{
     display: flex;
@@ -191,6 +215,15 @@ ReportForm.js
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 7 */
+
+#reportFormStack8{
+    display: flex;
+    align-items: baseline;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 /* STACK 5: https://react-bootstrap.netlify.app/docs/layout/stack  */
 #reportFormStack5{
     display: flex;
@@ -213,6 +246,7 @@ ReportForm.js
     width: 300px;
 }
 /* ====END OF INPUT======= */
+/* GROUP 5 */
 #reportGroup5{
     display: flex;
     justify-content: center;
@@ -220,8 +254,8 @@ ReportForm.js
     margin: 0px;
     padding: 0px;
 }
-/* STACK 6: https://react-bootstrap.netlify.app/docs/layout/stack  */
-#reportFormStack6{
+/* STACK 9: https://react-bootstrap.netlify.app/docs/layout/stack  */
+#reportFormStack9{
     display: flex;
     align-items: center;
     width: 80%;

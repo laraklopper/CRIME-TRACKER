@@ -128,8 +128,8 @@ export default function ReportForm(//Export default ReportForm.js function compo
         <form id='addReportForm' method='POST' onSubmit={handleSubmit} aria-busy={loadingAlert} encType='multipart/form-data'>
             {/* -----------Screen Reader Heading---------------- */}
             <p className='visually-hidden'>report alert form</p>
-            {/* --------HEADING----------- */}
-            <Stack gap={3} id='reportFormHeadStak'>
+            {/* --------HEADING STACK----------- */}
+            <Stack gap={3} id='reportFormHeadStack'>
                 <div className="p-2" id='formHeadingBlock'>
                     <span className='formHeadingSpan'>
                         <Cctv size={28} aria-hidden='true' focusable='false' />
@@ -268,6 +268,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 {/* GROUP 2: LOCATION*/}
                 <fieldset id='reportGroup2' disabled={loadingAlert}>
                     <legend><MapPin aria-hidden='true' focusable='false' />LOCATION</legend>
+                    {/* STACK  3*/}
                     <Stack direction="horizontal" gap={3} id='reportFormStack3'>
                         {/* LOCATION value={alertData.location} */}
                         <div className="p-2" id='reportLocationBlock'>
@@ -286,21 +287,49 @@ export default function ReportForm(//Export default ReportForm.js function compo
                                 />
                             </div>
                         </div>
-                        <div className="p-2 ms-auto"></div>
-                        <div className="p-2">
-                            <Button
-                                variant='secondary'
-                                id='useLocationBtn'
-                                type='button'
-                                onClick={fillMyLocation}
-                                disabled={locating || loadingAlert}
-                                // ARIA ATTRIBUTES:
-                                aria-label='Use my current location for latitude and longitude'
-                            >
-                                <LocateFixed size={16} aria-hidden='true' focusable='false' /> {locating ? 'LOCATING...' : 'USE MY LOCATION'}
-                            </Button>
+                        <div className="p-2 " id='reportZoneBlock'>
+                            <label className='reportLabel'>ZONE:</label>
+                            <div className='formInputDiv'>
+                                <select
+                                className='input'
+                                // id=''
+                                // name=''
+                                // value={}
+                                aria-required='false'
+                                >
+                                    <option value={''}>SELECT</option>
+                                </select>
+
+                            </div>
+                        </div>
+                        <div className="p-2 ms-auto">
+                           
                         </div>
                     </Stack>
+                        <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+      <div className="p-2" id='reportCityBlock'>
+        <label className='reportLabel'>CITY/TOWN:</label>
+        <div className='formInputDiv'>
+            <input
+            className='input'
+            id='reportCityInput'
+            required
+            placeholder='CITY/TOWN'
+            // name=''
+            // value={}
+            // onChange={}
+            aria-label='city or town input'
+            aria-required='true'
+            />
+            <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2 ms-auto"></div>
+      <div className="p-2">
+        
+      </div>
+    </Stack>
+                    {/* STACK 5 */}
                     <Stack direction="horizontal" gap={3} id='reportFormStackCoords'>
                         <div className="p-2" id='reportLatitudeBlock'>
                             {/* LATITUDE */}
@@ -346,15 +375,26 @@ export default function ReportForm(//Export default ReportForm.js function compo
                                 <RequiredMark />
                             </div>
                         </div>
-                        <div className="p-2 ms-auto">
+                        <div className="p-2 ms-auto" id='geoLocationBlock'>
                             <p className='inputMsg' aria-live='polite'>{locationMsg || 'ADD THE GEOGRAPHIC LOCATION'}</p>
+                             <Button
+                                variant='secondary'
+                                id='useLocationBtn'
+                                type='button'
+                                onClick={fillMyLocation}
+                                disabled={locating || loadingAlert}
+                                // ARIA ATTRIBUTES:
+                                aria-label='Use my current location for latitude and longitude'
+                            >
+                                <LocateFixed size={16} aria-hidden='true' focusable='false' /> {locating ? 'LOCATING...' : 'USE MY LOCATION'}
+                            </Button>
                         </div>
                     </Stack>
                 </fieldset>
                 {/* GROUP 3: REPORTED BY USERNAME + ANONYMOUS CHECKBOX + DATE */}
                 <fieldset id='reportGroup3' disabled={loadingAlert}>
                     <legend>USER DATA</legend>
-                    {/* STACK 3 */}
+                    {/* STACK 6 */}
                     <Stack direction="horizontal" gap={3} id='reportFormStackUser'>
                         {/* REPORTED BY value={currentUser?.username || ''} */}
                         <div className="p-2" id='reportedByBlock'>
@@ -368,6 +408,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                                     value={currentUser?.username || ''}
                                     // ARIA ATTRIBUTES:
                                     aria-readonly='true'
+                                    aria-required='true'
                                 />
                             </div>
                         </div>
@@ -390,8 +431,8 @@ export default function ReportForm(//Export default ReportForm.js function compo
                             <p id='anonymousMsg'>REPORT CAN BE MADE ANONYMOUS</p>
                         </div>
                     </Stack>
-                    {/* STACK 4 */}
-                    <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+                    {/* STACK 7 */}
+                    <Stack direction="horizontal" gap={3} id='reportFormStack7'>
                         <div className="p-2" id='reportedDateBlock'>
                             <label className='reportLabel' htmlFor='reportDateInput'>DATE:</label>
                             <div className='formInputDiv'>
@@ -419,8 +460,8 @@ export default function ReportForm(//Export default ReportForm.js function compo
                 {/* GROUP 4 : OPTIONAL MEDIA DATA*/}
                 <fieldset id='reportGroup4' disabled={loadingAlert}>
                     <legend>OPTIONAL MEDIA DATA</legend>
-                    {/* STACK 5 */}
-                    <Stack direction="horizontal" gap={3} id='reportFormStack5'>
+                    {/* STACK 8 */}
+                    <Stack direction="horizontal" gap={3} id='reportFormStack8'>
                         {/* MEDIA: */}
                         <div className="p-2" id='mediaInputBlock'>
                             <label className='reportLabel' htmlFor='reportMediaInput'>MEDIA:</label>
@@ -450,7 +491,8 @@ export default function ReportForm(//Export default ReportForm.js function compo
             </div>
             {/* ==========END OF INPUT============= */}
             <div id='reportGroup5'>
-                <Stack direction="horizontal" gap={3} id='reportFormStack6'>
+            {/* STACK 8 */}
+                <Stack direction="horizontal" gap={3} id='reportFormStack9'>
                     {/* REQUIRED INFO */}
                     <div className="p-2" id='requiredInfo'>
                         <p className='infoMsg'>

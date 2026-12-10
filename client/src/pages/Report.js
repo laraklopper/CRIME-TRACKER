@@ -144,7 +144,7 @@ export default function Report(
       <div id='addReportPanal'>
    <Row id='addReportRow'>
    <Col id='addReportCol1' xs={0}/>
-        <Col id='addReportCol2' md='10'>
+        <Col id='addReportCol2' xs={12} md='10'>
           <div id='addReportBlock'>
             <ReportForm
               currentUser={currentUser}
