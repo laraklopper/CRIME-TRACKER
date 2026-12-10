@@ -303,7 +303,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                             </div>
                         </div>
                         <div className="p-2 ms-auto">
-                           
+                           <p className='inputMsg'>OPTIONAL LOCATION DETAILS</p>
                         </div>
                     </Stack>
                         <Stack direction="horizontal" gap={3} id='reportFormStack4'>
@@ -428,7 +428,7 @@ export default function ReportForm(//Export default ReportForm.js function compo
                             />
                         </div>
                         <div className="p-2 ms-auto">
-                            <p id='anonymousMsg'>REPORT CAN BE MADE ANONYMOUS</p>
+                            <p className='inputMsg'>REPORT CAN BE MADE ANONYMOUS</p>
                         </div>
                     </Stack>
                     {/* STACK 7 */}
