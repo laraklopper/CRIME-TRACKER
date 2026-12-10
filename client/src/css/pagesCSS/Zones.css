@@ -38,6 +38,26 @@ LAYOUT
    margin: 0px;
    padding: 0px;
 }
+/*====ZONES LIST PANAL========= */
+#zonesListPanal{
+   display: flex;
+   justify-content: center;
+   width: 100%;
+   margin: 0px;
+   padding: 5px 0px 20px 0px;
+}
+#zonesListRow{
+   display: flex;
+   width: 100%;
+   margin: 0px;
+   padding: 0px;
+}
+#zonesListCol1,
+#zonesListCol2,
+#zonesListCol3{
+   margin: 0px;
+   padding: 0px;
+}
 #addZoneCol2{
    display: flex;
    justify-content: center;

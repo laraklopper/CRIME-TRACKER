@@ -87,6 +87,15 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
                 <Col id='addZoneCol3'/>
               </Row>
             </div>
+            <div id='zonesListPanal'>
+              <Row id='zonesListRow'>
+                <Col id='zonesListCol1'/>
+                <Col xs={12} md={10} id='zonesListCol2'>
+                  <ZonesList reloadKey={zonesReloadKey} setError={setError}/>
+                </Col>
+                <Col id='zonesListCol3'/>
+              </Row>
+            </div>
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
