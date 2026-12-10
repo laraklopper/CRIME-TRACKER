@@ -163,6 +163,7 @@ return (
                       <Stack gap={3} id='notificationsStack'>
                         <div className="p-2" id='notifyHeadBlock'>
                           <h4 id='listHeading'>NOTIFICATIONS</h4>
+                          {/* Conditional message if no Notifications exist */}
                           <p>NO CURRENT NOTIFICATIONS</p>
                         </div>
                         <div id='notifyUserBlock'>
