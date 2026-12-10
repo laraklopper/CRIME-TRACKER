@@ -119,6 +119,63 @@ font-weight: 700;
     gap: 5px;
     margin: 0px;
 }
+/* ZonesList.js: zones table (AlertZones.js) */
+#zonesTableWrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+    padding: 0px;
+}
+#zonesTable{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    border: solid #383838 2px;
+    background-color: #9ca3ab;
+}
+#zonesTable thead tr:nth-child(odd){
+    border: solid #383838;
+    background: #fff;
+    font-weight: 700;
+}
+#zonesTable thead tr:nth-child(even){
+    background: #212529;
+    text-align: center;
+    border: solid #383838;
+    color: #E8F0F6;
+}
+#zonesTable tbody tr{
+    background: #A7BCD1;
+    color: #000;
+    border: solid #383838;
+    font-weight: 700;
+    text-align: center;
+}
+/* Rows waiting for the zone manager to accept */
+#zonesTable tbody tr.manager-pending{
+    background: #d9aa1ebd;
+}
+.managerStatus{
+    display: inline-block;
+    padding: 2px 8px;
+    border: solid 2px #323A42;
+    border-radius: 6px;
+    letter-spacing: 1px;
+}
+.managerStatus.manager-pending{
+    background: #cca635;
+    color: #000;
+}
+.managerStatus.manager-accepted{
+    background: #323A42;
+    color: #E8F0F6;
+}
+.managerStatus.manager-none{
+    background: #fff;
+    color: #000;
+}
+
 /* #alertVerifyTable thead {
     width: 100%;
 } */

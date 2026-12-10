@@ -1,6 +1,6 @@
 // Notifications.js
 //IMPORT REQUIRED MODULES AND PACKAGES
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 // IMPORT CSS STYLESHEETS
 import '../css/pagesCSS/Notifications.css'
 import '../css/pagesCSS/PageSetup.css'
@@ -33,10 +33,9 @@ export default function Notifications(//Export default Notifications.js componen
         setCurrentUser
     }
 ) {
-// const [verifyManager, setVerifyManager] = useState(false)
+const [managerRequests, setManagerRequests] = useState([])// Zones from GET /zones/managerRequests
 const [viewAlerts, setViewAlerts] = useState(false)
 const [showExport , setShowExport] = useState(false)
-// const zoneVerification = () => setVerifyManager((prev) => !prev)
 const toggleAlerts = () => setViewAlerts((prev) => !prev)
 const toggleExportForm = () => setShowExport((prev) => !prev)
 const userIsAdmin = Boolean(currentUser?.admin)
@@ -46,6 +45,31 @@ const list = useAlertList('/alerts/fetchVerified', setError)
 const { reload } = list
 const showAdminForm = currentUser?.adminOfferAvailable === true
 // =============REQUESTS/USECALLBACKS===============
+
+// GET /zones/managerRequests: zones the user has been asked to manage and has not answered yet
+  const loadManagerRequests = useCallback(async (signal) => {
+    try {
+      const data = await alertRequest('/zones/managerRequests', { signal })
+      setManagerRequests(Array.isArray(data.zones) ? data.zones : [])
+    } catch (error) {
+      if (error.name === 'AbortError') return
+      setError?.(error.message)
+      console.error('[ERROR: Notifications.js, loadManagerRequests]', error.message)
+    }
+  }, [setError])
+
+  useEffect(() => {
+    if (!loggedIn) return
+    const controller = new AbortController()
+    loadManagerRequests(controller.signal)
+    return () => controller.abort()
+  }, [loggedIn, loadManagerRequests])
+
+  // Remove the answered request so the next one (if any) is shown
+  const handleManagerAnswered = useCallback((zoneId) => {
+    setManagerRequests((prev) => prev.filter((z) => z._id !== zoneId))
+  }, [])
+  const nextManagerRequest = managerRequests[0]
 
 // DELETE /alerts/delete/:id after a confirm (admin only). Returns true if the alert was deleted
   const deleteAlert = useCallback(async (id) => {
@@ -103,15 +127,25 @@ return (
         - ZONE MANAGER VERIFICTION
         - NOTIFY USER IF THEY HAVE BEEN BANNED */}
             <div id='verifyManagerPanal'>
+                {nextManagerRequest && (
                 <Row id='notifyRow1'>
                     <Col id='notifyCol1'/>
-                    <Col xs={12} md='10' id='notifyCol2'>  
+                    <Col xs={12} md='10' id='notifyCol2'>
                     {/* NOTIFICATIONS */}
-                    {/* ACCEPT ZONE MANAGER FORM */}
-                    <VerifyZoneManager/>
+                    {/* ACCEPT ZONE MANAGER FORM (one request at a time, oldest first) */}
+                    <VerifyZoneManager
+                      key={nextManagerRequest._id}
+                      zone={nextManagerRequest}
+                      onAnswered={handleManagerAnswered}
+                      setError={setError}
+                    />
+                    {managerRequests.length > 1 && (
+                      <p className='infoText'>{managerRequests.length - 1} more zone manager request(s) waiting</p>
+                    )}
                     </Col>
                     <Col id='notifyCol3'/>
                 </Row>
+                )}
                 {/* ADMIN NOTIFICATIONS
                 - UNVERIFIED ALERTS
                 - ADMIN REGISTRATION FORM*/}

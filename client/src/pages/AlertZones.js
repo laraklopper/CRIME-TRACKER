@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import AddZoneForm from '../components/AddZoneForm';
+import ZonesList from '../components/ZonesList';
 
 // Empty AddZoneForm values (also used by the CLEAR FORM button)
 const EMPTY_ZONE = {
@@ -22,6 +23,7 @@ const EMPTY_ZONE = {
 export default function AlertZones({loggedIn, currentUser, logout, setError}) {
   const [newZoneData, setNewZoneData] = useState(EMPTY_ZONE)
   const [submitting, setSubmitting] = useState(false)
+  const [zonesReloadKey, setZonesReloadKey] = useState(0)// Increased after a zone is added to reload ZonesList
 
   // Reset the form to its empty values
   const clearForm = useCallback(() => setNewZoneData(EMPTY_ZONE), [])
@@ -53,6 +55,7 @@ export default function AlertZones({loggedIn, currentUser, logout, setError}) {
       setError(null)
       alert(data.message || 'New zone successfully added');//Notify the user
       clearForm()
+      setZonesReloadKey((prev) => prev + 1)// Show the new zone (and its PENDING manager) in the list
     } catch (error) {
       console.error('[ERROR: AlertZones.js, addZone]', error.message);
       alert(error.message || 'Error adding zone');//Notify the user if an error occurs

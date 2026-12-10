@@ -40,6 +40,12 @@ const zoneSchema = new mongoose.Schema({
      type: mongoose.SchemaTypes.ObjectId,
      ref: 'User',
    },
+   /*True once the zoneManager has accepted the request (PATCH /zones/acceptManager/:id).
+   Reset to false whenever a new zoneManager is assigned*/
+   managerVerified: {
+    type: Boolean,
+    default: false,
+   },
     isActive: {
     type: Boolean,
     default: true,
