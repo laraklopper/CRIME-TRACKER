@@ -6,9 +6,9 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ReportForm from '../components/ReportForm';
-import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory, alertRequest } from '../util/alertUtil';
 import AlertsMsg from '../components/AlertsMsg';
 import { FileLock } from 'lucide-react';
+import { newAlertBody, validateAlertData, buildAlertFormData, isOtherCategory, alertRequest } from '../util/alertUtil';
 
 export default function Report(
   {
